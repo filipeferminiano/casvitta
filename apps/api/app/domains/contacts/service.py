@@ -17,6 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.catalog import Meter, allows_more
 from app.core.errors import AppError
+from app.core.i18n import translate
 from app.core.tenancy import current_workspace
 from app.core.time import utcnow
 from app.domains.accounts.models import Workspace
@@ -315,6 +316,8 @@ def _matches(interest: ContactInterest | None, prop: Property) -> tuple[bool, bo
         return False, False
     if interest.min_bedrooms and (prop.bedrooms or 0) < interest.min_bedrooms:
         return False, False
+    if interest.property_kinds and prop.kind.value not in interest.property_kinds:
+        return False, False
     within = (
         interest.max_price_cents is None or prop.price_cents <= interest.max_price_cents
     ) and (interest.min_price_cents is None or prop.price_cents >= interest.min_price_cents)
@@ -435,7 +438,8 @@ async def contact_360(session: AsyncSession, person_id: uuid.UUID) -> Contact360
                 MatchingProperty(
                     id=prop.id,
                     code=prop.code,
-                    title=prop.title or f"{prop.kind.value} · {prop.neighborhood}",
+                    title=prop.title
+                    or f"{translate(f'inquiry.kind.{prop.kind.value}')} · {prop.neighborhood}",
                     price_cents=prop.price_cents,
                     within_budget=within,
                 )

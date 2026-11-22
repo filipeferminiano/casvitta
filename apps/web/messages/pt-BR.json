@@ -4439,7 +4439,7 @@
       "parking": "{count, plural, one {# vaga} other {# vagas}}",
       "matching": "Imóveis compatíveis",
       "noMatching": "Nenhum imóvel ativo seu combina com as preferências.",
-      "overBudget": "Acima do orçamento",
+      "overBudget": "Fora da faixa de preço",
       "consents": "Consentimento",
       "consentNever": "—",
       "consentGranted": "sim · {date} · {source}",
@@ -4682,7 +4682,7 @@
         "matching": "Contatos que combinam",
         "noMatching": "Nenhum contato com preferências compatíveis ainda.",
         "why": "Por que combina",
-        "overBudget": "acima do orçamento",
+        "overBudget": "fora da faixa de preço",
         "notifyNote": "Avisar os contatos compatíveis pelo WhatsApp chega com os canais conectados, sempre com consentimento, das 8h às 20h e no máximo 2 mensagens por semana por contato.",
         "costs": "Custos mensais",
         "notInformed": "Não informado"

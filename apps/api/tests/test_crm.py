@@ -36,7 +36,7 @@ from app.domains.conversations.models import AiMode, ConversationChannel
 from app.domains.leads import service as leads
 from app.domains.listings.models import Channel as ListingChannel
 from app.domains.properties import service as properties
-from app.domains.properties.models import AuthorizationReview, PropertyMedia
+from app.domains.properties.models import AuthorizationReview, PropertyMedia, PropertyStatus
 from app.domains.properties.schemas import AuthorizationIn, PropertyIn, PropertyPatch
 from app.integrations.registry import Integrations
 from tests.staff_helpers import add_broker, make_client
@@ -383,6 +383,33 @@ async def test_matching_contacts_for_a_property(make_session) -> None:  # type: 
             interest={"purpose": "rent", "neighborhoods": ["Cambuí"]},
         ),
     )
+    # Asked for a house: an apartment never matches, whatever the price.
+    await contacts.upsert_contact(
+        s,
+        contact(
+            name="Bianca",
+            phone="11955556666",
+            interest={**interest, "property_kinds": ["house"], "max_price_cents": 90_000_000},
+        ),
+    )
     rows = await contacts.matching_contacts(s, prop.id)
     assert [(r.name, r.within_budget) for r in rows] == [("Lucas Martins", True), ("Marcos", False)]
+    await s.close()
+
+
+async def test_untitled_property_is_named_in_portuguese(make_session) -> None:  # type: ignore[no-untyped-def]
+    _broker, s = await broker_session(make_session)
+    prop = await properties.create_property(
+        s,
+        PropertyIn(
+            kind="apartment", transaction="sale", neighborhood="Cambuí", city="Campinas",
+            state="SP", price_cents=78_000_000, bedrooms=3,
+        ),
+    )  # fmt: skip
+    prop.status = PropertyStatus.ACTIVE  # only active properties are suggested
+    person, *_ = await contacts.upsert_contact(
+        s, contact(interest={"purpose": "buy", "neighborhoods": ["Cambuí"]})
+    )
+    detail = await contacts.contact_360(s, person.id)
+    assert [m.title for m in detail.matching_properties] == ["Apartamento · Cambuí"]
     await s.close()

@@ -662,22 +662,28 @@ function usePublish() {
   const property = usePickerProperties().data?.find((p) => p.id === draft?.propertyId);
   return {
     publish,
-    run: () =>
-      publish.mutate([], {
-        onSuccess: (campaignId) => {
-          if (draft) {
-            track({
-              name: 'publish_ad',
-              item_id: property?.slug ?? '',
-              channels: draft.channels.join(','),
-              value: toValue(draft.dailyBudgetCents),
-              currency: 'BRL',
-            });
-          }
-          toast({ title: t('step3.publishedToast') });
-          router.push(`/anuncios/${campaignId}`);
-        },
-      }),
+    // mutateAsync, not mutate(…, { onSuccess }): publishing clears the draft, which unmounts
+    // this form, and React Query drops per-call callbacks of an unmounted observer, so the
+    // broker would stay on "Escolha um imóvel primeiro" instead of the new campaign.
+    run: async () => {
+      let campaignId: string;
+      try {
+        campaignId = await publish.mutateAsync([]);
+      } catch {
+        return; // the form shows publish.error
+      }
+      if (draft) {
+        track({
+          name: 'publish_ad',
+          item_id: property?.slug ?? '',
+          channels: draft.channels.join(','),
+          value: toValue(draft.dailyBudgetCents),
+          currency: 'BRL',
+        });
+      }
+      toast({ title: t('step3.publishedToast') });
+      router.push(`/anuncios/${campaignId}`);
+    },
   };
 }
 
