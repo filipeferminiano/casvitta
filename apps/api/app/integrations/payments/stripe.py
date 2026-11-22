@@ -6,6 +6,7 @@ billing portal are Stripe's own pages, in pt-BR. Never logs customer data.
 
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 from urllib.parse import urlencode
 
@@ -42,6 +43,10 @@ def encode(params: dict[str, Any], prefix: str = "") -> list[tuple[str, str]]:
         else:
             out.append((name, str(value)))
     return out
+
+
+def _digest(*parts: str) -> str:
+    return hashlib.sha256("\x1f".join(parts).encode()).hexdigest()[:16]
 
 
 class StripePayments:
@@ -115,7 +120,9 @@ class StripePayments:
             "/customers",
             {"email": email, "name": name, "preferred_locales": ["pt-BR"],
              "metadata": {"workspace_id": workspace_id}},
-            idempotency_key=f"customer-{workspace_id}",
+            # Same workspace and data = same customer on retries; changed data = a new request
+            # (Stripe refuses a reused key with other parameters).
+            idempotency_key=f"customer-{workspace_id}-{_digest(email, name)}",
         )  # fmt: skip
         return str(body["id"])
 

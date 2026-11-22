@@ -234,6 +234,18 @@ async def test_stripe_adapter_requests() -> None:
     assert form["client_reference_id"] == ["req-1"] and form["locale"] == ["pt-BR"]
     with pytest.raises(IntegrationError):
         await stripe.portal_url("cus_1", "https://app/plano")
+    keys: list[str] = []
+
+    def customers(request: httpx.Request) -> httpx.Response:
+        keys.append(request.headers["Idempotency-Key"])
+        return httpx.Response(200, json={"id": "cus_1"})
+
+    again = StripePayments(
+        "sk_test_x", "whsec_x", client=httpx.AsyncClient(transport=httpx.MockTransport(customers))
+    )
+    for email in ("a@exemplo.com.br", "a@exemplo.com.br", "b@exemplo.com.br"):
+        await again.create_customer(email=email, name="Ana", workspace_id="ws-1")
+    assert keys[0] == keys[1] != keys[2]  # new data never reuses a key (Stripe refuses it)
     assert encode({"a": {"b": [{"c": 1}, 2]}, "d": True, "e": None}) == [
         ("a[b][0][c]", "1"),
         ("a[b][1]", "2"),
