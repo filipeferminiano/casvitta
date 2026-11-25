@@ -74,7 +74,11 @@ export const PERMISSIONS: Permission[] = [
 ];
 
 /** Read-only permissions: Leitura holds only these (see READ_ONLY_PERMISSIONS in the API). */
-const READ_ONLY_PERMISSIONS: Permission[] = ['prospecting.view', 'prospecting.funnel', 'mcp.connect'];
+const READ_ONLY_PERMISSIONS: Permission[] = [
+  'prospecting.view',
+  'prospecting.funnel',
+  'mcp.connect',
+];
 
 export function writesAnything(permissions: readonly Permission[]): boolean {
   return permissions.some((p) => !READ_ONLY_PERMISSIONS.includes(p));

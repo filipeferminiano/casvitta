@@ -261,7 +261,6 @@ class ProspectEvent(UUIDPrimaryKey, Base):
 class ImportSourceKind(StrEnum):
     PURCHASED_LIST = "purchased_list"  # Lista comprada
     CRECI_PUBLIC = "creci_public"  # consulta pública do CRECI, feita à mão
-    PARTNER = "partner"  # parceiro ou evento
     OTHER = "other"
 
 
@@ -306,6 +305,10 @@ class ProspectImportJob(UUIDPrimaryKey, Timestamps, Base):
     legal_basis_note: Mapped[str] = mapped_column(String(500))
     detected_columns: Mapped[list[str]] = mapped_column(JSONB(), default=list)
     column_mapping: Mapped[dict[str, str]] = mapped_column(JSONB(), default=dict)
+    # "Todos são de São Paulo": the list was already filtered, so no city column is needed.
+    all_in_sao_paulo: Mapped[bool] = mapped_column(Boolean, default=False)
+    # One example per column for the mapper; contact-looking values are masked.
+    samples: Mapped[dict[str, str]] = mapped_column(JSONB(), default=dict)
     counts: Mapped[dict[str, int]] = mapped_column(JSONB(), default=dict)
     status: Mapped[ImportStatus] = mapped_column(
         str_enum(ImportStatus, 16), default=ImportStatus.UPLOADED

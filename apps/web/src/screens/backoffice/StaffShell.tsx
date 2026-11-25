@@ -15,6 +15,7 @@ import {
   Receipt,
   Settings,
   ShieldCheck,
+  Upload,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -22,7 +23,7 @@ import { useSelectedLayoutSegment } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 
-import { signOutStaff, useOverview, useStaffMe } from '@/lib/data/staff';
+import { can, signOutStaff, useOverview, useStaffMe } from '@/lib/data/staff';
 
 import { GlobalSearch } from './GlobalSearch';
 
@@ -39,6 +40,7 @@ export const BO_PATHS = {
   accounts: '/contas',
   revenue: '/receita',
   team: '/equipe',
+  prospectingImport: '/prospeccao/importacao',
 } as const;
 
 export type BoModule = keyof typeof BO_PATHS;
@@ -53,6 +55,7 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   accounts: LayoutGrid,
   revenue: Receipt,
   team: Settings,
+  prospectingImport: Upload,
 };
 
 const SEGMENT: Record<string, BoModule> = {
@@ -64,6 +67,7 @@ const SEGMENT: Record<string, BoModule> = {
   contas: 'accounts',
   receita: 'revenue',
   equipe: 'team',
+  prospeccao: 'prospectingImport',
 };
 
 export type QueueCounts = Partial<Record<BoModule, number>>;
@@ -99,6 +103,15 @@ export function StaffShell({ children }: { children: ReactNode }) {
       label: t('groups.operation'),
       items: [item('creci'), item('captures'), item('authorizations'), item('moderation')],
     },
+    ...(me?.modules.includes('prospecting') && can(me, 'prospecting.view')
+      ? [
+          {
+            key: 'prospecting',
+            label: t('groups.prospecting'),
+            items: [item('prospectingImport')],
+          },
+        ]
+      : []),
     { key: 'social', label: t('groups.social'), items: [item('pages')] },
     { key: 'clients', label: t('groups.clients'), items: [item('accounts'), item('revenue')] },
     { key: 'system', label: t('groups.system'), items: [item('team')] },

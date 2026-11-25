@@ -142,7 +142,6 @@ def upgrade() -> None:
             sa.Enum(
                 "purchased_list",
                 "creci_public",
-                "partner",
                 "other",
                 name="import_source_kind",
                 native_enum=False,
@@ -155,6 +154,8 @@ def upgrade() -> None:
         sa.Column("legal_basis_note", sa.String(length=500), nullable=False),
         sa.Column("detected_columns", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column("column_mapping", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
+        sa.Column("all_in_sao_paulo", sa.Boolean(), nullable=False),
+        sa.Column("samples", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column("counts", postgresql.JSONB(astext_type=sa.Text()), nullable=False),
         sa.Column(
             "status",

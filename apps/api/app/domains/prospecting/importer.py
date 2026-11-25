@@ -18,7 +18,9 @@ Holdout is assigned when the prospect is created: hash(prospect_id, salt) mod 10
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
 import re
 import time
@@ -29,9 +31,10 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.crypto import FieldCipher
+from app.core.crypto import CipherError, FieldCipher
 from app.core.errors import AppError
 from app.core.logging import get_logger
 from app.core.settings import Settings
@@ -48,7 +51,15 @@ from app.domains.prospecting.contacts import (
 )
 from app.domains.prospecting.creci import UFS, display_creci, parse_creci
 from app.domains.prospecting.events import EventType, add_event
-from app.domains.prospecting.files import REQUIRED, TARGETS, fold, read_file, suggest_mapping
+from app.domains.prospecting.files import (
+    REQUIRED,
+    REQUIRED_UNLESS_ALL_SP,
+    TARGETS,
+    fold,
+    read_file,
+    samples,
+    suggest_mapping,
+)
 from app.domains.prospecting.holdout import holdout_salt, is_holdout
 from app.domains.prospecting.models import (
     DuplicateDecision,
@@ -111,6 +122,7 @@ class UploadMeta(BaseModel):
 
 class MappingIn(BaseModel):
     mapping: dict[str, str]  # target -> column
+    all_in_sao_paulo: bool = False  # "Todos são de São Paulo": no city column needed
     default_uf: str = Field(default="SP", min_length=2, max_length=2)
 
     @field_validator("default_uf")
@@ -148,7 +160,9 @@ class ImportJobOut(BaseModel):
     status: ImportStatus
     detected_columns: list[str]
     column_mapping: dict[str, str]
+    all_in_sao_paulo: bool
     suggested_mapping: dict[str, str]
+    samples: dict[str, str]  # one example per column; contact values masked
     missing_required: list[str]
     counts: dict[str, int]
     total_rows: int
@@ -200,8 +214,9 @@ class Page[T](BaseModel):
 # ------------------------------------------------------------------ shape
 
 
-def _missing(mapping: dict[str, str]) -> list[str]:
-    return [t for t in REQUIRED if t not in mapping]
+def _missing(mapping: dict[str, str], all_in_sao_paulo: bool) -> list[str]:
+    skip = REQUIRED_UNLESS_ALL_SP if all_in_sao_paulo else ()
+    return [t for t in REQUIRED if t not in mapping and t not in skip]
 
 
 async def _pending(session: AsyncSession, job_id: uuid.UUID) -> tuple[int, int]:
@@ -240,8 +255,10 @@ async def job_out(session: AsyncSession, job: ProspectImportJob) -> ImportJobOut
         status=job.status,
         detected_columns=list(job.detected_columns),
         column_mapping=dict(job.column_mapping),
+        all_in_sao_paulo=job.all_in_sao_paulo,
+        samples=dict(job.samples),
         suggested_mapping=suggest_mapping(list(job.detected_columns)),
-        missing_required=_missing(dict(job.column_mapping))
+        missing_required=_missing(dict(job.column_mapping), job.all_in_sao_paulo)
         if job.column_mapping
         else list(REQUIRED),
         counts=dict(job.counts),
@@ -322,6 +339,7 @@ async def upload(  # noqa: PLR0917
         legal_basis_note=meta.legal_basis_note,
         detected_columns=parsed.header,
         column_mapping={},
+        samples=samples(parsed),
         counts={},
         status=ImportStatus.UPLOADED,
         total_rows=len(parsed.rows),
@@ -383,7 +401,9 @@ def _int(value: str) -> int | None:
     return int(digits) if digits and len(digits) <= 6 else None
 
 
-def extract(raw: dict[str, str], mapping: dict[str, str], default_uf: str) -> dict[str, Any]:
+def extract(
+    raw: dict[str, str], mapping: dict[str, str], default_uf: str, *, all_in_sao_paulo: bool = False
+) -> dict[str, Any]:
     """Plain values of one line (contact values included; never stored like this)."""
     kind_hint = _kind(_value(raw, mapping, "kind"))
     creci = parse_creci(_value(raw, mapping, "creci"), kind_hint)
@@ -404,7 +424,7 @@ def extract(raw: dict[str, str], mapping: dict[str, str], default_uf: str) -> di
         "creci": creci,
         "uf": uf,
         "creci_status": _status(_value(raw, mapping, "creci_status")),
-        "city": _value(raw, mapping, "city")[:120] or None,
+        "city": _value(raw, mapping, "city")[:120] or ("São Paulo" if all_in_sao_paulo else None),
         "neighborhoods": [
             " ".join(n.split())[:120]
             for n in _SPLIT.split(_value(raw, mapping, "neighborhoods"))
@@ -471,7 +491,7 @@ async def apply_mapping(
     unknown_columns = set(payload.mapping.values()) - set(job.detected_columns)
     if unknown_targets or unknown_columns:
         raise AppError("prospecting.import_mapping_invalid", status_code=422)
-    missing = _missing(payload.mapping)
+    missing = _missing(payload.mapping, payload.all_in_sao_paulo)
     if missing:
         raise AppError(
             "prospecting.import_mapping_missing", status_code=422, fields=", ".join(missing)
@@ -494,6 +514,7 @@ async def apply_mapping(
                     json.loads(cipher.decrypt(row.raw_ciphertext)),
                     payload.mapping,
                     payload.default_uf,
+                    all_in_sao_paulo=payload.all_in_sao_paulo,
                 ),
                 cipher,
             ),
@@ -509,6 +530,7 @@ async def apply_mapping(
             counts["no_contact"] += 1
     _sequence(staged)
     job.column_mapping = dict(payload.mapping)
+    job.all_in_sao_paulo = payload.all_in_sao_paulo
     job.counts = {"total": len(rows), **counts}
     job.to_process = sum(1 for row, _ in staged if row.seq is not None)
     job.status = ImportStatus.MAPPED
@@ -519,6 +541,7 @@ async def apply_mapping(
         "prospect_import_jobs",
         job.id,
         mapping=dict(payload.mapping),
+        all_in_sao_paulo=payload.all_in_sao_paulo,
         counts=job.counts,
     )
     await session.flush()
@@ -899,6 +922,15 @@ async def suggestions(
 # ------------------------------------------------------------------ 4. run (resumable)
 
 
+def error_reason(exc: Exception) -> str:
+    """A code the screen turns into words ("conexão com o banco"); never the raw message."""
+    if isinstance(exc, DBAPIError | OSError | TimeoutError):
+        return "database"
+    if isinstance(exc, CipherError):
+        return "encryption"
+    return "unexpected"
+
+
 async def cancel(session: AsyncSession, actor: Actor, job_id: uuid.UUID) -> ImportJobOut:
     job = await _job(session, job_id, lock=True)
     if job.status not in {ImportStatus.UPLOADED, ImportStatus.MAPPED}:
@@ -950,7 +982,7 @@ async def run_step(
             log.exception("prospect_import_failed", job_id=str(job_id))
             job = await _job(session, job_id, lock=True)
             job.status = ImportStatus.FAILED
-            job.error = type(exc).__name__[:500]
+            job.error = error_reason(exc)
             record(
                 session,
                 actor,
@@ -1043,6 +1075,7 @@ async def _commit_row(  # noqa: PLR0917
         json.loads(cipher.decrypt(row.raw_ciphertext)),
         dict(job.column_mapping),
         row.normalized.get("creci_uf") or "SP",
+        all_in_sao_paulo=job.all_in_sao_paulo,
     )
     if row.bucket == ImportBucket.DUPLICATE and row.decision == DuplicateDecision.KEEP_EXISTING:
         return
@@ -1228,3 +1261,56 @@ async def _merge(  # noqa: PLR0917
         fields=filled,
         contact_points_added=added,
     )
+
+
+# ------------------------------------------------------------------ report
+
+
+REPORT_HEADER = ["linha", "nome", "creci", "resultado", "motivo", "decisao"]
+
+
+async def report_csv(session: AsyncSession, actor: Actor, job_id: uuid.UUID) -> tuple[str, str]:
+    """Every line with its bucket and what happened to it. No contact values."""
+    job = await _job(session, job_id)
+    rows = (
+        await session.execute(
+            select(ProspectImportRow)
+            .where(ProspectImportRow.job_id == job.id)
+            .order_by(ProspectImportRow.line)
+        )
+    ).scalars()
+    out = io.StringIO()
+    writer = csv.writer(out, delimiter=";")
+    writer.writerow(REPORT_HEADER)
+    for row in rows:
+        n = row.normalized or {}
+        creci = display_creci(n["creci_uf"], n["creci_number"]) if n.get("creci_number") else ""
+        if row.prospect_id is not None:
+            result = "importada" if row.bucket == ImportBucket.VALID else "mesclada"
+        elif row.decision == DuplicateDecision.KEEP_EXISTING:
+            result = "mantido o existente"
+        elif row.seq is not None:
+            result = "pendente"
+        else:
+            result = REPORT_BUCKETS.get(row.bucket.value if row.bucket else "", "não revisada")
+        writer.writerow(
+            [
+                row.line,
+                n.get("name", ""),
+                creci,
+                result,
+                row.problem or (row.match_on.value if row.match_on else ""),
+                row.decision.value if row.decision else "",
+            ]
+        )
+    record(session, actor, "prospect_import.report_downloaded", "prospect_import_jobs", job.id)
+    await session.flush()
+    return f"importacao-{job.created_at:%Y%m%d}-{str(job.id)[:8]}.csv", out.getvalue()
+
+
+REPORT_BUCKETS = {
+    "invalid_creci": "CRECI inválido",
+    "suppressed": "não contatar",
+    "outside_sp": "fora de São Paulo",
+    "inactive": "inativo",
+}

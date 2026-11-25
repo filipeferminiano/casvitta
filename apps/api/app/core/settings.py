@@ -109,7 +109,8 @@ class Settings(BaseSettings):
     # Secret Manager. Development and tests derive fixed keys (never production, see below).
     prospect_data_key: SecretStr | None = None
     prospect_index_key: SecretStr | None = None
-    prospect_import_max_bytes: int = 15 * 1024 * 1024
+    # Cloud Run refuses request bodies over 32 MB, so files stay below that.
+    prospect_import_max_bytes: int = 25 * 1024 * 1024
     prospect_import_max_rows: int = 100_000
     # One import "run" call works this many seconds, then returns progress (resumable).
     prospect_import_step_seconds: float = 20.0

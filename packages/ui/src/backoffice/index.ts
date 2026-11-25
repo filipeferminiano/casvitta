@@ -26,3 +26,15 @@ export {
   type TextareaProps,
 } from './QueueTable.tsx';
 export { CheckList, type CheckListItem } from './CheckList.tsx';
+export {
+  ColumnMapper,
+  DuplicateCompare,
+  FileDropZone,
+  JobProgress,
+  type ColumnMapperField,
+  type ColumnMapperProps,
+  type DuplicateCompareProps,
+  type DuplicateSide,
+  type FileDropZoneProps,
+  type JobProgressProps,
+} from './ProspectImport.tsx';

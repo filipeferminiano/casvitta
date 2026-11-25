@@ -1398,6 +1398,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/prospecting/imports/{job_id}/report.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Import Report */
+        get: operations["downloadProspectImportReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/staff/prospecting/imports/{job_id}/cancel": {
         parameters: {
             query?: never;
@@ -4092,8 +4109,14 @@ export interface components {
             column_mapping: {
                 [key: string]: string;
             };
+            /** All In Sao Paulo */
+            all_in_sao_paulo: boolean;
             /** Suggested Mapping */
             suggested_mapping: {
+                [key: string]: string;
+            };
+            /** Samples */
+            samples: {
                 [key: string]: string;
             };
             /** Missing Required */
@@ -4132,7 +4155,7 @@ export interface components {
          * ImportSourceKind
          * @enum {string}
          */
-        ImportSourceKind: "purchased_list" | "creci_public" | "partner" | "other";
+        ImportSourceKind: "purchased_list" | "creci_public" | "other";
         /**
          * ImportStatus
          * @enum {string}
@@ -4429,6 +4452,11 @@ export interface components {
             mapping: {
                 [key: string]: string;
             };
+            /**
+             * All In Sao Paulo
+             * @default false
+             */
+            all_in_sao_paulo: boolean;
             /**
              * Default Uf
              * @default SP
@@ -9234,6 +9262,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    downloadProspectImportReport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/plain": string;
                 };
             };
             /** @description Validation Error */

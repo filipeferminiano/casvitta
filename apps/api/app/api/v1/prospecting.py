@@ -10,6 +10,7 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
+from fastapi.responses import PlainTextResponse
 from pydantic import ValidationError
 
 from app.api.v1.staff_deps import SessionDep, SettingsDep, require_permission
@@ -161,6 +162,21 @@ async def run_import(
     """Imports for a few seconds and returns progress; call again until it says completed.
     After a failure the same call resumes from the last committed line."""
     return await importer.run_step(session, actor, cipher, settings, job_id)
+
+
+@router.get(
+    "/imports/{job_id}/report.csv",
+    response_class=PlainTextResponse,
+    operation_id="downloadProspectImportReport",
+)
+async def import_report(job_id: uuid.UUID, actor: View, session: SessionDep) -> PlainTextResponse:
+    name, body = await importer.report_csv(session, actor, job_id)
+    await session.commit()
+    return PlainTextResponse(
+        body,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{name}"'},
+    )
 
 
 @router.post(

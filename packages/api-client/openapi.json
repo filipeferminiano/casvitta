@@ -4720,6 +4720,65 @@
         }
       }
     },
+    "/v1/staff/prospecting/imports/{job_id}/report.csv": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Import Report",
+        "operationId": "downloadProspectImportReport",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/staff/prospecting/imports/{job_id}/cancel": {
       "post": {
         "tags": [
@@ -12543,12 +12602,23 @@
             "type": "object",
             "title": "Column Mapping"
           },
+          "all_in_sao_paulo": {
+            "type": "boolean",
+            "title": "All In Sao Paulo"
+          },
           "suggested_mapping": {
             "additionalProperties": {
               "type": "string"
             },
             "type": "object",
             "title": "Suggested Mapping"
+          },
+          "samples": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Samples"
           },
           "missing_required": {
             "items": {
@@ -12650,7 +12720,9 @@
           "status",
           "detected_columns",
           "column_mapping",
+          "all_in_sao_paulo",
           "suggested_mapping",
+          "samples",
           "missing_required",
           "counts",
           "total_rows",
@@ -12672,7 +12744,6 @@
         "enum": [
           "purchased_list",
           "creci_public",
-          "partner",
           "other"
         ],
         "title": "ImportSourceKind"
@@ -13618,6 +13689,11 @@
             },
             "type": "object",
             "title": "Mapping"
+          },
+          "all_in_sao_paulo": {
+            "type": "boolean",
+            "title": "All In Sao Paulo",
+            "default": false
           },
           "default_uf": {
             "type": "string",

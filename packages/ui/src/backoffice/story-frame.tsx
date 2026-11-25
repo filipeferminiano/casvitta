@@ -1,5 +1,14 @@
 /** Storybook only: the backoffice frame with demo navigation (names and counts from the mockups). */
-import { ClipboardList, FileText, House, LayoutGrid, Receipt, Settings, Users } from 'lucide-react';
+import {
+  ClipboardList,
+  FileText,
+  House,
+  LayoutGrid,
+  Receipt,
+  Settings,
+  Upload,
+  Users,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { Input } from '../components/Input.tsx';
@@ -33,6 +42,11 @@ const groups = (current: string): BackofficeNavGroup[] =>
         },
         { key: 'moderation', href: '#', label: 'Moderação de anúncios', icon: ClipboardList },
       ],
+    },
+    {
+      key: 'prospecting',
+      label: 'Prospecção',
+      items: [{ key: 'prospectingImport', href: '#', label: 'Importação', icon: Upload }],
     },
     {
       key: 'clients',

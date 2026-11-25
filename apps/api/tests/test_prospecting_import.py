@@ -539,3 +539,76 @@ async def test_hypotheses_lock_after_the_first_contact(session: AsyncSession) ->
     with pytest.raises(DBAPIError, match="cannot be deleted"):
         async with session.begin_nested():
             await session.execute(text("DELETE FROM prospecting_hypotheses WHERE key = 'H3'"))
+
+
+async def test_city_is_required_unless_the_list_is_all_sao_paulo(
+    api: AsyncClient, integrations: Integrations, session: AsyncSession
+) -> None:
+    await signed_in_as(api, integrations, session, StaffRole.OPERATIONS)
+    job = await _upload(api, [_row("Ana Lima", "100.200-F", email="ana@exemplo.com", city="")])
+    mapping = {k: v for k, v in job["suggested_mapping"].items() if k != "city"}
+    r = await api.put(f"{BASE}/imports/{job['id']}/mapping", json={"mapping": mapping})
+    assert (
+        r.status_code == 422 and r.json()["error"]["code"] == "prospecting.import_mapping_missing"
+    )
+    r = await api.put(
+        f"{BASE}/imports/{job['id']}/mapping",
+        json={"mapping": mapping, "all_in_sao_paulo": True},
+    )
+    assert r.status_code == 200 and r.json()["counts"]["valid"] == 1
+    assert r.json()["missing_required"] == [] and r.json()["all_in_sao_paulo"] is True
+    await _run(api, job["id"])
+    assert (await _prospect(session, "100200-F")).city == "São Paulo"
+
+
+async def test_samples_mask_contact_values(
+    api: AsyncClient, integrations: Integrations, session: AsyncSession
+) -> None:
+    await signed_in_as(api, integrations, session, StaffRole.ADMIN)
+    job = await _upload(
+        api, [_row("Marina Okada", "214583", email="marina@exemplo.com", phone="11 98765-4342")]
+    )
+    assert job["samples"]["Nome"] == "Marina Okada"
+    assert job["samples"]["CRECI"] == "214583"
+    assert job["samples"]["E-mail"] == "m····@…"
+    assert job["samples"]["Telefone"] == "11 9····-··42"
+
+
+async def test_report_lists_every_line_without_contacts(
+    api: AsyncClient, integrations: Integrations, session: AsyncSession
+) -> None:
+    await signed_in_as(api, integrations, session, StaffRole.ADMIN)
+    rows = [
+        _row("Marina Okada", "214.583-F", email="marina@exemplo.com"),
+        _row("Sem Número", "abc"),
+        _row("Fora", "300.100-F", city="Campinas"),
+    ]
+    job = await _map(api, await _upload(api, rows))
+    await _run(api, job["id"])
+    await signed_in_as(api, integrations, session, StaffRole.READ_ONLY)
+    r = await api.get(f"{BASE}/imports/{job['id']}/report.csv")
+    assert r.status_code == 200 and "attachment" in r.headers["content-disposition"]
+    lines = r.text.strip().splitlines()
+    assert lines[0] == "linha;nome;creci;resultado;motivo;decisao"
+    assert lines[1].startswith("2;Marina Okada;CRECI-SP 214.583-F;importada")
+    assert "CRECI inválido" in lines[2] and "fora de São Paulo" in lines[3]
+    assert "exemplo.com" not in r.text
+
+
+async def test_failure_reason_is_a_code(
+    api: AsyncClient,
+    integrations: Integrations,
+    session: AsyncSession,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from sqlalchemy.exc import OperationalError  # noqa: PLC0415
+
+    await signed_in_as(api, integrations, session, StaffRole.ADMIN)
+    job = await _map(api, await _upload(api, [_row("Ana", "100.300-F", email="a@exemplo.com")]))
+
+    async def broken(*_: Any, **__: Any) -> None:
+        raise OperationalError("SELECT 1", {}, Exception("server closed the connection"))
+
+    monkeypatch.setattr(importer, "_commit_row", broken)
+    failed = (await api.post(f"{BASE}/imports/{job['id']}/run")).json()
+    assert failed["status"] == "failed" and failed["error"] == "database"

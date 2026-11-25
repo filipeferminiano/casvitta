@@ -152,3 +152,19 @@ Compared in `docs/mockups/_impl/landing-pages/` (`pnpm screens:capture landing-p
 - **Add-ons** are extra items on the plan subscription, sold one package at a time from Plano e uso ("Adicionar um" / "Remover um"), only on plans that have the meter (no AI packages on Grátis/Essencial; extra users only on Imobiliária). Adding is charged now, prorated; removing is credited.
 - **BO5 "Assinatura e faturas"** shows what Stripe confirmed (status, plan, packages, renewal, last payments). Invoices and receipts themselves stay on Stripe. "Enviar link de pagamento" stays off.
 - **BO7 Receita** shows received this month and per month, MRR at catalog prices, declined charges and cancellations, plus subscribers and amount per catalog line. The mockup's chart is a month table for now. Stripe test-mode payments are shown apart and never counted as revenue. All invoice amounts go to the plan line (add-on units are counted separately, their share of each invoice isn't split).
+
+## Broker prospecting CRM (backoffice BO17–BO22)
+
+Build prompt and corrections: the PRO-1…PRO-5 brief (25/11/2026). Where the mockups differ from CLAUDE.md or from that brief, the docs win:
+
+- **Times and dates** follow CLAUDE.md (`13h02`, `15h`, `dd/MM/yyyy`) instead of the mockups' `13:02` and `25/11`.
+- **Status values in code are English** (`new`, `in_contact`, `demo_booked`, `activated`, `parked`, `suppressed`, `converted`); the screens show the Portuguese labels.
+- **CRECI identity is the number plus its letter** (`214583-F`, `28115-J`), since PF and PJ numbers are separate series at CRECI-SP. Uniqueness is still by UF and number.
+- **BO21 · who imports:** only Admin and Operações. The mockup shows a Comercial user on the import page; Comercial and Leitura see the history and the review, without actions.
+- **BO21 · file limit 25 MB**, not 50 MB: Cloud Run refuses request bodies above 32 MB. Bigger lists are split.
+- **BO21 · "Criar novo"** is only offered when the match is by CNPJ or by e-mail/phone; a line with the same CRECI as an existing record can only be merged or skipped (CRECI is unique). "Mesclar todas" and "Manter existentes" apply to the duplicates not decided yet.
+- **BO21 · required columns:** nome, CRECI, situação and cidade, with "Todos são de São Paulo" to skip cidade when the list was already filtered (as in the columns-error state).
+- **BO21 · a sixth bucket, "Não contatar"**, appears only when the file has people on the permanent do-not-contact list; they are never imported again.
+- **BO21 · PF → PJ suggestions** use the same phone, the same company e-mail domain (free mailboxes ignored) or the same agency name. "Endereço igual" waits for an address field.
+- **BO21 · importing:** the enrichment bar and "notas P e E saem às 04h10" arrive with PRO-2 (enrichment and scoring). The import runs in steps while the page is open; closing it leaves the job "Importando" and opening it again continues from the last saved line. "Baixar relatório" lists every line with its result, without contact values.
+- **Sidebar:** "Prospecção" shows only the screens already built (Importação now; Fila and Funil when they exist) and only with the `prospecting` module on.

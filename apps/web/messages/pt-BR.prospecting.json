@@ -15,6 +15,205 @@
         "prospecting_export": "Exportar os dados de um prospect",
         "mcp_connect": "Conectar o próprio Claude"
       }
+    },
+    "shell": {
+      "groups": {
+        "prospecting": "Prospecção"
+      },
+      "items": {
+        "prospectingImport": "Importação"
+      }
+    },
+    "prospecting": {
+      "breadcrumb": "Prospecção",
+      "import": {
+        "breadcrumb": "Importação",
+        "title": "Importar base CRECI",
+        "subtitle": "{file} · fonte: {source}",
+        "intro": "Traga a lista de corretores e imobiliárias. Nada é importado antes da revisão.",
+        "readOnly": "Seu papel vê as importações, mas não importa. Quem importa: Admin e Operações.",
+        "steps": {
+          "label": "Passos da importação",
+          "done": "concluído",
+          "file": "Arquivo",
+          "columns": "Colunas",
+          "review": "Revisão",
+          "import": "Importar"
+        },
+        "file": {
+          "title": "Arraste o CSV ou XLSX",
+          "or": "ou",
+          "choose": "escolha um arquivo",
+          "limit": "até {mb} MB",
+          "selected": "{name} · {size}",
+          "tooLarge": "O arquivo passa de {mb} MB. Divida em partes menores.",
+          "wrongType": "Envie um arquivo CSV ou XLSX.",
+          "source": "Fonte",
+          "sources": {
+            "purchased_list": "Lista comprada",
+            "creci_public": "Consulta CRECI-SP",
+            "other": "Outro"
+          },
+          "note": "Observação",
+          "notePlaceholder": "Ex.: Lista adquirida em nov/2026, contrato 112",
+          "noteHelp": "De onde veio a lista. Fica registrado junto de cada corretor importado.",
+          "legal": "Prospecção B2B por legítimo interesse; opt-out em toda mensagem.",
+          "continue": "Continuar",
+          "sending": "Enviando…"
+        },
+        "columns": {
+          "caption": "Colunas do arquivo e campos da Casvitta",
+          "field": "Campo",
+          "column": "Coluna do arquivo",
+          "example": "Exemplo",
+          "none": "(nenhuma)",
+          "required": "obrigatório",
+          "allInSaoPaulo": "Todos são de São Paulo",
+          "allInSaoPauloHelp": "Marque se a lista já veio filtrada pela cidade de São Paulo.",
+          "missing": "Falta mapear {fields}. Escolha a coluna do arquivo para cada campo com *.",
+          "missingCity": "Falta mapear cidade. Escolha a coluna do arquivo com a cidade, ou marque “Todos são de São Paulo” se a lista já veio filtrada.",
+          "review": "Revisar",
+          "reviewing": "Revisando…",
+          "cancel": "Cancelar importação",
+          "fields": {
+            "name": "nome",
+            "creci": "CRECI",
+            "creci_uf": "UF do CRECI",
+            "kind": "tipo (PF/PJ)",
+            "creci_status": "situação",
+            "email": "e-mail",
+            "phone": "telefone",
+            "phone_2": "telefone 2",
+            "city": "cidade",
+            "neighborhoods": "bairros",
+            "cnpj": "CNPJ",
+            "agency_name": "imobiliária",
+            "registered_year": "inscrito desde",
+            "team_size": "corretores na equipe"
+          }
+        },
+        "review": {
+          "tiles": {
+            "total": "Linhas",
+            "totalHelp": "Todas as linhas do arquivo, sem o cabeçalho.",
+            "totalCaption": "{source}",
+            "valid": "Válidas",
+            "validHelp": "CRECI ativo, em São Paulo e ainda não está na base.",
+            "validCaption": "prontas para importar",
+            "invalid": "CRECI inválido",
+            "invalidHelp": "Número fora do formato do CRECI ou nome vazio.",
+            "invalidCaption": "formato ou dígito",
+            "outside": "Fora de São Paulo",
+            "outsideHelp": "UF diferente de SP ou cidade diferente de São Paulo.",
+            "outsideCaption": "excluídas",
+            "inactive": "Inativos",
+            "inactiveHelp": "CRECI inativo, suspenso ou cancelado.",
+            "inactiveCaption": "excluídos",
+            "duplicate": "Duplicadas",
+            "duplicateHelp": "Mesmo CRECI, CNPJ, e-mail ou telefone de um registro existente ou de outra linha.",
+            "duplicateCaption": "decidir abaixo",
+            "suppressed": "Não contatar",
+            "suppressedHelp": "Pediram para não ser contatados. Nunca voltam para a base.",
+            "suppressedCaption": "excluídos"
+          },
+          "noContact": "{count, plural, one {# linha válida não tem} other {# linhas válidas não têm}} e-mail nem telefone: {count, plural, one {entra} other {entram}} em Estacionar.",
+          "duplicates": "Duplicadas · {count}",
+          "mergeAll": "Mesclar todas",
+          "keepAll": "Manter existentes",
+          "noDuplicates": "Nenhuma duplicada neste arquivo.",
+          "decision": "O que fazer com {name}",
+          "decisions": {
+            "merge": "Mesclar",
+            "keep_existing": "Manter existente",
+            "create_new": "Criar novo"
+          },
+          "match": {
+            "creci": "mesmo CRECI",
+            "in_file": "mesmo CRECI na linha {line}",
+            "cnpj": "mesmo CNPJ",
+            "contact": "mesmo e-mail ou telefone"
+          },
+          "existing": "Existente",
+          "incoming": "Novo",
+          "phone": "Telefone",
+          "email": "E-mail",
+          "agency": "Imobiliária",
+          "status": "Situação",
+          "notInformed": "Não informado",
+          "creciStatus": {
+            "active": "Ativo",
+            "inactive": "Inativo",
+            "suspended": "Suspenso",
+            "cancelled": "Cancelado",
+            "unknown": "Não informada"
+          },
+          "previous": "Anteriores",
+          "next": "Próximas",
+          "page": "{from}–{to} de {total}",
+          "suggestions": "PF ligado a PJ · sugestões",
+          "suggestionsEmpty": "Nenhuma sugestão de ligação neste arquivo.",
+          "suggestionsCaption": "Corretores que parecem trabalhar numa imobiliária da lista",
+          "broker": "Corretor",
+          "suggestedAgency": "Imobiliária sugerida",
+          "why": "Por quê",
+          "reasons": {
+            "same_phone": "mesmo telefone comercial",
+            "email_domain": "mesmo domínio de e-mail",
+            "agency_name": "nome da imobiliária igual"
+          },
+          "link": "Ligar",
+          "linked": "Ligado",
+          "unlink": "Desfazer",
+          "linkLabel": "Ligar {name} a {agency}",
+          "unlinkLabel": "Desfazer a ligação de {name}",
+          "back": "Voltar",
+          "start": "Importar {count, plural, one {# registro} other {# registros}}",
+          "pending": "Decida {count, plural, one {a duplicada} other {as # duplicadas}} antes de importar."
+        },
+        "run": {
+          "title": "Importando {count, plural, one {# registro} other {# registros}}",
+          "progressLabel": "Progresso da importação",
+          "detail": "{done} de {total}",
+          "keepOpen": "Deixe esta página aberta até terminar. Se fechar, volte aqui e continue de onde parou.",
+          "doneTitle": "Importação concluída",
+          "done": "{count, plural, one {# registro salvo} other {# registros salvos}} na base. O enriquecimento e as notas P e E chegam na próxima rodada da noite.",
+          "failedTitle": "Importação interrompida",
+          "failed": "A importação parou em {done} de {total} ({reason}). Os {done} já salvos estão na base; nada foi duplicado. Retomar continua do registro {next}.",
+          "reasons": {
+            "database": "conexão com o banco",
+            "encryption": "erro ao proteger os contatos",
+            "unexpected": "erro inesperado"
+          },
+          "resume": "Retomar importação",
+          "resuming": "Retomando…",
+          "report": "Baixar relatório",
+          "newImport": "Nova importação"
+        },
+        "history": {
+          "title": "Importações",
+          "caption": "Importações da base CRECI",
+          "empty": "Nenhuma importação ainda.",
+          "file": "Arquivo",
+          "source": "Fonte",
+          "rows": "Linhas",
+          "status": "Situação",
+          "by": "Por",
+          "when": "Quando",
+          "open": "Abrir {file}",
+          "statuses": {
+            "uploaded": "Colunas a mapear",
+            "mapped": "Em revisão",
+            "running": "Importando",
+            "failed": "Interrompida",
+            "completed": "Concluída",
+            "cancelled": "Cancelada"
+          }
+        },
+        "errors": {
+          "generic": "Não deu certo. Tente de novo em instantes."
+        },
+        "breadcrumbRoot": "Prospecção"
+      }
     }
   }
 }

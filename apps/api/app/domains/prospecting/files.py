@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -30,7 +31,11 @@ TARGETS = (
     "registered_year",
     "team_size",
 )
-REQUIRED = ("name", "creci")
+REQUIRED = ("name", "creci", "creci_status", "city")
+# "city" is not required when staff confirm the whole list is from São Paulo.
+REQUIRED_UNLESS_ALL_SP = ("city",)
+_EMAILISH = re.compile(r"@")
+_PHONEISH = re.compile(r"\d[\d\s().-]{7,}\d")
 
 _HINTS: dict[str, tuple[str, ...]] = {
     "name": ("nome", "nome completo", "corretor", "razao social", "name"),
@@ -152,3 +157,23 @@ def suggest_mapping(header: list[str]) -> dict[str, str]:
                     used.add(column)
                     break
     return mapping
+
+
+def masked_sample(value: str) -> str:
+    """An example for the column mapper that never shows a contact value in full."""
+    text = value.strip()[:60]
+    if _EMAILISH.search(text):
+        local = text.partition("@")[0]
+        return f"{local[:1]}····@…"
+    if _PHONEISH.fullmatch(text):
+        digits = re.sub(r"\D", "", text)
+        return f"{digits[:2]} {digits[2:3]}····-··{digits[-2:]}"
+    return text
+
+
+def samples(parsed: ParsedFile) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for index, column in enumerate(parsed.header):
+        value = next((row[index] for row in parsed.rows[:50] if row[index].strip()), "")
+        out[column] = masked_sample(value)
+    return out
