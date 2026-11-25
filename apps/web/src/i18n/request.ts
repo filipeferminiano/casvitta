@@ -1,7 +1,7 @@
 import { getRequestConfig } from 'next-intl/server';
 
 // Static import so the dev server reloads the catalog when it changes.
-import ptBR from '../../messages/pt-BR.json';
+import { messages as ptBR } from '../../messages/catalog';
 
 /** Only pt-BR for now; no locale in the URL. Keep the mechanism so more locales can be added. */
 export const DEFAULT_LOCALE = 'pt-BR';

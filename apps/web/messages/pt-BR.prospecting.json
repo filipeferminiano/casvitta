@@ -1,0 +1,20 @@
+{
+  "backoffice": {
+    "permissions": {
+      "rows": {
+        "prospecting_view": "Ver a fila de prospecção, o corretor 360 e as importações",
+        "prospecting_funnel": "Ver o funil e o experimento",
+        "prospecting_reveal": "Ver o contato completo de um prospect",
+        "prospecting_work": "Registrar eventos, notas, tarefas e rascunhos",
+        "prospecting_send": "Aprovar e enviar mensagens (lote até 20)",
+        "prospecting_send_large_batch": "Aprovar lote acima de 20",
+        "prospecting_manage": "Atribuir, mudar quadrante, estacionar e suprimir",
+        "prospecting_review_matches": "Revisar o enriquecimento",
+        "prospecting_import": "Importar a base CRECI",
+        "prospecting_admin": "Acesso do Claude, limites, pesos e modo alcance",
+        "prospecting_export": "Exportar os dados de um prospect",
+        "mcp_connect": "Conectar o próprio Claude"
+      }
+    }
+  }
+}

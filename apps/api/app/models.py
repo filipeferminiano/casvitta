@@ -50,6 +50,17 @@ from app.domains.pages.models import (
     PageSlugRedirect,
 )
 from app.domains.properties.models import OwnerAuthorization, Property, PropertyMedia
+from app.domains.prospecting.models import (
+    Hypothesis,
+    Prospect,
+    ProspectConsent,
+    ProspectContactPoint,
+    ProspectEvent,
+    ProspectImportJob,
+    ProspectImportRow,
+    ProspectingSetting,
+    ProspectSuppression,
+)
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
 
 __all__ = [
@@ -66,6 +77,7 @@ __all__ = [
     "ContactNote",
     "Conversation",
     "CustomDomain",
+    "Hypothesis",
     "InterestAssignment",
     "InterestSignup",
     "InterestSignupConsent",
@@ -103,6 +115,14 @@ __all__ = [
     "PropertyAlert",
     "PropertyAlertConsent",
     "PropertyMedia",
+    "Prospect",
+    "ProspectConsent",
+    "ProspectContactPoint",
+    "ProspectEvent",
+    "ProspectImportJob",
+    "ProspectImportRow",
+    "ProspectSuppression",
+    "ProspectingSetting",
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",

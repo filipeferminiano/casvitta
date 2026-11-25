@@ -35,7 +35,7 @@ from app.domains.backoffice import (
 from app.domains.backoffice.schemas import OverviewOut, SearchOut
 from app.domains.interest.models import InterestKind
 from app.domains.staff.audit import Actor
-from app.domains.staff.permissions import Permission
+from app.domains.staff.permissions import Permission, writes_anything
 from app.integrations.registry import Integrations, get_integrations
 
 IntegrationsDep = Annotated[Integrations, Depends(get_integrations)]
@@ -372,7 +372,7 @@ async def resume_publishing(
 async def add_account_note(
     workspace_id: uuid.UUID, payload: accounts.NoteIn, actor: ActorDep, session: SessionDep
 ) -> accounts.Note:
-    if not actor.permissions:  # Leitura reads only
+    if not writes_anything(actor.permissions):  # Leitura reads only
         raise AppError("forbidden", status_code=403)
     result = await accounts.add_note(session, actor, workspace_id, payload.body)
     await session.commit()

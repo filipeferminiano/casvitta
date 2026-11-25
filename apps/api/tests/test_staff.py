@@ -31,12 +31,13 @@ CODE = re.compile(r"código é (\d{6})")
 
 # The matrix exactly as drawn in docs/mockups/backoffice/08-team-audit (✓ = allowed),
 # plus the two audit permissions decided on 21/11/2026.
-ADM, OPS, COM, FIN = (
+ADM, OPS, COM, FIN, RO = (
     StaffRole.ADMIN,
     StaffRole.OPERATIONS,
     StaffRole.COMMERCIAL,
     StaffRole.FINANCE,
-)  # Leitura (read_only) has none of them
+    StaffRole.READ_ONLY,
+)  # Leitura (read_only) only reads, prospecting included
 EXPECTED: dict[Permission, set[StaffRole]] = {
     Permission.VERIFY_CRECI: {ADM, OPS},
     Permission.HANDLE_CAPTURES: {ADM, OPS, COM},
@@ -48,6 +49,18 @@ EXPECTED: dict[Permission, set[StaffRole]] = {
     Permission.MANAGE_STAFF: {ADM},
     Permission.VIEW_AUDIT: {ADM, OPS, COM, FIN},
     Permission.EXPORT_AUDIT: {ADM},
+    Permission.PROSPECTING_VIEW: {ADM, COM, OPS, RO},
+    Permission.PROSPECTING_FUNNEL: {ADM, COM, OPS, FIN, RO},
+    Permission.PROSPECTING_REVEAL: {ADM, COM},
+    Permission.PROSPECTING_WORK: {ADM, COM},
+    Permission.PROSPECTING_SEND: {ADM, COM},
+    Permission.PROSPECTING_SEND_LARGE_BATCH: {ADM},
+    Permission.PROSPECTING_MANAGE: {ADM, COM},
+    Permission.PROSPECTING_REVIEW_MATCHES: {ADM, COM, OPS},
+    Permission.PROSPECTING_IMPORT: {ADM, OPS},
+    Permission.PROSPECTING_ADMIN: {ADM},
+    Permission.PROSPECTING_EXPORT: {ADM},
+    Permission.MCP_CONNECT: {ADM, COM, OPS, FIN, RO},
 }
 
 # One probe route per permission: exercises the real dependency, role by role.

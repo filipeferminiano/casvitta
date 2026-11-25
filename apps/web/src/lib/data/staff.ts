@@ -59,7 +59,26 @@ export const PERMISSIONS: Permission[] = [
   'staff.manage',
   'audit.view',
   'audit.export',
+  'prospecting.view',
+  'prospecting.funnel',
+  'prospecting.reveal',
+  'prospecting.work',
+  'prospecting.send',
+  'prospecting.send_large_batch',
+  'prospecting.manage',
+  'prospecting.review_matches',
+  'prospecting.import',
+  'prospecting.admin',
+  'prospecting.export',
+  'mcp.connect',
 ];
+
+/** Read-only permissions: Leitura holds only these (see READ_ONLY_PERMISSIONS in the API). */
+const READ_ONLY_PERMISSIONS: Permission[] = ['prospecting.view', 'prospecting.funnel', 'mcp.connect'];
+
+export function writesAnything(permissions: readonly Permission[]): boolean {
+  return permissions.some((p) => !READ_ONLY_PERMISSIONS.includes(p));
+}
 
 /** Mirrors apps/api/app/domains/staff/permissions.py for the matrix on screen (BO8). The API
  * enforces the real thing; this table only draws it. */
@@ -73,10 +92,35 @@ export const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'contacts.reveal',
     'accounts.view_as',
     'audit.view',
+    'prospecting.view',
+    'prospecting.funnel',
+    'prospecting.review_matches',
+    'prospecting.import',
+    'mcp.connect',
   ],
-  commercial: ['captures.handle', 'contacts.export', 'contacts.reveal', 'audit.view'],
-  finance: ['contacts.reveal', 'accounts.view_as', 'billing.manage', 'audit.view'],
-  read_only: [],
+  commercial: [
+    'captures.handle',
+    'contacts.export',
+    'contacts.reveal',
+    'audit.view',
+    'prospecting.view',
+    'prospecting.funnel',
+    'prospecting.reveal',
+    'prospecting.work',
+    'prospecting.send',
+    'prospecting.manage',
+    'prospecting.review_matches',
+    'mcp.connect',
+  ],
+  finance: [
+    'contacts.reveal',
+    'accounts.view_as',
+    'billing.manage',
+    'audit.view',
+    'prospecting.funnel',
+    'mcp.connect',
+  ],
+  read_only: ['prospecting.view', 'prospecting.funnel', 'mcp.connect'],
 };
 
 const ROOT = 'staff';

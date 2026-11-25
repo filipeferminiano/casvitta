@@ -1,0 +1,195 @@
+"""Broker prospecting in the backoffice (BO17-BO22). Thin: logic lives in app.domains.prospecting.
+
+One permission dependency per action (matrix in app/domains/staff/permissions.py). The module is
+off unless "prospecting" is in BACKOFFICE_MODULES.
+"""
+
+from __future__ import annotations
+
+import uuid
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
+from pydantic import ValidationError
+
+from app.api.v1.staff_deps import SessionDep, SettingsDep, require_permission
+from app.core.crypto import FieldCipher
+from app.core.errors import AppError
+from app.domains.prospecting import contacts, importer
+from app.domains.prospecting.importer import (
+    DecisionsIn,
+    DuplicateOut,
+    ImportJobOut,
+    LinkIn,
+    MappingIn,
+    Page,
+    SuggestionOut,
+    UploadMeta,
+)
+from app.domains.prospecting.models import ImportSourceKind
+from app.domains.staff.audit import Actor
+from app.domains.staff.permissions import Permission
+
+
+def _module_on(settings: SettingsDep) -> None:
+    if "prospecting" not in settings.backoffice_modules:
+        raise AppError("not_found", status_code=404)
+
+
+def get_cipher(settings: SettingsDep) -> FieldCipher:
+    return FieldCipher.from_settings(settings)
+
+
+CipherDep = Annotated[FieldCipher, Depends(get_cipher)]
+View = Annotated[Actor, Depends(require_permission(Permission.PROSPECTING_VIEW))]
+Import = Annotated[Actor, Depends(require_permission(Permission.PROSPECTING_IMPORT))]
+Reveal = Annotated[Actor, Depends(require_permission(Permission.PROSPECTING_REVEAL))]
+
+router = APIRouter(
+    prefix="/staff/prospecting", tags=["prospecting"], dependencies=[Depends(_module_on)]
+)
+
+
+# ------------------------------------------------------------------ import (BO21)
+
+
+@router.get("/imports", response_model=list[ImportJobOut], operation_id="listProspectImports")
+async def list_imports(actor: View, session: SessionDep) -> list[ImportJobOut]:
+    return await importer.list_jobs(session)
+
+
+@router.post(
+    "/imports", response_model=ImportJobOut, status_code=201, operation_id="uploadProspectImport"
+)
+async def upload_import(  # noqa: PLR0917
+    actor: Import,
+    session: SessionDep,
+    settings: SettingsDep,
+    cipher: CipherDep,
+    file: Annotated[UploadFile, File()],
+    source_kind: Annotated[ImportSourceKind, Form()],
+    source_label: Annotated[str, Form()],
+    legal_basis_note: Annotated[str, Form()] = importer.DEFAULT_LEGAL_BASIS,
+) -> ImportJobOut:
+    try:
+        meta = UploadMeta(
+            source_kind=source_kind, source_label=source_label, legal_basis_note=legal_basis_note
+        )
+    except ValidationError as exc:
+        raise AppError("validation_error", status_code=422) from exc
+    # Read one byte past the limit so an oversized file is refused without loading all of it.
+    data = await file.read(settings.prospect_import_max_bytes + 1)
+    result = await importer.upload(
+        session, actor, cipher, settings, file.filename or "importacao", data, meta
+    )
+    await session.commit()
+    return result
+
+
+@router.get("/imports/{job_id}", response_model=ImportJobOut, operation_id="getProspectImport")
+async def get_import(job_id: uuid.UUID, actor: View, session: SessionDep) -> ImportJobOut:
+    return await importer.get_job(session, job_id)
+
+
+@router.put(
+    "/imports/{job_id}/mapping", response_model=ImportJobOut, operation_id="mapProspectImport"
+)
+async def map_import(
+    job_id: uuid.UUID, payload: MappingIn, actor: Import, session: SessionDep, cipher: CipherDep
+) -> ImportJobOut:
+    result = await importer.apply_mapping(session, actor, cipher, job_id, payload)
+    await session.commit()
+    return result
+
+
+@router.get(
+    "/imports/{job_id}/duplicates",
+    response_model=Page[DuplicateOut],
+    operation_id="listProspectImportDuplicates",
+)
+async def import_duplicates(
+    job_id: uuid.UUID,
+    actor: View,
+    session: SessionDep,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> Page[DuplicateOut]:
+    return await importer.duplicates(session, job_id, offset)
+
+
+@router.post(
+    "/imports/{job_id}/decisions",
+    response_model=ImportJobOut,
+    operation_id="decideProspectImportDuplicates",
+)
+async def decide_duplicates(
+    job_id: uuid.UUID, payload: DecisionsIn, actor: Import, session: SessionDep
+) -> ImportJobOut:
+    result = await importer.decide(session, actor, job_id, payload)
+    await session.commit()
+    return result
+
+
+@router.get(
+    "/imports/{job_id}/suggestions",
+    response_model=Page[SuggestionOut],
+    operation_id="listProspectImportSuggestions",
+)
+async def import_suggestions(
+    job_id: uuid.UUID,
+    actor: View,
+    session: SessionDep,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> Page[SuggestionOut]:
+    return await importer.suggestions(session, job_id, offset)
+
+
+@router.post(
+    "/imports/{job_id}/links", response_model=ImportJobOut, operation_id="linkProspectImportAgency"
+)
+async def link_agency(
+    job_id: uuid.UUID, payload: LinkIn, actor: Import, session: SessionDep
+) -> ImportJobOut:
+    result = await importer.set_link(session, actor, job_id, payload)
+    await session.commit()
+    return result
+
+
+@router.post("/imports/{job_id}/run", response_model=ImportJobOut, operation_id="runProspectImport")
+async def run_import(
+    job_id: uuid.UUID, actor: Import, session: SessionDep, settings: SettingsDep, cipher: CipherDep
+) -> ImportJobOut:
+    """Imports for a few seconds and returns progress; call again until it says completed.
+    After a failure the same call resumes from the last committed line."""
+    return await importer.run_step(session, actor, cipher, settings, job_id)
+
+
+@router.post(
+    "/imports/{job_id}/cancel", response_model=ImportJobOut, operation_id="cancelProspectImport"
+)
+async def cancel_import(job_id: uuid.UUID, actor: Import, session: SessionDep) -> ImportJobOut:
+    result = await importer.cancel(session, actor, job_id)
+    await session.commit()
+    return result
+
+
+# ------------------------------------------------------------------ contacts (LGPD)
+
+
+@router.post(
+    "/prospects/{prospect_id}/contact-points/{contact_point_id}/reveal",
+    response_model=contacts.ProspectRevealOut,
+    operation_id="revealProspectContact",
+)
+async def reveal_contact(  # noqa: PLR0917
+    prospect_id: uuid.UUID,
+    contact_point_id: uuid.UUID,
+    payload: contacts.ProspectRevealIn,
+    actor: Reveal,
+    session: SessionDep,
+    cipher: CipherDep,
+) -> contacts.ProspectRevealOut:
+    result = await contacts.reveal(
+        session, actor, cipher, prospect_id, contact_point_id, payload.reason
+    )
+    await session.commit()
+    return result

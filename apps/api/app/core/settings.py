@@ -104,6 +104,15 @@ class Settings(BaseSettings):
     moderation_price_deviation_pct: int = 25
     moderation_min_comparables: int = 5
     moderation_max_photo_text_ratio: float = 0.15
+    # Broker prospecting (BO17-BO22). Contact points are encrypted at rest with AES-256-GCM and
+    # looked up through an HMAC blind index; both keys are 32 random bytes in base64 and live in
+    # Secret Manager. Development and tests derive fixed keys (never production, see below).
+    prospect_data_key: SecretStr | None = None
+    prospect_index_key: SecretStr | None = None
+    prospect_import_max_bytes: int = 15 * 1024 * 1024
+    prospect_import_max_rows: int = 100_000
+    # One import "run" call works this many seconds, then returns progress (resumable).
+    prospect_import_step_seconds: float = 20.0
     # Owner requests go back to the queue when the broker does not accept within this time.
     capture_assignment_timeout_hours: int = 24
     # CRECI review promise shown at sign-up ("1 dia útil"): older requests get the SLA badge.
@@ -213,6 +222,12 @@ class Settings(BaseSettings):
             raise ValueError("DEV_OUTBOX_ENABLED is for end-to-end tests, never production")
         if self.app_env == "production" and self.public_listings_include_demo:
             raise ValueError("PUBLIC_LISTINGS_INCLUDE_DEMO never runs in production (rule 7)")
+        if (
+            self.app_env == "production"
+            and "prospecting" in self.backoffice_modules
+            and not (self.prospect_data_key and self.prospect_index_key)
+        ):
+            raise ValueError("Prospecting needs PROSPECT_DATA_KEY and PROSPECT_INDEX_KEY")
         if self.stripe_secret_key and not self.stripe_webhook_secret:
             raise ValueError("STRIPE_SECRET_KEY needs STRIPE_WEBHOOK_SECRET (webhook signatures)")
         if self.app_env == "production" and self.billing_enabled and not self.stripe_secret_key:

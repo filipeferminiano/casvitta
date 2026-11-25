@@ -29,6 +29,7 @@ import {
   useAddNote,
   useStaffMe,
   viewAsCustomer,
+  writesAnything,
   type AccountRow,
   type AccountView,
   type Account360,
@@ -462,7 +463,7 @@ function NotesPanel({
   const add = useAddNote();
   const toast = useToast();
   const [body, setBody] = useState('');
-  const canWrite = (me?.permissions.length ?? 0) > 0;
+  const canWrite = writesAnything(me?.permissions ?? []);
   return (
     <Panel title={t('title')}>
       {canWrite ? (

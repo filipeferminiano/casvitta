@@ -153,5 +153,22 @@
   "email.payment_failed.subject": "Não conseguimos cobrar seu plano Casvitta",
   "email.payment_failed.text": "Olá, {name}.\n\nO cartão cadastrado recusou a cobrança do seu plano. Seu plano continua ativo enquanto tentamos de novo nos próximos dias.\n\nPara não voltar ao plano Grátis, atualize o cartão em Plano e uso > Gerenciar pagamento:\n{link}\n\nSeus imóveis, contatos e páginas não são apagados.\n\nCasvitta",
   "invalid_signature": "Assinatura do evento inválida.",
-  "add_on_needs_subscription": "Pacotes adicionais são somados a um plano pago pelo cartão. Assine um plano primeiro."
+  "add_on_needs_subscription": "Pacotes adicionais são somados a um plano pago pelo cartão. Assine um plano primeiro.",
+  "prospecting.opt_in_source_invalid": "Essa origem não vale como opt-in. Use o link do e-mail, o formulário do site, um pedido por telefone ou uma conversa que o corretor começou.",
+  "prospecting.opt_in_proof_missing": "Falta a prova do opt-in ({fields}). Registre quem, quando, onde e o texto mostrado.",
+  "prospecting.suppressed": "Este corretor pediu para não ser contatado. Nenhuma mensagem pode ser enviada.",
+  "prospecting.import_file_unreadable": "Não conseguimos ler o arquivo. Salve como CSV ou XLSX e envie de novo.",
+  "prospecting.import_file_type": "Envie um arquivo CSV ou XLSX.",
+  "prospecting.import_file_empty": "O arquivo não tem linhas além do cabeçalho.",
+  "prospecting.import_duplicate_headers": "Duas colunas têm o mesmo nome. Renomeie uma delas e envie de novo.",
+  "prospecting.import_too_many_rows": "O arquivo passa de {max} linhas. Divida em partes menores.",
+  "prospecting.import_file_too_large": "O arquivo passa de {max_mb} MB. Divida em partes menores.",
+  "prospecting.import_same_file": "Este arquivo já foi enviado. Abra a importação que já existe no histórico.",
+  "prospecting.import_not_editable": "Esta importação já começou e não pode mais ser alterada.",
+  "prospecting.import_mapping_invalid": "O mapeamento usa colunas ou campos que não existem neste arquivo.",
+  "prospecting.import_mapping_missing": "Escolha a coluna de: {fields}.",
+  "prospecting.import_create_new_bulk": "\"Criar novo\" é decidido linha a linha.",
+  "prospecting.import_create_new_creci": "A linha {line} tem o mesmo CRECI de um registro que já existe. Escolha mesclar ou manter o existente.",
+  "prospecting.import_not_ready": "Termine a revisão antes de importar.",
+  "prospecting.import_duplicates_pending": "Faltam {count} duplicadas para decidir antes de importar."
 }

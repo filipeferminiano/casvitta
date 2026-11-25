@@ -4144,6 +4144,720 @@
         }
       }
     },
+    "/v1/staff/prospecting/imports": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "List Imports",
+        "operationId": "listProspectImports",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ImportJobOut"
+                  },
+                  "title": "Response Listprospectimports"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Upload Import",
+        "operationId": "uploadProspectImport",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_uploadProspectImport"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Get Import",
+        "operationId": "getProspectImport",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/mapping": {
+      "put": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Map Import",
+        "operationId": "mapProspectImport",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MappingIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/duplicates": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Import Duplicates",
+        "operationId": "listProspectImportDuplicates",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_DuplicateOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/decisions": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Decide Duplicates",
+        "operationId": "decideProspectImportDuplicates",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/suggestions": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Import Suggestions",
+        "operationId": "listProspectImportSuggestions",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_SuggestionOut_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/links": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Link Agency",
+        "operationId": "linkProspectImportAgency",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/run": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Run Import",
+        "description": "Imports for a few seconds and returns progress; call again until it says completed.\nAfter a failure the same call resumes from the last committed line.",
+        "operationId": "runProspectImport",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/imports/{job_id}/cancel": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Cancel Import",
+        "operationId": "cancelProspectImport",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Job Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportJobOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/contact-points/{contact_point_id}/reveal": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Reveal Contact",
+        "operationId": "revealProspectContact",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "contact_point_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Contact Point Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProspectRevealIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProspectRevealOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/properties": {
       "get": {
         "tags": [
@@ -8724,6 +9438,34 @@
         ],
         "title": "Body_uploadPagePhoto"
       },
+      "Body_uploadProspectImport": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "source_kind": {
+            "$ref": "#/components/schemas/ImportSourceKind"
+          },
+          "source_label": {
+            "type": "string",
+            "title": "Source Label"
+          },
+          "legal_basis_note": {
+            "type": "string",
+            "title": "Legal Basis Note",
+            "default": "Prospecção B2B por legítimo interesse; opt-out em toda mensagem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file",
+          "source_kind",
+          "source_label"
+        ],
+        "title": "Body_uploadProspectImport"
+      },
       "BookIn": {
         "properties": {
           "person_id": {
@@ -10919,6 +11661,47 @@
         "title": "CreciReviewStatus",
         "description": "Staff review of the CRECI (BO2). Only \"verified\" lets the broker publish (rule 1)."
       },
+      "DecisionItem": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/DuplicateDecision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "decision"
+        ],
+        "title": "DecisionItem"
+      },
+      "DecisionsIn": {
+        "properties": {
+          "all": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DuplicateDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionItem"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "title": "DecisionsIn"
+      },
       "DeclineIn": {
         "properties": {
           "reason": {
@@ -11218,6 +12001,56 @@
           "detached"
         ],
         "title": "DomainStatus"
+      },
+      "DuplicateDecision": {
+        "type": "string",
+        "enum": [
+          "merge",
+          "keep_existing",
+          "create_new"
+        ],
+        "title": "DuplicateDecision"
+      },
+      "DuplicateOut": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "match_on": {
+            "$ref": "#/components/schemas/MatchOn"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DuplicateDecision"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "can_create_new": {
+            "type": "boolean",
+            "title": "Can Create New"
+          },
+          "existing": {
+            "$ref": "#/components/schemas/RecordSide"
+          },
+          "incoming": {
+            "$ref": "#/components/schemas/RecordSide"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "match_on",
+          "decision",
+          "can_create_new",
+          "existing",
+          "incoming"
+        ],
+        "title": "DuplicateOut"
       },
       "EmailLinkIn": {
         "properties": {
@@ -11670,6 +12503,191 @@
           "today"
         ],
         "title": "HomeOut"
+      },
+      "ImportJobOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "file_name": {
+            "type": "string",
+            "title": "File Name"
+          },
+          "source_kind": {
+            "$ref": "#/components/schemas/ImportSourceKind"
+          },
+          "source_label": {
+            "type": "string",
+            "title": "Source Label"
+          },
+          "legal_basis_note": {
+            "type": "string",
+            "title": "Legal Basis Note"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ImportStatus"
+          },
+          "detected_columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Detected Columns"
+          },
+          "column_mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Column Mapping"
+          },
+          "suggested_mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Suggested Mapping"
+          },
+          "missing_required": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing Required"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "total_rows": {
+            "type": "integer",
+            "title": "Total Rows"
+          },
+          "to_process": {
+            "type": "integer",
+            "title": "To Process"
+          },
+          "processed_rows": {
+            "type": "integer",
+            "title": "Processed Rows"
+          },
+          "duplicates_pending": {
+            "type": "integer",
+            "title": "Duplicates Pending"
+          },
+          "suggestions_pending": {
+            "type": "integer",
+            "title": "Suggestions Pending"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "file_name",
+          "source_kind",
+          "source_label",
+          "legal_basis_note",
+          "status",
+          "detected_columns",
+          "column_mapping",
+          "suggested_mapping",
+          "missing_required",
+          "counts",
+          "total_rows",
+          "to_process",
+          "processed_rows",
+          "duplicates_pending",
+          "suggestions_pending",
+          "error",
+          "created_by",
+          "created_at",
+          "started_at",
+          "finished_at",
+          "is_demo"
+        ],
+        "title": "ImportJobOut"
+      },
+      "ImportSourceKind": {
+        "type": "string",
+        "enum": [
+          "purchased_list",
+          "creci_public",
+          "partner",
+          "other"
+        ],
+        "title": "ImportSourceKind"
+      },
+      "ImportStatus": {
+        "type": "string",
+        "enum": [
+          "uploaded",
+          "mapped",
+          "running",
+          "failed",
+          "completed",
+          "cancelled"
+        ],
+        "title": "ImportStatus"
       },
       "InboxItem": {
         "properties": {
@@ -12510,6 +13528,24 @@
         ],
         "title": "LeadSummary"
       },
+      "LinkIn": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "accept": {
+            "type": "boolean",
+            "title": "Accept"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "accept"
+        ],
+        "title": "LinkIn"
+      },
       "ListingOut": {
         "properties": {
           "channel": {
@@ -12573,6 +13609,39 @@
           "suspended"
         ],
         "title": "ListingStatus"
+      },
+      "MappingIn": {
+        "properties": {
+          "mapping": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Mapping"
+          },
+          "default_uf": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Default Uf",
+            "default": "SP"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mapping"
+        ],
+        "title": "MappingIn"
+      },
+      "MatchOn": {
+        "type": "string",
+        "enum": [
+          "creci",
+          "cnpj",
+          "contact",
+          "in_file"
+        ],
+        "title": "MatchOn"
       },
       "MatchingContact": {
         "properties": {
@@ -14460,6 +15529,48 @@
         "type": "object",
         "title": "PageUpdate"
       },
+      "Page_DuplicateOut_": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/DuplicateOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "Page[DuplicateOut]"
+      },
+      "Page_SuggestionOut_": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "Page[SuggestionOut]"
+      },
       "PagesQueueOut": {
         "properties": {
           "counts": {
@@ -14525,7 +15636,19 @@
           "billing.manage",
           "staff.manage",
           "audit.view",
-          "audit.export"
+          "audit.export",
+          "prospecting.view",
+          "prospecting.funnel",
+          "prospecting.reveal",
+          "prospecting.work",
+          "prospecting.send",
+          "prospecting.send_large_batch",
+          "prospecting.manage",
+          "prospecting.review_matches",
+          "prospecting.import",
+          "prospecting.admin",
+          "prospecting.export",
+          "mcp.connect"
         ],
         "title": "Permission"
       },
@@ -15825,6 +16948,64 @@
         ],
         "title": "PropertyStatus"
       },
+      "ProspectChannel": {
+        "type": "string",
+        "enum": [
+          "email",
+          "whatsapp",
+          "phone"
+        ],
+        "title": "ProspectChannel"
+      },
+      "ProspectCreciStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "suspended",
+          "cancelled",
+          "unknown"
+        ],
+        "title": "ProspectCreciStatus"
+      },
+      "ProspectRevealIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 5,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "ProspectRevealIn"
+      },
+      "ProspectRevealOut": {
+        "properties": {
+          "contact_point_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Contact Point Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ProspectChannel"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contact_point_id",
+          "channel",
+          "value"
+        ],
+        "title": "ProspectRevealOut"
+      },
       "PublicBroker": {
         "properties": {
           "display_name": {
@@ -16647,6 +17828,64 @@
           "code"
         ],
         "title": "ReauthCodeIn"
+      },
+      "RecordSide": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creci": {
+            "type": "string",
+            "title": "Creci"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "agency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency"
+          },
+          "creci_status": {
+            "$ref": "#/components/schemas/ProspectCreciStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "creci",
+          "phone",
+          "email",
+          "agency",
+          "creci_status"
+        ],
+        "title": "RecordSide"
       },
       "Redirect": {
         "properties": {
@@ -18273,6 +19512,54 @@
         ],
         "title": "SubscriptionStatus",
         "description": "Mirrors the provider. `active` and `past_due` (Stripe still retrying) keep the plan;\n`unpaid`, `canceled` and `incomplete_expired` put the workspace back on Grátis."
+      },
+      "SuggestionOut": {
+        "properties": {
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creci": {
+            "type": "string",
+            "title": "Creci"
+          },
+          "agency_name": {
+            "type": "string",
+            "title": "Agency Name"
+          },
+          "agency_creci": {
+            "type": "string",
+            "title": "Agency Creci"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "same_phone",
+              "email_domain",
+              "agency_name"
+            ],
+            "title": "Reason"
+          },
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "line",
+          "name",
+          "creci",
+          "agency_name",
+          "agency_creci",
+          "reason",
+          "accepted"
+        ],
+        "title": "SuggestionOut"
       },
       "SyncStatus": {
         "type": "string",

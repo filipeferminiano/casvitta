@@ -1257,6 +1257,181 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/prospecting/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Imports */
+        get: operations["listProspectImports"];
+        put?: never;
+        /** Upload Import */
+        post: operations["uploadProspectImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Import */
+        get: operations["getProspectImport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/mapping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Map Import */
+        put: operations["mapProspectImport"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/duplicates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Import Duplicates */
+        get: operations["listProspectImportDuplicates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Duplicates */
+        post: operations["decideProspectImportDuplicates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Import Suggestions */
+        get: operations["listProspectImportSuggestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Link Agency */
+        post: operations["linkProspectImportAgency"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run Import
+         * @description Imports for a few seconds and returns progress; call again until it says completed.
+         *     After a failure the same call resumes from the last committed line.
+         */
+        post: operations["runProspectImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/imports/{job_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Import */
+        post: operations["cancelProspectImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/prospects/{prospect_id}/contact-points/{contact_point_id}/reveal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reveal Contact */
+        post: operations["revealProspectContact"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/properties": {
         parameters: {
             query?: never;
@@ -2938,6 +3113,19 @@ export interface components {
             /** Photo */
             photo: string;
         };
+        /** Body_uploadProspectImport */
+        Body_uploadProspectImport: {
+            /** File */
+            file: string;
+            source_kind: components["schemas"]["ImportSourceKind"];
+            /** Source Label */
+            source_label: string;
+            /**
+             * Legal Basis Note
+             * @default Prospecção B2B por legítimo interesse; opt-out em toda mensagem
+             */
+            legal_basis_note: string;
+        };
         /** BookIn */
         BookIn: {
             /**
@@ -3605,6 +3793,18 @@ export interface components {
          * @enum {string}
          */
         CreciReviewStatus: "pending" | "correction_requested" | "verified" | "rejected";
+        /** DecisionItem */
+        DecisionItem: {
+            /** Line */
+            line: number;
+            decision: components["schemas"]["DuplicateDecision"];
+        };
+        /** DecisionsIn */
+        DecisionsIn: {
+            all?: components["schemas"]["DuplicateDecision"] | null;
+            /** Items */
+            items?: components["schemas"]["DecisionItem"][];
+        };
         /** DeclineIn */
         DeclineIn: {
             /** Reason */
@@ -3700,6 +3900,22 @@ export interface components {
          * @enum {string}
          */
         DomainStatus: "pending" | "provisioning" | "active" | "error" | "detached";
+        /**
+         * DuplicateDecision
+         * @enum {string}
+         */
+        DuplicateDecision: "merge" | "keep_existing" | "create_new";
+        /** DuplicateOut */
+        DuplicateOut: {
+            /** Line */
+            line: number;
+            match_on: components["schemas"]["MatchOn"];
+            decision: components["schemas"]["DuplicateDecision"] | null;
+            /** Can Create New */
+            can_create_new: boolean;
+            existing: components["schemas"]["RecordSide"];
+            incoming: components["schemas"]["RecordSide"];
+        };
         /** EmailLinkIn */
         EmailLinkIn: {
             /** Email */
@@ -3855,6 +4071,73 @@ export interface components {
             next_step: ("creci" | "first_property" | "first_publication" | "profile" | "first_contact" | "first_reply") | null;
             today: components["schemas"]["TodayOut"];
         };
+        /** ImportJobOut */
+        ImportJobOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** File Name */
+            file_name: string;
+            source_kind: components["schemas"]["ImportSourceKind"];
+            /** Source Label */
+            source_label: string;
+            /** Legal Basis Note */
+            legal_basis_note: string;
+            status: components["schemas"]["ImportStatus"];
+            /** Detected Columns */
+            detected_columns: string[];
+            /** Column Mapping */
+            column_mapping: {
+                [key: string]: string;
+            };
+            /** Suggested Mapping */
+            suggested_mapping: {
+                [key: string]: string;
+            };
+            /** Missing Required */
+            missing_required: string[];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Total Rows */
+            total_rows: number;
+            /** To Process */
+            to_process: number;
+            /** Processed Rows */
+            processed_rows: number;
+            /** Duplicates Pending */
+            duplicates_pending: number;
+            /** Suggestions Pending */
+            suggestions_pending: number;
+            /** Error */
+            error: string | null;
+            /** Created By */
+            created_by: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Started At */
+            started_at: string | null;
+            /** Finished At */
+            finished_at: string | null;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /**
+         * ImportSourceKind
+         * @enum {string}
+         */
+        ImportSourceKind: "purchased_list" | "creci_public" | "partner" | "other";
+        /**
+         * ImportStatus
+         * @enum {string}
+         */
+        ImportStatus: "uploaded" | "mapped" | "running" | "failed" | "completed" | "cancelled";
         /** InboxItem */
         InboxItem: {
             /**
@@ -4118,6 +4401,13 @@ export interface components {
             /** Automations Paused */
             automations_paused: boolean;
         };
+        /** LinkIn */
+        LinkIn: {
+            /** Line */
+            line: number;
+            /** Accept */
+            accept: boolean;
+        };
         /** ListingOut */
         ListingOut: {
             channel: components["schemas"]["Channel"];
@@ -4133,6 +4423,23 @@ export interface components {
          * @enum {string}
          */
         ListingStatus: "draft" | "pending_review" | "published" | "unpublished" | "suspended";
+        /** MappingIn */
+        MappingIn: {
+            /** Mapping */
+            mapping: {
+                [key: string]: string;
+            };
+            /**
+             * Default Uf
+             * @default SP
+             */
+            default_uf: string;
+        };
+        /**
+         * MatchOn
+         * @enum {string}
+         */
+        MatchOn: "creci" | "cnpj" | "contact" | "in_file";
         /** MatchingContact */
         MatchingContact: {
             /**
@@ -4723,6 +5030,20 @@ export interface components {
             /** Onboarding Dismissed */
             onboarding_dismissed?: boolean | null;
         };
+        /** Page[DuplicateOut] */
+        Page_DuplicateOut_: {
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["DuplicateOut"][];
+        };
+        /** Page[SuggestionOut] */
+        Page_SuggestionOut_: {
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["SuggestionOut"][];
+        };
         /** PagesQueueOut */
         PagesQueueOut: {
             /** Counts */
@@ -4750,7 +5071,7 @@ export interface components {
          * Permission
          * @enum {string}
          */
-        Permission: "creci.verify" | "captures.handle" | "contacts.export" | "listings.moderate" | "contacts.reveal" | "accounts.view_as" | "billing.manage" | "staff.manage" | "audit.view" | "audit.export";
+        Permission: "creci.verify" | "captures.handle" | "contacts.export" | "listings.moderate" | "contacts.reveal" | "accounts.view_as" | "billing.manage" | "staff.manage" | "audit.view" | "audit.export" | "prospecting.view" | "prospecting.funnel" | "prospecting.reveal" | "prospecting.work" | "prospecting.send" | "prospecting.send_large_batch" | "prospecting.manage" | "prospecting.review_matches" | "prospecting.import" | "prospecting.admin" | "prospecting.export" | "mcp.connect";
         /** PlaceRef */
         PlaceRef: {
             /** Slug */
@@ -5083,6 +5404,32 @@ export interface components {
          * @enum {string}
          */
         PropertyStatus: "draft" | "active" | "paused" | "sold" | "rented";
+        /**
+         * ProspectChannel
+         * @enum {string}
+         */
+        ProspectChannel: "email" | "whatsapp" | "phone";
+        /**
+         * ProspectCreciStatus
+         * @enum {string}
+         */
+        ProspectCreciStatus: "active" | "inactive" | "suspended" | "cancelled" | "unknown";
+        /** ProspectRevealIn */
+        ProspectRevealIn: {
+            /** Reason */
+            reason: string;
+        };
+        /** ProspectRevealOut */
+        ProspectRevealOut: {
+            /**
+             * Contact Point Id
+             * Format: uuid
+             */
+            contact_point_id: string;
+            channel: components["schemas"]["ProspectChannel"];
+            /** Value */
+            value: string;
+        };
         /** PublicBroker */
         PublicBroker: {
             /** Display Name */
@@ -5328,6 +5675,20 @@ export interface components {
         ReauthCodeIn: {
             /** Code */
             code: string;
+        };
+        /** RecordSide */
+        RecordSide: {
+            /** Name */
+            name: string;
+            /** Creci */
+            creci: string;
+            /** Phone */
+            phone: string | null;
+            /** Email */
+            email: string | null;
+            /** Agency */
+            agency: string | null;
+            creci_status: components["schemas"]["ProspectCreciStatus"];
         };
         /** Redirect */
         Redirect: {
@@ -5889,6 +6250,26 @@ export interface components {
          * @enum {string}
          */
         SubscriptionStatus: "incomplete" | "incomplete_expired" | "active" | "past_due" | "unpaid" | "canceled" | "paused" | "trialing";
+        /** SuggestionOut */
+        SuggestionOut: {
+            /** Line */
+            line: number;
+            /** Name */
+            name: string;
+            /** Creci */
+            creci: string;
+            /** Agency Name */
+            agency_name: string;
+            /** Agency Creci */
+            agency_creci: string;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "same_phone" | "email_domain" | "agency_name";
+            /** Accepted */
+            accepted: boolean;
+        };
         /**
          * SyncStatus
          * @enum {string}
@@ -8540,6 +8921,390 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AcceptOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listProspectImports: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    uploadProspectImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_uploadProspectImport"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getProspectImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    mapProspectImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MappingIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listProspectImportDuplicates: {
+        parameters: {
+            query?: {
+                offset?: number;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_DuplicateOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decideProspectImportDuplicates: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listProspectImportSuggestions: {
+        parameters: {
+            query?: {
+                offset?: number;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_SuggestionOut_"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    linkProspectImportAgency: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    runProspectImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    cancelProspectImport: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportJobOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revealProspectContact: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                prospect_id: string;
+                contact_point_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProspectRevealIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProspectRevealOut"];
                 };
             };
             /** @description Validation Error */

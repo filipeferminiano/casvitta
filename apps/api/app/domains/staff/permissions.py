@@ -23,14 +23,48 @@ class Permission(StrEnum):
     # Not in the mockup matrix (decided with the product owner on 21/11/2026):
     VIEW_AUDIT = "audit.view"  # everyone except Leitura
     EXPORT_AUDIT = "audit.export"  # Admin only
+    # Broker prospecting (BO17-BO22), matrix in docs/prompts/PROMPT_PROSPECTING_BUILD.md. Separate
+    # from the customer-data permissions above: operations and finance reveal customers'
+    # contacts, not prospects'.
+    PROSPECTING_VIEW = "prospecting.view"  # Fila, 360, histórico de importação
+    PROSPECTING_FUNNEL = "prospecting.funnel"  # Funil e experimento (BO20)
+    PROSPECTING_REVEAL = "prospecting.reveal"  # Ver contato completo de um prospect
+    PROSPECTING_WORK = "prospecting.work"  # Eventos, notas, tarefas e rascunhos
+    PROSPECTING_SEND = "prospecting.send"  # Aprovar e enviar (um ou lote até 20)
+    PROSPECTING_SEND_LARGE_BATCH = "prospecting.send_large_batch"  # Lote acima de 20
+    PROSPECTING_MANAGE = "prospecting.manage"  # Responsável, quadrante, estacionar, suprimir
+    PROSPECTING_REVIEW_MATCHES = "prospecting.review_matches"  # Revisar enriquecimento
+    PROSPECTING_IMPORT = "prospecting.import"  # Importar base (BO21)
+    PROSPECTING_ADMIN = "prospecting.admin"  # Acesso do Claude, limites, pesos, modo alcance
+    PROSPECTING_EXPORT = "prospecting.export"  # Exportar os dados de um prospect (LGPD)
+    MCP_CONNECT = "mcp.connect"  # Conectar o próprio Claude (MCP)
 
 
 P = Permission
 
+_PROSPECTING_COMMERCIAL = {
+    P.PROSPECTING_VIEW,
+    P.PROSPECTING_FUNNEL,
+    P.PROSPECTING_REVEAL,
+    P.PROSPECTING_WORK,
+    P.PROSPECTING_SEND,
+    P.PROSPECTING_MANAGE,
+    P.PROSPECTING_REVIEW_MATCHES,
+    P.MCP_CONNECT,
+}
+_PROSPECTING_OPERATIONS = {
+    P.PROSPECTING_VIEW,
+    P.PROSPECTING_FUNNEL,
+    P.PROSPECTING_REVIEW_MATCHES,
+    P.PROSPECTING_IMPORT,
+    P.MCP_CONNECT,
+}
+
 ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
     StaffRole.ADMIN: frozenset(Permission),
     StaffRole.OPERATIONS: frozenset(
-        {
+        _PROSPECTING_OPERATIONS
+        | {
             P.VERIFY_CRECI,
             P.HANDLE_CAPTURES,
             P.EXPORT_CONTACTS,
@@ -41,13 +75,32 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
         }
     ),
     StaffRole.COMMERCIAL: frozenset(
-        {P.HANDLE_CAPTURES, P.EXPORT_CONTACTS, P.REVEAL_CONTACTS, P.VIEW_AUDIT}
+        _PROSPECTING_COMMERCIAL
+        | {P.HANDLE_CAPTURES, P.EXPORT_CONTACTS, P.REVEAL_CONTACTS, P.VIEW_AUDIT}
     ),
     StaffRole.FINANCE: frozenset(
-        {P.REVEAL_CONTACTS, P.VIEW_AS_CUSTOMER, P.MANAGE_BILLING, P.VIEW_AUDIT}
+        {
+            P.REVEAL_CONTACTS,
+            P.VIEW_AS_CUSTOMER,
+            P.MANAGE_BILLING,
+            P.VIEW_AUDIT,
+            P.PROSPECTING_FUNNEL,
+            P.MCP_CONNECT,
+        }
     ),
-    StaffRole.READ_ONLY: frozenset(),
+    StaffRole.READ_ONLY: frozenset({P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}),
 }
+
+# Permissions that only read. Leitura holds these and nothing else; "can write anything" checks
+# (notes on accounts) look past them.
+READ_ONLY_PERMISSIONS: frozenset[Permission] = frozenset(
+    {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}
+)
+
+
+def writes_anything(permissions: frozenset[Permission]) -> bool:
+    return bool(permissions - READ_ONLY_PERMISSIONS)
+
 
 # Actions that also need a recent proof of identity (email link or re-auth code).
 SENSITIVE: frozenset[Permission] = frozenset(
@@ -57,6 +110,8 @@ SENSITIVE: frozenset[Permission] = frozenset(
         P.VIEW_AS_CUSTOMER,
         P.MANAGE_STAFF,
         P.EXPORT_AUDIT,
+        P.PROSPECTING_REVEAL,
+        P.PROSPECTING_EXPORT,
     }
 )
 

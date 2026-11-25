@@ -13,6 +13,7 @@ from app.api.v1 import (
     me,
     pages,
     properties,
+    prospecting,
     staff,
     staff_ops,
 )
@@ -30,6 +31,7 @@ api_router.include_router(alerts.admin_router)
 api_router.include_router(staff.router)
 api_router.include_router(staff_ops.router)
 api_router.include_router(staff_ops.public_router)
+api_router.include_router(prospecting.router)
 api_router.include_router(properties.router)
 api_router.include_router(properties.public_router)
 api_router.include_router(billing.public_router)
