@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import app.models  # noqa: F401 - every table, for foreign keys across domains
 from app.core.logging import configure_logging, get_logger
 from app.core.settings import get_settings
 from app.core.time import utcnow

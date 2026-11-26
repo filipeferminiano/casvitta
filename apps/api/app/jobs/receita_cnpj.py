@@ -41,6 +41,7 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+import app.models  # noqa: F401 - every table, for foreign keys across domains
 from app.core.crypto import FieldCipher
 from app.core.logging import configure_logging, get_logger
 from app.core.settings import get_settings
