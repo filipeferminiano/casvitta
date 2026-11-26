@@ -46,7 +46,10 @@ const groups = (current: string): BackofficeNavGroup[] =>
     {
       key: 'prospecting',
       label: 'Prospecção',
-      items: [{ key: 'prospectingImport', href: '#', label: 'Importação', icon: Upload }],
+      items: [
+        { key: 'prospectingQueue', href: '#', label: 'Fila', icon: Users },
+        { key: 'prospectingImport', href: '#', label: 'Importação', icon: Upload },
+      ],
     },
     {
       key: 'clients',

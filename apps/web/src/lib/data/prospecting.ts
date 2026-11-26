@@ -175,3 +175,222 @@ export async function runImportStep(id: string): Promise<ImportJob> {
 export function downloadImportReport(id: string): Promise<void> {
   return downloadCsv(`/v1/staff/prospecting/imports/${id}/report.csv`, {});
 }
+
+// ------------------------------------------------------------------ queue (BO17) and 360 (BO18)
+
+export type QueueOut = components['schemas']['QueueOut'];
+export type QueueItem = components['schemas']['ProspectQueueItem'];
+export type Quadrant = components['schemas']['Quadrant'];
+export type ProspectOut = components['schemas']['ProspectOut'];
+export type LoggableEvent = components['schemas']['EventIn']['type'];
+export type EventChannel = NonNullable<components['schemas']['EventIn']['channel']>;
+export type ManualField = components['schemas']['ManualFactIn']['field'];
+
+export type QueueFilters = {
+  quadrant: Quadrant;
+  insufficient?: boolean;
+  mine?: boolean;
+  neighborhood?: string;
+  kind?: 'pf' | 'pj';
+  listings_min?: number;
+  owner?: string;
+  last_contact?: 'never' | '7d' | '30d' | 'older';
+  q?: string;
+  holdout?: boolean;
+  offset?: number;
+};
+
+const queueKeys = {
+  queue: (f: QueueFilters) => [ROOT, 'queue', f] as const,
+  prospect: (id: string) => [ROOT, 'prospect', id] as const,
+};
+
+export function useQueue(filters: QueueFilters) {
+  return useQuery({
+    queryKey: queueKeys.queue(filters),
+    queryFn: async () =>
+      unwrap(await staffApi.GET('/v1/staff/prospecting/queue', { params: { query: filters } })),
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** Opening a prospect is audited server-side. */
+export function useProspect(id: string | null) {
+  return useQuery({
+    queryKey: queueKeys.prospect(id ?? ''),
+    enabled: id !== null,
+    queryFn: async () =>
+      unwrap(
+        await staffApi.GET('/v1/staff/prospecting/prospects/{prospect_id}', {
+          params: { path: { prospect_id: id ?? '' } },
+        }),
+      ),
+  });
+}
+
+/** Writes refresh the queue and the open prospect. */
+function useProspectWrite<TInput, TOut>(write: (input: TInput) => Promise<TOut>) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: write,
+    onSettled: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: [ROOT, 'queue'] }),
+        client.invalidateQueries({ queryKey: [ROOT, 'prospect'] }),
+      ]),
+  });
+}
+
+export function useAddProspectNote() {
+  return useProspectWrite(async ({ id, body }: { id: string; body: string }) =>
+    unwrap(
+      await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/notes', {
+        params: { path: { prospect_id: id } },
+        body: { body },
+      }),
+    ),
+  );
+}
+
+export function useCreateProspectTask() {
+  return useProspectWrite(
+    async ({ id, title, dueAt }: { id: string; title: string; dueAt: string | null }) =>
+      unwrap(
+        await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/tasks', {
+          params: { path: { prospect_id: id } },
+          body: { title, due_at: dueAt, owner_staff_id: null },
+        }),
+      ),
+  );
+}
+
+export function useCompleteProspectTask() {
+  return useProspectWrite(async (taskId: string) =>
+    unwrap(
+      await staffApi.POST('/v1/staff/prospecting/tasks/{task_id}/complete', {
+        params: { path: { task_id: taskId } },
+      }),
+    ),
+  );
+}
+
+export function useLogProspectEvent() {
+  return useProspectWrite(
+    async (input: {
+      id: string;
+      type: LoggableEvent;
+      channel: EventChannel | null;
+      note: string;
+    }) =>
+      unwrap(
+        await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/events', {
+          params: { path: { prospect_id: input.id } },
+          body: { type: input.type, channel: input.channel, note: input.note || null, at: null },
+        }),
+      ),
+  );
+}
+
+export function useAssignProspects() {
+  return useProspectWrite(async (input: { ids: string[]; ownerId: string | null }) =>
+    unwrap(
+      await staffApi.POST('/v1/staff/prospecting/queue/assign', {
+        body: { prospect_ids: input.ids, owner_staff_id: input.ownerId },
+      }),
+    ),
+  );
+}
+
+export function useParkProspects() {
+  return useProspectWrite(async (input: { ids: string[]; reason: string }) =>
+    unwrap(
+      await staffApi.POST('/v1/staff/prospecting/queue/park', {
+        body: { prospect_ids: input.ids, reason: input.reason },
+      }),
+    ),
+  );
+}
+
+export function useSetQuadrant() {
+  return useProspectWrite(
+    async (input: { id: string; quadrant: Quadrant | null; reason: string }) =>
+      unwrap(
+        await staffApi.PUT('/v1/staff/prospecting/prospects/{prospect_id}/quadrant', {
+          params: { path: { prospect_id: input.id } },
+          body: { quadrant: input.quadrant, reason: input.reason },
+        }),
+      ),
+  );
+}
+
+export function useSuppressProspect() {
+  return useProspectWrite(
+    async (input: {
+      id: string;
+      scope: 'channel' | 'all';
+      channel: 'email' | 'whatsapp' | 'phone' | null;
+      reason: string;
+    }) =>
+      unwrap(
+        await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/suppress', {
+          params: { path: { prospect_id: input.id } },
+          body: { scope: input.scope, channel: input.channel, reason: input.reason },
+        }),
+      ),
+  );
+}
+
+export function useReviewEnrichment() {
+  return useProspectWrite(
+    async (input: { id: string; recordId: string; decision: 'confirmed' | 'rejected' }) =>
+      unwrap(
+        await staffApi.POST(
+          '/v1/staff/prospecting/prospects/{prospect_id}/enrichment/{record_id}/review',
+          {
+            params: { path: { prospect_id: input.id, record_id: input.recordId } },
+            body: { decision: input.decision },
+          },
+        ),
+      ),
+  );
+}
+
+export function useAddEnrichment() {
+  return useProspectWrite(
+    async (input: {
+      id: string;
+      field: ManualField;
+      value: number | string | boolean | Record<string, unknown>;
+      sourceLabel: string;
+    }) =>
+      unwrap(
+        await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/enrichment', {
+          params: { path: { prospect_id: input.id } },
+          body: { field: input.field, value: input.value, source_label: input.sourceLabel },
+        }),
+      ),
+  );
+}
+
+export function useRescoreProspect() {
+  return useProspectWrite(async (id: string) =>
+    unwrap(
+      await staffApi.POST('/v1/staff/prospecting/prospects/{prospect_id}/rescore', {
+        params: { path: { prospect_id: id } },
+      }),
+    ),
+  );
+}
+
+/** Full value for this one request; needs a reason and a recent sign-in, and is audited. */
+export async function revealProspectContact(id: string, contactPointId: string, reason: string) {
+  return unwrap(
+    await staffApi.POST(
+      '/v1/staff/prospecting/prospects/{prospect_id}/contact-points/{contact_point_id}/reveal',
+      {
+        params: { path: { prospect_id: id, contact_point_id: contactPointId } },
+        body: { reason },
+      },
+    ),
+  );
+}

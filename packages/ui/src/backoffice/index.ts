@@ -38,3 +38,20 @@ export {
   type FileDropZoneProps,
   type JobProgressProps,
 } from './ProspectImport.tsx';
+export {
+  ActorBadge,
+  EnrichmentSourceTable,
+  NeedsYouStrip,
+  QuadrantPill,
+  QuadrantTabs,
+  ScoreBreakdownTable,
+  ScorePair,
+  WhyHere,
+  type ActorKind,
+  type BreakdownRow,
+  type EnrichmentRow,
+  type NeedsYouItem,
+  type QuadrantKey,
+  type QuadrantTab,
+  type ScorePairProps,
+} from './Prospecting.tsx';

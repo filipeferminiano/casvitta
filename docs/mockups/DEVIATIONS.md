@@ -157,7 +157,7 @@ Compared in `docs/mockups/_impl/landing-pages/` (`pnpm screens:capture landing-p
 
 Build prompt and corrections: the PRO-1…PRO-5 brief (25/11/2026). Where the mockups differ from CLAUDE.md or from that brief, the docs win:
 
-- **Times and dates** follow CLAUDE.md (`13h02`, `15h`, `dd/MM/yyyy`) instead of the mockups' `13:02` and `25/11`.
+- **Times** follow CLAUDE.md (`13h02`, `15h`) instead of the mockups' `13:02`. Dense tables keep the backoffice's existing short date (`25/11 4h10`); banners and records use `dd/MM/yyyy`.
 - **Status values in code are English** (`new`, `in_contact`, `demo_booked`, `activated`, `parked`, `suppressed`, `converted`); the screens show the Portuguese labels.
 - **CRECI identity is the number plus its letter** (`214583-F`, `28115-J`), since PF and PJ numbers are separate series at CRECI-SP. Uniqueness is still by UF and number.
 - **BO21 · who imports:** only Admin and Operações. The mockup shows a Comercial user on the import page; Comercial and Leitura see the history and the review, without actions.
@@ -168,3 +168,12 @@ Build prompt and corrections: the PRO-1…PRO-5 brief (25/11/2026). Where the mo
 - **BO21 · PF → PJ suggestions** use the same phone, the same company e-mail domain (free mailboxes ignored) or the same agency name. "Endereço igual" waits for an address field.
 - **BO21 · importing:** the enrichment bar and "notas P e E saem às 04h10" arrive with PRO-2 (enrichment and scoring). The import runs in steps while the page is open; closing it leaves the job "Importando" and opening it again continues from the last saved line. "Baixar relatório" lists every line with its result, without contact values.
 - **Sidebar:** "Prospecção" shows only the screens already built (Importação now; Fila and Funil when they exist) and only with the `prospecting` module on.
+- **BO17 · control group** is listed apart ("Mostrar grupo de controle"), in its seeded random order, instead of mixed into the priority list as Patrícia Lemos is in the mockup: mixing it in would order it by score, which defeats the control.
+- **BO17 · day line** has one counter per channel ("31 de 50 envios de WhatsApp usados · 19 restantes", then e-mail); both read 0 until PRO-3 sends messages. "Respostas para tratar" also starts in PRO-3 (reply triage).
+- **BO17 · filters:** bairro is a text field (any neighbourhood), anúncios offers 10+/50+/100+. A fifth NeedsYouStrip card, "dados insuficientes", opens that list; those prospects have no quadrant until reviewed.
+- **BO17 · "Rascunhar mensagem"** (panel and 360) arrives with PRO-3; until then the panel offers "Abrir 360" and "Criar tarefa".
+- **BO18 · E0** for Marina's inputs (72, 80, 65, 70, 0) is 57,5 with the specified weights, not the mockup's 64; with the corrected events (no "Proximidade da demo") and α = 2/3 for two contacts, E ≈ 61 and the priority ≈ 50. She stays in Fechar agora. The test asserts the formula, not 71.
+- **BO18 · P and E** sit one under the other: side by side, at the 1440 px mockup width, the P table loses its points column.
+- **BO18 · enrichment rows** for portals, Instagram and LinkedIn are manual entries labelled with where they were seen ("ZAP (contagem manual)"); Google keeps only the place_id (its terms forbid caching ratings and reviews), so the row says "Perfil no Google encontrado" instead of the rating.
+- **BO18 · "Buscas/mês"** in "Anúncios da região" shows "Liga depois": search counts are not stored yet. "Nosso estoque" counts published marketplace listings.
+- **BO18 · converted state** links to the CRECI verification queue (BO2); BO13 (broker 360) does not exist yet.

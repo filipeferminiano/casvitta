@@ -21,7 +21,8 @@
         "prospecting": "Prospecção"
       },
       "items": {
-        "prospectingImport": "Importação"
+        "prospectingImport": "Importação",
+        "prospectingQueue": "Fila"
       }
     },
     "prospecting": {
@@ -213,6 +214,473 @@
           "generic": "Não deu certo. Tente de novo em instantes."
         },
         "breadcrumbRoot": "Prospecção"
+      },
+      "common": {
+        "quadrants": {
+          "close_now": "Fechar agora",
+          "win_attention": "Conquistar atenção",
+          "self_serve": "Autoatendimento",
+          "park": "Estacionar",
+          "none": "Sem quadrante"
+        },
+        "plays": {
+          "close_now": "Ligação do fundador em até 48 h. Importação dos anúncios feita por nós.",
+          "win_attention": "Conteúdo útil primeiro (relatório do m² do bairro), depois convite para a demonstração.",
+          "self_serve": "Convite para o cadastro com o guia de primeiros passos; sem ligação.",
+          "park": "Sem contato ativo. Fica para entrada espontânea e para o grupo de controle."
+        },
+        "statuses": {
+          "new": "Novo",
+          "in_contact": "Em contato",
+          "demo_booked": "Demo marcada",
+          "activated": "Ativado",
+          "parked": "Estacionado",
+          "suppressed": "Suprimido",
+          "converted": "Cadastrado"
+        },
+        "kinds": {
+          "pf": "PF",
+          "pj": "PJ"
+        },
+        "channels": {
+          "email": "E-mail",
+          "whatsapp": "WhatsApp",
+          "phone": "Telefone",
+          "linkedin": "LinkedIn",
+          "web": "Site"
+        },
+        "channelsAvailable": {
+          "email": "E-mail",
+          "whatsapp": "WhatsApp com opt-in",
+          "phone": "Telefone"
+        },
+        "score": {
+          "p": "Potencial",
+          "e": "Engajamento",
+          "coverage": "dados {pct}",
+          "insufficient": "dados insuficientes"
+        },
+        "actors": {
+          "staff": "Equipe",
+          "automation": "Automação",
+          "model": "Modelo",
+          "claude_mcp": "via Claude",
+          "prospect": "Corretor"
+        },
+        "holdout": "Grupo de controle",
+        "demo": "Demonstrativo",
+        "teamSize": "{count, plural, one {# corretor} other {# corretores}}",
+        "moreHoods": "+{count}",
+        "never": "nunca",
+        "notAvailable": "—",
+        "cancel": "Cancelar",
+        "close": "Fechar",
+        "save": "Salvar",
+        "saving": "Salvando…",
+        "error": "Não deu certo. Tente de novo em instantes."
+      },
+      "queue": {
+        "breadcrumb": "Prospecção · {date}",
+        "title": "Prospecção",
+        "import": "Importar base CRECI",
+        "day": {
+          "label": "Hoje:",
+          "closeNow": "{count, plural, =0 {nenhum na fila de Fechar agora} one {# na fila de Fechar agora} other {# na fila de Fechar agora}}",
+          "replies": "{count, plural, =0 {nenhuma resposta para tratar} one {# resposta para tratar} other {# respostas para tratar}}",
+          "sends": "{used} de {limit} envios de {channel} usados · {left} restantes"
+        },
+        "scope": {
+          "label": "De quem",
+          "mine": "Meus",
+          "all": "Todos"
+        },
+        "needsYou": {
+          "label": "Precisa de você",
+          "replies": "{count, plural, one {# resposta esperando você} other {# respostas esperando você}}",
+          "repliesDetail": "{count, plural, =0 {nenhuma chegou à noite} one {# chegou ontem à noite} other {# chegaram ontem à noite}}",
+          "tasks": "{count, plural, one {# tarefa vence hoje} other {# tarefas vencem hoje}}",
+          "tasksDetail": "{count, plural, =0 {nenhuma demonstração hoje} one {# demonstração confirmada} other {# demonstrações confirmadas}}",
+          "matches": "{count, plural, one {# correspondência para revisar} other {# correspondências para revisar}}",
+          "matchesDetail": "confiança abaixo de 0,70",
+          "insufficient": "{count, plural, one {# corretor com dados insuficientes} other {# corretores com dados insuficientes}}",
+          "insufficientDetail": "sem quadrante até alguém revisar",
+          "open": "abrir"
+        },
+        "tabs": "Quadrantes",
+        "insufficientList": "Dados insuficientes",
+        "insufficientHelp": "Menos da metade do peso de P tem dado. Complete o enriquecimento no 360 ou escolha o quadrante à mão.",
+        "backToQuadrants": "Voltar aos quadrantes",
+        "filters": {
+          "label": "Filtros",
+          "neighborhood": "Bairro",
+          "neighborhoodPlaceholder": "Todos os bairros",
+          "kind": "PF/PJ",
+          "kindAll": "PF e PJ",
+          "listings": "Anúncios",
+          "listingsAll": "Qualquer quantidade",
+          "listingsMin": "{count}+ anúncios",
+          "owner": "Responsável",
+          "ownerAll": "Todos",
+          "lastContact": "Último contato",
+          "lastContactAll": "Qualquer data",
+          "lastContactOptions": {
+            "never": "Nunca",
+            "7d": "Últimos 7 dias",
+            "30d": "8 a 30 dias",
+            "older": "Mais de 30 dias"
+          },
+          "holdout": "Mostrar grupo de controle",
+          "holdoutHelp": "10% da base, sorteados na importação e contatados em ordem aleatória, para medir se o modelo funciona.",
+          "search": "Nome ou CRECI",
+          "clear": "Limpar filtros"
+        },
+        "columns": {
+          "select": "Selecionar",
+          "broker": "Corretor",
+          "kind": "Tipo",
+          "hoods": "Bairros",
+          "listings": "Anúncios",
+          "score": "P · E",
+          "priority": "Prioridade",
+          "lastContact": "Último contato",
+          "channels": "Canal disponível",
+          "next": "Próximo passo",
+          "owner": "Responsável"
+        },
+        "selectRow": "Selecionar {name}",
+        "selectAll": "Selecionar todos desta página",
+        "lastContact": "{when} · {channel}",
+        "ago": {
+          "today": "hoje",
+          "days": "{count, plural, one {há # dia} other {há # dias}}"
+        },
+        "next": {
+          "first_contact": "Primeiro contato",
+          "follow_up": "Acompanhar",
+          "task": "{title}",
+          "taskDue": "{title} · {when}"
+        },
+        "why": {
+          "label": "Por que {name} está aqui?",
+          "title": "Por que está aqui?",
+          "footer": "modelo {version} · pontuado {when}",
+          "inventory": "{value, plural, one {# anúncio ativo} other {# anúncios ativos}} (percentil {pct})",
+          "neighborhood_fit": "{value} entre os nossos bairros-foco (percentil {pct})",
+          "segment_fit": "faixa de preço no nosso foco (percentil {pct})",
+          "scale": "tamanho da operação (percentil {pct})",
+          "velocity": "{value} anúncios novos em 30 dias (percentil {pct})",
+          "uniqueness": "anúncios exclusivos (percentil {pct})",
+          "e1": {
+            "opened": "abriu a mensagem",
+            "clicked": "clicou no link",
+            "replied": "respondeu",
+            "positive_reply": "resposta positiva",
+            "demo_booked": "demo marcada",
+            "demo_attended": "veio à demo",
+            "first_listing": "publicou o primeiro anúncio",
+            "ten_listings": "chegou a 10 anúncios"
+          }
+        },
+        "footer": "{shown} de {total} · ordenado por prioridade (P × E / 100)",
+        "footerReach": "{shown} de {total} · modo alcance: ordenado por alcance e sorteio",
+        "footerHoldout": "{shown} de {total} · grupo de controle em ordem aleatória (ignora a nota)",
+        "previous": "Anteriores",
+        "next_page": "Próximos",
+        "bulk": {
+          "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+          "assign": "Atribuir responsável",
+          "park": "Mover para Estacionar",
+          "assignTitle": "Atribuir responsável",
+          "assignTo": "Responsável",
+          "nobody": "Ninguém",
+          "parkTitle": "Mover para Estacionar",
+          "parkReason": "Motivo",
+          "parkHelp": "Fica registrado. Estacionar tira o corretor das filas de contato ativo."
+        },
+        "detail": {
+          "label": "Resumo de {name}",
+          "close": "Fechar resumo",
+          "priority": "Prioridade {priority}",
+          "listings": "{count, plural, one {# anúncio} other {# anúncios}}",
+          "phone": "Telefone",
+          "status": "Status",
+          "owner": "Responsável",
+          "noOwner": "Ninguém",
+          "events": "Últimos eventos",
+          "noEvents": "Nada ainda.",
+          "task": "Próxima tarefa",
+          "open360": "Abrir 360",
+          "createTask": "Criar tarefa"
+        },
+        "empty": {
+          "title": "Nenhuma base importada ainda",
+          "description": "A fila nasce da base do CRECI-SP. Depois de importar, cada registro é enriquecido e recebe P e E durante a noite.",
+          "steps": "1 Importar CSV/XLSX · 2 Enriquecer · 3 Trabalhar a fila",
+          "cta": "Importar base CRECI"
+        },
+        "waiting": {
+          "title": "A primeira pontuação sai esta noite",
+          "description": "A base foi importada. O enriquecimento e as notas P e E chegam na rodada das 3h; a fila aparece depois disso."
+        },
+        "noMatch": {
+          "title": "Nenhum corretor com esses filtros",
+          "clear": "Limpar filtros"
+        },
+        "loading": "Carregando a fila",
+        "stale": {
+          "title": "Pontuação desatualizada",
+          "body": "As pontuações não foram atualizadas esta noite. A fila funciona com as notas de {when}. Tentaremos de novo às {retry}."
+        },
+        "reachOnly": {
+          "title": "Modo alcance ligado",
+          "body": "A ordem da fila ignora a previsão de engajamento: vale o alcance e depois um sorteio, até a próxima revisão do modelo."
+        },
+        "readOnly": "Somente leitura",
+        "readOnlyHelp": "Seu papel vê a fila; seleção em lote e ações ficam ocultas."
+      },
+      "prospect": {
+        "breadcrumb": "Prospecção › Fila › {name}",
+        "title": "Corretor 360",
+        "consent": {
+          "whatsapp": {
+            "none": "WhatsApp: sem opt-in",
+            "granted": "WhatsApp: opt-in em {date}",
+            "revoked": "WhatsApp: saiu em {date}"
+          },
+          "email": {
+            "granted": "E-mail: legítimo interesse",
+            "optIn": "E-mail: opt-in em {date}",
+            "revoked": "E-mail: descadastrado em {date}",
+            "none": "E-mail: sem base"
+          }
+        },
+        "reveal": {
+          "button": "Revelar",
+          "label": "Revelar {channel} de {name}",
+          "title": "Revelar contato",
+          "reason": "Motivo",
+          "reasonHelp": "Fica registrado na auditoria com o seu nome.",
+          "confirm": "Revelar",
+          "shown": "Mostrado só agora; não fica salvo na tela."
+        },
+        "owner": "Responsável",
+        "noOwner": "Ninguém",
+        "agency": "Imobiliária: {name}",
+        "actions": {
+          "logEvent": "Registrar evento",
+          "createTask": "Criar tarefa",
+          "more": "Mais ações",
+          "assignMe": "Atribuir a mim",
+          "quadrant": "Mudar quadrante",
+          "suppress": "Não contatar mais",
+          "rescore": "Recalcular pontuação",
+          "rescored": "Pontuação recalculada."
+        },
+        "banners": {
+          "suppressed": "Pediu para não receber mensagens em {date}. Envios desativados para sempre. Motivo: {reason}",
+          "converted": "Cadastrou-se em {date}. Segue em Verificação CRECI (BO2) e depois em Corretor 360 (BO13).",
+          "convertedCreci": "Abrir verificação de CRECI",
+          "holdout": "Este registro foi sorteado para o grupo de controle (10%): é contatado independentemente da nota, para medir se o modelo funciona.",
+          "review": "Revisar correspondência. {source} ({value}) bate com {confidence} de confiança. Confirme antes de usar no P.",
+          "insufficient": "Dados insuficientes: menos da metade do peso de P tem dado. Sem quadrante até alguém revisar."
+        },
+        "score": {
+          "title": "Pontuação",
+          "model": "modelo {version} · {when}",
+          "none": "Ainda sem pontuação. Sai na rodada da noite.",
+          "p": "Potencial (P)",
+          "e": "Engajamento (E)",
+          "headers": {
+            "component": "Componente",
+            "weight": "Peso",
+            "measured": "Medido",
+            "percentile": "Percentil",
+            "points": "Pontos"
+          },
+          "components": {
+            "inventory": "Volume de estoque",
+            "neighborhood_fit": "Encaixe com nossos bairros",
+            "segment_fit": "Faixa de preço",
+            "scale": "Escala PF/PJ",
+            "velocity": "Novos em 30 dias",
+            "uniqueness": "Exclusividade"
+          },
+          "measured": {
+            "inventory": "{count, plural, one {# anúncio} other {# anúncios}}",
+            "none": "sem dado",
+            "median": "mediana {value}",
+            "exclusive": "{pct} só dele(a)",
+            "new": "{count, plural, one {# anúncio} other {# anúncios}}",
+            "pf": "PF",
+            "pfTeam": "PF ligado a imobiliária",
+            "pj": "PJ",
+            "pjTeam": "PJ com {count} corretores"
+          },
+          "total": "Potencial",
+          "coverage": "Cobertura dos dados: {pct} do peso de P",
+          "e0": "E0 previsto = {value}",
+          "e0Inputs": "atividade digital {digital}, alcance {reach}, abertura do canal {open}, fase da carreira {career}, caminho quente {warm}",
+          "e1Headers": {
+            "event": "Evento (E1)",
+            "when": "Quando",
+            "points": "Pontos",
+            "decayed": "Após decaimento"
+          },
+          "e1Total": "E1",
+          "e1None": "Nenhum evento que pontua ainda.",
+          "blend": "E = {e0pct} E0 + {e1pct} E1 ({touches, plural, =0 {sem contato} one {# contato} other {# contatos}}) = {e}",
+          "e0Only": "E = E0 ({e0}). Ainda sem contato, sem E1."
+        },
+        "enrichment": {
+          "title": "Enriquecimento",
+          "caption": "Dados por fonte",
+          "headers": {
+            "source": "Fonte",
+            "field": "Dado",
+            "value": "Valor",
+            "confidence": "Confiança",
+            "collectedAt": "Coletado em"
+          },
+          "fields": {
+            "company": "Empresa",
+            "google_business_profile": "Perfil da empresa",
+            "active_listings": "Anúncios ativos",
+            "new_listings_30d": "Novos em 30 dias",
+            "median_price_cents": "Preço mediano",
+            "exclusive_share": "Exclusividade",
+            "instagram_followers": "Seguidores no Instagram",
+            "website": "Site",
+            "linkedin": "LinkedIn",
+            "warm_path": "Caminho quente",
+            "creci_status": "Situação no CRECI"
+          },
+          "notFound": "Não encontrado",
+          "found": "Encontrado",
+          "yes": "Sim",
+          "no": "Não",
+          "companyValue": "{name} · {status}",
+          "placeId": "Perfil no Google encontrado",
+          "confirm": "Confirmar",
+          "reject": "Não é esta pessoa",
+          "rejected": "Descartado",
+          "empty": "Ainda sem enriquecimento. Sai na rodada da noite.",
+          "add": "Adicionar dado",
+          "addTitle": "Adicionar dado à mão",
+          "field": "Dado",
+          "value": "Valor",
+          "source": "Fonte",
+          "sourcePlaceholder": "Ex.: ZAP (contagem manual)",
+          "creciStatuses": {
+            "active": "Ativo",
+            "inactive": "Inativo",
+            "suspended": "Suspenso",
+            "cancelled": "Cancelado"
+          }
+        },
+        "timeline": {
+          "title": "Linha do tempo",
+          "filters": {
+            "all": "Tudo",
+            "messages": "Mensagens",
+            "events": "Eventos"
+          },
+          "empty": "Nada nesta visão.",
+          "types": {
+            "imported": "Importado · {source}",
+            "merged": "Atualizado por outra importação · {source}",
+            "linked_to_agency": "Ligado a uma imobiliária",
+            "enriched": "Enriquecido · {count, plural, one {# fonte} other {# fontes}}",
+            "scored": "Pontuação: P {p} · E {e} → {quadrant}",
+            "note_added": "Nota adicionada",
+            "task_created": "Tarefa criada: {title}",
+            "task_completed": "Tarefa concluída: {title}",
+            "draft_created": "Rascunho criado",
+            "message_sent": "Mensagem enviada",
+            "message_blocked": "Envio bloqueado",
+            "opened": "Abriu a mensagem",
+            "clicked": "Clicou no link",
+            "replied": "Respondeu",
+            "positive_reply": "Resposta positiva",
+            "call_logged": "Ligação registrada",
+            "linkedin_logged": "Contato no LinkedIn",
+            "demo_booked": "Demo marcada",
+            "demo_attended": "Veio à demo",
+            "first_listing": "Publicou o primeiro anúncio",
+            "ten_listings": "Chegou a 10 anúncios",
+            "consent_granted": "Opt-in registrado",
+            "consent_revoked": "Canal suprimido",
+            "opted_out": "Pediu para sair",
+            "suppressed": "Não contatar mais",
+            "assigned": "Responsável alterado",
+            "quadrant_changed": "Quadrante alterado à mão",
+            "parked": "Movido para Estacionar",
+            "converted": "Cadastrou-se na Casvitta",
+            "contact_revealed": "Contato revelado"
+          }
+        },
+        "tasks": {
+          "title": "Tarefas",
+          "empty": "Nenhuma tarefa aberta.",
+          "complete": "Concluir {title}",
+          "done": "Concluir",
+          "new": "Nova tarefa",
+          "titleField": "Tarefa",
+          "due": "Quando",
+          "create": "Criar tarefa"
+        },
+        "notes": {
+          "title": "Notas",
+          "placeholder": "Escreva uma nota…",
+          "label": "Nova nota",
+          "save": "Salvar nota",
+          "empty": "Nenhuma nota ainda."
+        },
+        "region": {
+          "title": "Anúncios da região",
+          "caption": "Nosso estoque e buscas por bairro",
+          "headers": {
+            "neighborhood": "Bairro",
+            "stock": "Nosso estoque",
+            "searches": "Buscas/mês"
+          },
+          "searchesLater": "Liga depois",
+          "empty": "Sem bairros informados."
+        },
+        "event": {
+          "title": "Registrar evento",
+          "type": "O que aconteceu",
+          "channel": "Canal",
+          "noChannel": "Sem canal",
+          "note": "Observação",
+          "types": {
+            "call_logged": "Ligação",
+            "linkedin_logged": "Contato no LinkedIn",
+            "replied": "Respondeu",
+            "positive_reply": "Resposta positiva ou pergunta de preço",
+            "demo_booked": "Demo marcada",
+            "demo_attended": "Veio à demo",
+            "first_listing": "Publicou o primeiro anúncio",
+            "ten_listings": "Chegou a 10 anúncios"
+          }
+        },
+        "quadrant": {
+          "title": "Mudar quadrante",
+          "label": "Quadrante",
+          "auto": "Automático (pela nota)",
+          "reason": "Motivo",
+          "help": "A escolha manual vale até ser desfeita; a nota continua sendo calculada."
+        },
+        "suppress": {
+          "title": "Não contatar mais",
+          "scope": "O que suprimir",
+          "all": "Todo contato, para sempre",
+          "channel": "Só um canal",
+          "channel_label": "Canal",
+          "reason": "Motivo",
+          "help": "Fica registrado. Um pedido para parar todo contato não pode ser desfeito."
+        },
+        "notFound": "Corretor não encontrado.",
+        "readOnly": "Seu papel vê o 360; ações ficam ocultas."
       }
     }
   }

@@ -13,13 +13,15 @@ import {
   House,
   LayoutGrid,
   Receipt,
+  Search,
   Settings,
   ShieldCheck,
   Upload,
   Users,
 } from 'lucide-react';
+import { TooltipProvider } from '@casvitta/ui';
 import Link from 'next/link';
-import { useSelectedLayoutSegment } from 'next/navigation';
+import { useSelectedLayoutSegments } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 
@@ -40,6 +42,7 @@ export const BO_PATHS = {
   accounts: '/contas',
   revenue: '/receita',
   team: '/equipe',
+  prospectingQueue: '/prospeccao',
   prospectingImport: '/prospeccao/importacao',
 } as const;
 
@@ -55,6 +58,7 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   accounts: LayoutGrid,
   revenue: Receipt,
   team: Settings,
+  prospectingQueue: Search,
   prospectingImport: Upload,
 };
 
@@ -67,7 +71,6 @@ const SEGMENT: Record<string, BoModule> = {
   contas: 'accounts',
   receita: 'revenue',
   equipe: 'team',
-  prospeccao: 'prospectingImport',
 };
 
 export type QueueCounts = Partial<Record<BoModule, number>>;
@@ -75,8 +78,15 @@ export type QueueCounts = Partial<Record<BoModule, number>>;
 export function StaffShell({ children }: { children: ReactNode }) {
   const t = useTranslations('backoffice.shell');
   const tRoles = useTranslations('backoffice.roles');
-  const segment = useSelectedLayoutSegment();
-  const active: BoModule = segment ? (SEGMENT[segment] ?? 'overview') : 'overview';
+  const [segment, subsegment] = useSelectedLayoutSegments();
+  const active: BoModule =
+    segment === 'prospeccao'
+      ? subsegment === 'importacao'
+        ? 'prospectingImport'
+        : 'prospectingQueue'
+      : segment
+        ? (SEGMENT[segment] ?? 'overview')
+        : 'overview';
   const me = useStaffMe().data;
   const overview = useOverview().data;
   const counts: QueueCounts = {
@@ -108,7 +118,7 @@ export function StaffShell({ children }: { children: ReactNode }) {
           {
             key: 'prospecting',
             label: t('groups.prospecting'),
-            items: [item('prospectingImport')],
+            items: [item('prospectingQueue'), item('prospectingImport')],
           },
         ]
       : []),
@@ -118,52 +128,54 @@ export function StaffShell({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <ReauthProvider>
-      <BackofficeShell
-        brand={t('brand')}
-        badge={t('badge')}
-        homeHref={BO_PATHS.overview}
-        homeLabel={t('home')}
-        navLabel={t('nav')}
-        skipLabel={t('skip')}
-        linkAs={Link}
-        groups={groups}
-        search={<GlobalSearch />}
-        badges={
-          me ? (
-            <EnvironmentBadge
-              environment={me.environment}
-              label={t(`environment.${me.environment}`)}
-            />
-          ) : null
-        }
-        footer={
-          me ? (
-            <div className="flex flex-col gap-0.5">
-              <span className="text-white">
-                {t('who', { name: me.name.split(' ')[0] ?? me.name, role: tRoles(me.role) })}
-              </span>
-              <span>{t('footerNote')}</span>
-              <button
-                type="button"
-                className="mt-2 inline-flex min-h-11 items-center gap-2 self-start rounded-control text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
-                disabled={leaving}
-                onClick={async () => {
-                  setLeaving(true);
-                  await signOutStaff();
-                  // Full reload on purpose: drops every cached query of the session.
-                  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-                  window.location.assign('/entrar');
-                }}
-              >
-                {leaving ? t('signingOut') : t('signOut')}
-              </button>
-            </div>
-          ) : null
-        }
-      >
-        {children}
-      </BackofficeShell>
-    </ReauthProvider>
+    <TooltipProvider>
+      <ReauthProvider>
+        <BackofficeShell
+          brand={t('brand')}
+          badge={t('badge')}
+          homeHref={BO_PATHS.overview}
+          homeLabel={t('home')}
+          navLabel={t('nav')}
+          skipLabel={t('skip')}
+          linkAs={Link}
+          groups={groups}
+          search={<GlobalSearch />}
+          badges={
+            me ? (
+              <EnvironmentBadge
+                environment={me.environment}
+                label={t(`environment.${me.environment}`)}
+              />
+            ) : null
+          }
+          footer={
+            me ? (
+              <div className="flex flex-col gap-0.5">
+                <span className="text-white">
+                  {t('who', { name: me.name.split(' ')[0] ?? me.name, role: tRoles(me.role) })}
+                </span>
+                <span>{t('footerNote')}</span>
+                <button
+                  type="button"
+                  className="mt-2 inline-flex min-h-11 items-center gap-2 self-start rounded-control text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white"
+                  disabled={leaving}
+                  onClick={async () => {
+                    setLeaving(true);
+                    await signOutStaff();
+                    // Full reload on purpose: drops every cached query of the session.
+                    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+                    window.location.assign('/entrar');
+                  }}
+                >
+                  {leaving ? t('signingOut') : t('signOut')}
+                </button>
+              </div>
+            ) : null
+          }
+        >
+          {children}
+        </BackofficeShell>
+      </ReauthProvider>
+    </TooltipProvider>
   );
 }
