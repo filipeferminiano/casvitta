@@ -537,6 +537,19 @@
           "blend": "E = {e0pct} E0 + {e1pct} E1 ({touches, plural, =0 {sem contato} one {# contato} other {# contatos}}) = {e}",
           "e0Only": "E = E0 ({e0}). Ainda sem contato, sem E1."
         },
+        "portals": {
+          "title": "Anúncios nos portais",
+          "help": "Abra a busca de cada portal, conte os anúncios deste corretor e digite o número. A pontuação usa a maior contagem entre as fontes.",
+          "search": "Buscar no {portal}",
+          "last": "Última contagem: {count} em {date}",
+          "never": "Ainda sem contagem",
+          "count": "Anúncios no {portal}",
+          "invalid": "Digite um número inteiro, como 75.",
+          "save": "Salvar contagens",
+          "saving": "Salvando…",
+          "saved": "Contagens salvas e pontuação recalculada.",
+          "error": "Não deu para salvar. Confira sua conexão e tente de novo."
+        },
         "enrichment": {
           "title": "Enriquecimento",
           "caption": "Dados por fonte",

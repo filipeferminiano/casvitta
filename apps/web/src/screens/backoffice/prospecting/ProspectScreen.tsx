@@ -52,6 +52,7 @@ import { can, useStaffMe } from '@/lib/data/staff';
 import { formatDate, formatNumber } from '@/lib/format';
 
 import { formatDayTime } from '../format';
+import { PORTALS, latestCounts, parseCount, portalSearchUrl, portalSourceLabel } from './portals';
 import { isReauthCancelled, useSensitive } from '../ReauthProvider';
 import {
   CreciBadge,
@@ -151,6 +152,7 @@ export function ProspectScreen({ id }: { id: string }) {
       <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-5">
           <ScorePanel prospect={prospect} />
+          <PortalCountsPanel prospect={prospect} canEdit={perms.review} />
           <EnrichmentPanel
             prospect={prospect}
             canReview={perms.review}
@@ -651,6 +653,111 @@ function ScorePanel({ prospect }: { prospect: Prospect }) {
           </section>
         </div>
       </div>
+    </Panel>
+  );
+}
+
+// ------------------------------------------------------------------ portal counts
+
+function PortalCountsPanel({ prospect, canEdit }: { prospect: Prospect; canEdit: boolean }) {
+  const t = useTranslations('backoffice.prospecting.prospect.portals');
+  const add = useAddEnrichment();
+  const rescore = useRescoreProspect();
+  const saved = latestCounts(prospect.enrichment);
+  const [counts, setCounts] = useState<Record<string, string>>({});
+  const [done, setDone] = useState(false);
+  const entries = PORTALS.flatMap((portal) => {
+    const raw = counts[portal.key] ?? '';
+    return raw.trim() ? [{ portal, raw, count: parseCount(raw) }] : [];
+  });
+  const invalid = entries.some((e) => e.count === null);
+  const pending = add.isPending || rescore.isPending;
+  const save = async () => {
+    setDone(false);
+    for (const { portal, count } of entries) {
+      if (count === null) continue;
+      await add.mutateAsync({
+        id: prospect.id,
+        field: 'active_listings',
+        value: count,
+        sourceLabel: portalSourceLabel(portal),
+      });
+    }
+    await rescore.mutateAsync(prospect.id);
+    setCounts({});
+    setDone(true);
+  };
+  return (
+    <Panel title={t('title')}>
+      <p className="type-body-s text-fg-muted">{t('help')}</p>
+      <form
+        aria-label={t('title')}
+        className="mt-3 flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (entries.length && !invalid) void save().catch(() => undefined);
+        }}
+      >
+        <ul className="flex flex-col gap-3">
+          {PORTALS.map((portal) => {
+            const last = saved[portal.key];
+            const raw = counts[portal.key] ?? '';
+            return (
+              <li key={portal.key} className="flex flex-wrap items-end gap-3">
+                <div className="flex min-w-40 flex-col gap-0.5">
+                  <span className="type-body-s font-semibold">{portal.name}</span>
+                  <a
+                    href={portalSearchUrl(portal, prospect.name, prospect.creci)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="type-caption font-semibold underline"
+                  >
+                    {t('search', { portal: portal.name })}
+                  </a>
+                  <span className="type-caption text-fg-muted">
+                    {last
+                      ? t('last', {
+                          count: formatNumber(last.count),
+                          date: formatDayTime(last.collectedAt).split(' ')[0] ?? '',
+                        })
+                      : t('never')}
+                  </span>
+                </div>
+                {canEdit ? (
+                  <Input
+                    label={t('count', { portal: portal.name })}
+                    inputMode="numeric"
+                    value={raw}
+                    onChange={(e) => {
+                      setDone(false);
+                      setCounts((c) => ({ ...c, [portal.key]: e.target.value }));
+                    }}
+                    error={raw.trim() && parseCount(raw) === null ? t('invalid') : undefined}
+                    className="w-32"
+                  />
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+        {canEdit ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" size="sm" disabled={!entries.length || invalid || pending}>
+              {pending ? t('saving') : t('save')}
+            </Button>
+            {done ? (
+              <span role="status" className="type-caption text-fg-muted">
+                {t('saved')}
+              </span>
+            ) : null}
+            {add.isError || rescore.isError ? (
+              <span role="alert" className="type-caption text-danger">
+                {t('error')}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </form>
     </Panel>
   );
 }
