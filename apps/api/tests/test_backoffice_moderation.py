@@ -3,25 +3,20 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date
 
 from app.core.settings import Settings
 from app.domains.backoffice.moderation import (
-    Authorization,
     ListingForReview,
     NoListingsYet,
-    check_authorization,
     check_creci,
     check_duplicate,
     check_photo_text,
     check_price,
-    expires_soon,
     needs_person,
     queue,
     run_checks,
 )
 
-TODAY = date(2026, 11, 21)
 SETTINGS = Settings()
 
 
@@ -33,7 +28,6 @@ def listing(**overrides: object) -> ListingForReview:
         "broker_creci_verified": True,
         "transaction": "sale",
         "price_cents": 69_000_000,
-        "authorization": Authorization(kind="sale", expires_on=date(2027, 3, 10)),
         "comparable_prices_cents": [70_000_000, 71_200_000, 69_500_000, 72_000_000, 70_800_000],
         "photo_text_ratios": [0.0, 0.02],
     }
@@ -43,24 +37,14 @@ def listing(**overrides: object) -> ListingForReview:
 
 def test_clean_listing_publishes_directly() -> None:
     item = listing()
-    checks = run_checks(item, SETTINGS, TODAY)
-    assert [c.outcome for c in checks] == ["ok"] * 5
+    checks = run_checks(item, SETTINGS)
+    assert [c.outcome for c in checks] == ["ok"] * 4
+    assert "authorization" not in {c.key for c in checks}  # no owner authorization check
     assert not needs_person(checks, item)
 
 
 def test_creci_must_be_verified() -> None:
     assert check_creci(listing(broker_creci_verified=False)).outcome == "fail"
-
-
-def test_authorization_missing_wrong_kind_or_expired_fails() -> None:
-    assert check_authorization(listing(authorization=None), TODAY).detail == {"reason": "missing"}
-    wrong = listing(authorization=Authorization(kind="rent", expires_on=date(2027, 1, 1)))
-    assert check_authorization(wrong, TODAY).detail == {"reason": "wrong_kind"}
-    expired = listing(authorization=Authorization(kind="sale", expires_on=date(2026, 11, 20)))
-    result = check_authorization(expired, TODAY)
-    assert result.outcome == "fail" and result.detail["reason"] == "expired"
-    today = listing(authorization=Authorization(kind="sale", expires_on=TODAY))
-    assert check_authorization(today, TODAY).outcome == "ok"  # valid through its last day
 
 
 def test_price_far_from_the_median_goes_to_a_person() -> None:
@@ -88,7 +72,7 @@ def test_text_on_photos_and_duplicates_go_to_a_person() -> None:
 
 def test_a_report_always_goes_to_a_person() -> None:
     item = listing(reports=["já vendido"])
-    assert needs_person(run_checks(item, SETTINGS, TODAY), item)
+    assert needs_person(run_checks(item, SETTINGS), item)
 
 
 def test_thresholds_come_from_settings() -> None:
@@ -100,14 +84,8 @@ def test_thresholds_come_from_settings() -> None:
     )
 
 
-def test_authorization_expiring_soon() -> None:
-    assert expires_soon(Authorization(kind="sale", expires_on=date(2026, 12, 10)), TODAY)
-    assert not expires_soon(Authorization(kind="sale", expires_on=date(2027, 3, 10)), TODAY)
-    assert not expires_soon(None, TODAY)
-
-
 async def test_queue_is_off_until_listings_exist() -> None:
-    off = await queue(NoListingsYet(), SETTINGS, TODAY)
+    off = await queue(NoListingsYet(), SETTINGS)
     assert off.enabled is False and off.items == []
 
     class Two:
@@ -117,7 +95,7 @@ async def test_queue_is_off_until_listings_exist() -> None:
                 listing(price_cents=52_000_000, comparable_prices_cents=[71_200_000] * 14),
             ]
 
-    on = await queue(Two(), Settings(backoffice_modules=["moderation"]), TODAY)
+    on = await queue(Two(), Settings(backoffice_modules=["moderation"]))
     assert on.enabled is True
     assert [i.price_cents for i in on.items] == [52_000_000]  # only the exception
 

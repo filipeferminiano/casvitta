@@ -14,7 +14,7 @@ from app.domains.properties import service as properties
 from app.integrations.registry import Integrations
 from tests.staff_helpers import add_broker, make_client
 from tests.test_pages import SETTINGS, _whatsapp
-from tests.test_properties import TODAY, _cookie, bound, ready_property
+from tests.test_properties import _cookie, bound, ready_property
 
 REEL = "https://www.instagram.com/reel/C9xYz12AbC/?igsh=abc"
 
@@ -38,16 +38,17 @@ async def test_collections_and_posts_show_only_live_properties(
     await _whatsapp(make_session, broker)
     await _set_plan(make_session, broker.workspace_id, Plan.ESSENTIAL)
     s = await bound(make_session, broker)
-    live = await ready_property(s, broker)
-    waiting = await ready_property(s, broker, verified=False)  # authorization not checked yet
+    live = await ready_property(s)
+    waiting = await ready_property(s)  # taken off the page by the broker: not live
     for prop in (live, waiting):
-        await properties.publish(s, prop.id, Channel.BIO_PAGE, TODAY)
+        await properties.publish(s, prop.id, Channel.BIO_PAGE)
+    await properties.unpublish(s, waiting.id, Channel.BIO_PAGE)
     page, profile = await service.get_or_create(s, broker.user_id)
     await service.publish(s, page, profile)
     await s.commit()
     await s.close()
     s = await bound(make_session, other)
-    foreign = await ready_property(s, other)
+    foreign = await ready_property(s)
     await s.commit()
     await s.close()
 
@@ -68,7 +69,7 @@ async def test_collections_and_posts_show_only_live_properties(
         assert saved["instagram"][0]["url"] == "https://www.instagram.com/reel/C9xYz12AbC/"
 
         public = (await api.get(f"/v1/public/pages/{broker.slug}")).json()
-        # The pending property never shows; a selection left empty disappears.
+        # A property that is not live never shows; a selection left empty disappears.
         assert public["collections"] == [{"title": "Até R$ 800 mil", "codes": [live.code]}]
         assert public["instagram"] == [
             {

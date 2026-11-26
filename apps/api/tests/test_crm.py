@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, date, datetime
 from typing import Any
 
 import pytest
@@ -14,7 +14,7 @@ from app.core.errors import AppError
 from app.core.security import encode_access_token
 from app.core.settings import Settings
 from app.core.tenancy import bind_workspace, cross_tenant
-from app.core.time import TZ, today_local
+from app.core.time import TZ
 from app.domains.accounts.models import BrokerProfile, Plan, Workspace
 from app.domains.activity.models import EventActor, KeyEvent, KeyEventKind, is_activity
 from app.domains.appointments import service as calendar
@@ -36,8 +36,8 @@ from app.domains.conversations.models import AiMode, ConversationChannel
 from app.domains.leads import service as leads
 from app.domains.listings.models import Channel as ListingChannel
 from app.domains.properties import service as properties
-from app.domains.properties.models import AuthorizationReview, PropertyMedia, PropertyStatus
-from app.domains.properties.schemas import AuthorizationIn, PropertyIn, PropertyPatch
+from app.domains.properties.models import PropertyMedia, PropertyStatus
+from app.domains.properties.schemas import PropertyIn, PropertyPatch
 from app.integrations.registry import Integrations
 from tests.staff_helpers import add_broker, make_client
 
@@ -289,21 +289,6 @@ async def test_listing_page_contact_lands_in_the_broker_crm(
         for i in range(5)
     )
     await properties.update_property(s, prop.id, PropertyPatch(status="active"))
-    today = today_local()
-    auth = await properties.add_authorization(
-        s,
-        prop.id,
-        AuthorizationIn(
-            kind="sale",
-            evidence="attestation",
-            attest=True,
-            owner_name="Dona",
-            signed_at=today - timedelta(days=1),
-            expires_at=today + timedelta(days=60),
-        ),
-        broker.user_id,
-    )
-    auth.review_status = AuthorizationReview.VERIFIED  # checked by Casvitta (BO6)
     await properties.publish(s, prop.id, ListingChannel.MARKETPLACE)
     await s.commit()
     slug = properties.public_slug(prop)

@@ -1084,74 +1084,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/staff/authorizations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Authorization Queue */
-        get: operations["listAuthorizationQueue"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/staff/authorizations/{authorization_id}/verify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Verify Authorization */
-        post: operations["verifyAuthorization"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/staff/authorizations/{authorization_id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Reject Authorization */
-        post: operations["rejectAuthorization"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/staff/authorizations/{authorization_id}/document": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Authorization Document */
-        get: operations["getAuthorizationDocument"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/staff/pages": {
         parameters: {
             query?: never;
@@ -1721,23 +1653,6 @@ export interface paths {
         head?: never;
         /** Update Property */
         patch: operations["updateProperty"];
-        trace?: never;
-    };
-    "/v1/properties/{property_id}/authorizations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Add Authorization */
-        post: operations["addOwnerAuthorization"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/v1/properties/{property_id}/photos": {
@@ -3189,94 +3104,6 @@ export interface components {
          * @enum {string}
          */
         Author: "contact" | "broker" | "automation" | "agent" | "system";
-        /**
-         * AuthorizationEvidence
-         * @enum {string}
-         */
-        AuthorizationEvidence: "document" | "attestation";
-        /** AuthorizationItem */
-        AuthorizationItem: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            /** Property Code */
-            property_code: string;
-            /** Property Title */
-            property_title: string;
-            /** Neighborhood */
-            neighborhood: string;
-            /** City */
-            city: string;
-            transaction: components["schemas"]["Transaction"];
-            /** Workspace Name */
-            workspace_name: string;
-            /** Broker Name */
-            broker_name: string | null;
-            /** Owner Name */
-            owner_name: string;
-            evidence: components["schemas"]["AuthorizationEvidence"];
-            /** Has Document */
-            has_document: boolean;
-            /** Exclusive */
-            exclusive: boolean;
-            /**
-             * Signed At
-             * Format: date
-             */
-            signed_at: string;
-            /**
-             * Expires At
-             * Format: date
-             */
-            expires_at: string;
-            /**
-             * Submitted At
-             * Format: date-time
-             */
-            submitted_at: string;
-            /** Waiting Listings */
-            waiting_listings: number;
-            /** Is Demo */
-            is_demo: boolean;
-        };
-        /** AuthorizationOut */
-        AuthorizationOut: {
-            /**
-             * Id
-             * Format: uuid
-             */
-            id: string;
-            kind: components["schemas"]["Transaction"];
-            /** Exclusive */
-            exclusive: boolean;
-            evidence: components["schemas"]["AuthorizationEvidence"];
-            /** Owner Name */
-            owner_name: string;
-            /**
-             * Signed At
-             * Format: date
-             */
-            signed_at: string;
-            /**
-             * Expires At
-             * Format: date
-             */
-            expires_at: string;
-            /** Has Document */
-            has_document: boolean;
-            /** Revoked At */
-            revoked_at: string | null;
-            review_status: components["schemas"]["AuthorizationReview"];
-            /** Review Reason */
-            review_reason: string | null;
-        };
-        /**
-         * AuthorizationReview
-         * @enum {string}
-         */
-        AuthorizationReview: "pending" | "verified" | "rejected";
         /** AutomationsIn */
         AutomationsIn: {
             /** Paused */
@@ -3323,7 +3150,7 @@ export interface components {
          * Blocker
          * @enum {string}
          */
-        Blocker: "property_not_active" | "no_responsible_broker" | "creci_unverified" | "authorization_missing" | "authorization_wrong_kind" | "authorization_expired" | "publishing_paused" | "fewer_photos" | "authorization_rejected";
+        Blocker: "property_not_active" | "no_responsible_broker" | "creci_unverified" | "publishing_paused" | "fewer_photos";
         /** BoardCard */
         BoardCard: {
             /**
@@ -3352,16 +3179,6 @@ export interface components {
             stage: components["schemas"]["StageOut"];
             /** Cards */
             cards: components["schemas"]["BoardCard"][];
-        };
-        /** Body_addOwnerAuthorization */
-        Body_addOwnerAuthorization: {
-            /**
-             * Data
-             * @description AuthorizationIn as JSON
-             */
-            data: string;
-            /** Document */
-            document?: string | null;
         };
         /** Body_addPropertyPhoto */
         Body_addPropertyPhoto: {
@@ -3673,7 +3490,7 @@ export interface components {
              * Key
              * @enum {string}
              */
-            key: "creci" | "authorization" | "price" | "photo_text" | "duplicate";
+            key: "creci" | "price" | "photo_text" | "duplicate";
             /**
              * Outcome
              * @enum {string}
@@ -5838,7 +5655,6 @@ export interface components {
             last_synced_at: string | null;
             /** Is Demo */
             is_demo: boolean;
-            authorization: components["schemas"]["AuthorizationOut"] | null;
             /** Listings */
             listings: components["schemas"]["ListingOut"][];
             /** Media */
@@ -6405,11 +6221,6 @@ export interface components {
             our_stock: number;
             /** Searches Per Month */
             searches_per_month: number | null;
-        };
-        /** RejectIn */
-        RejectIn: {
-            /** Reason */
-            reason: string;
         };
         /** RentalAdminCriteria */
         RentalAdminCriteria: {
@@ -9393,134 +9204,6 @@ export interface operations {
             };
         };
     };
-    listAuthorizationQueue: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-admin-token"?: string | null;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AuthorizationItem"][];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    verifyAuthorization: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-admin-token"?: string | null;
-            };
-            path: {
-                authorization_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    rejectAuthorization: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-admin-token"?: string | null;
-            };
-            path: {
-                authorization_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RejectIn"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    getAuthorizationDocument: {
-        parameters: {
-            query?: never;
-            header?: {
-                "x-admin-token"?: string | null;
-            };
-            path: {
-                authorization_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
     listStaffPages: {
         parameters: {
             query?: {
@@ -10748,41 +10431,6 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PropertyOut"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
-    addOwnerAuthorization: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                property_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": components["schemas"]["Body_addOwnerAuthorization"];
-            };
-        };
-        responses: {
-            /** @description Successful Response */
-            201: {
                 headers: {
                     [name: string]: unknown;
                 };

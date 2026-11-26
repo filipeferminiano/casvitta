@@ -1,7 +1,8 @@
-"""Properties, owner authorizations and publication (CLAUDE.md rules 1 and 2).
+"""Properties and publication (CLAUDE.md rule 1).
 
-Tenant reads and writes run on a session bound to the broker's workspace. The public read model
-and the daily expiry job are the only cross-tenant paths, and they apply the same gate.
+Tenant reads and writes run on a session bound to the broker's workspace. The public read model is
+the only cross-tenant path, and it applies the same gate. Owner authorizations are no longer
+required to publish (old rule 2, removed 26/11/2026): `owner_authorizations` stays as dormant data.
 """
 
 from __future__ import annotations
@@ -10,40 +11,28 @@ import re
 import unicodedata
 import uuid
 from collections.abc import Sequence
-from datetime import date
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.catalog import Meter, allows_more
 from app.core.errors import AppError
-from app.core.logging import get_logger
 from app.core.settings import get_settings
 from app.core.tenancy import cross_tenant, current_workspace
-from app.core.time import today_local, utcnow
+from app.core.time import utcnow
 from app.domains.accounts.models import BrokerProfile, CreciKind, Membership, Role, Workspace
 from app.domains.activity.models import EventActor, KeyEventKind
 from app.domains.activity.service import emit
 from app.domains.listings.models import Channel, Listing, ListingStatus, UnpublishReason
-from app.domains.listings.rules import (
-    Blocker,
-    BrokerFacts,
-    publicly_verified,
-    publish_blockers,
-    valid_authorization,
-)
+from app.domains.listings.rules import Blocker, BrokerFacts, publish_blockers
 from app.domains.properties.models import (
-    AuthorizationEvidence,
     MediaKind,
-    OwnerAuthorization,
     Property,
     PropertyMedia,
     PropertyStatus,
     Transaction,
 )
 from app.domains.properties.schemas import (
-    AuthorizationIn,
-    AuthorizationOut,
     ListingOut,
     MediaOut,
     PropertyIn,
@@ -52,9 +41,6 @@ from app.domains.properties.schemas import (
     PublicBroker,
     PublicListingOut,
 )
-from app.domains.staff.audit import Actor, record
-
-log = get_logger(__name__)
 
 LIVE_OR_WAITING = (ListingStatus.PUBLISHED, ListingStatus.PENDING_REVIEW)
 PUBLIC_CHANNELS = frozenset({Channel.MARKETPLACE, Channel.BIO_PAGE, Channel.LANDING})
@@ -123,15 +109,6 @@ async def _load(session: AsyncSession, property_id: uuid.UUID) -> Property:
     return prop
 
 
-async def _authorizations(
-    session: AsyncSession, property_id: uuid.UUID
-) -> list[OwnerAuthorization]:
-    rows = await session.scalars(
-        select(OwnerAuthorization).where(OwnerAuthorization.property_id == property_id)
-    )
-    return list(rows.all())
-
-
 async def _broker_facts(session: AsyncSession, prop: Property) -> BrokerFacts | None:
     if prop.responsible_broker_id is None:
         return None
@@ -155,24 +132,17 @@ async def _photo_count(session: AsyncSession, property_id: uuid.UUID) -> int:
     )
 
 
-async def blockers_for(session: AsyncSession, prop: Property, today: date) -> list[Blocker]:
+async def blockers_for(session: AsyncSession, prop: Property) -> list[Blocker]:
     return publish_blockers(
         prop,
         await _broker_facts(session, prop),
-        await _authorizations(session, prop.id),
-        today,
         workspace_paused=await _workspace_paused(session, prop.workspace_id),
         photos=await _photo_count(session, prop.id),
         min_photos=get_settings().listing_min_photos,
     )
 
 
-async def to_out(session: AsyncSession, prop: Property, today: date | None = None) -> PropertyOut:
-    today = today or today_local()
-    auths = await _authorizations(session, prop.id)
-    current = valid_authorization(prop, auths, today) or max(
-        (a for a in auths if a.revoked_at is None), key=lambda a: a.expires_at, default=None
-    )
+async def to_out(session: AsyncSession, prop: Property) -> PropertyOut:
     listings = (
         await session.scalars(
             select(Listing).where(Listing.property_id == prop.id).order_by(Listing.channel)
@@ -217,26 +187,9 @@ async def to_out(session: AsyncSession, prop: Property, today: date | None = Non
         sync_status=prop.sync_status,
         last_synced_at=prop.last_synced_at,
         is_demo=prop.is_demo,
-        authorization=(
-            AuthorizationOut(
-                id=current.id,
-                kind=current.kind,
-                exclusive=current.exclusive,
-                evidence=current.evidence,
-                owner_name=current.owner_name,
-                signed_at=current.signed_at,
-                expires_at=current.expires_at,
-                has_document=current.document_key is not None,
-                revoked_at=current.revoked_at,
-                review_status=current.review_status,
-                review_reason=current.review_reason,
-            )
-            if current is not None
-            else None
-        ),
         listings=[ListingOut.model_validate(item) for item in listings],
         media=[MediaOut.model_validate(item) for item in media],
-        blockers=await blockers_for(session, prop, today),
+        blockers=await blockers_for(session, prop),
     )
 
 
@@ -324,37 +277,9 @@ async def set_status(session: AsyncSession, prop: Property, status: PropertyStat
         await _unpublish_all(session, prop.id, UnpublishReason.PROPERTY_UNAVAILABLE)
 
 
-async def add_authorization(
-    session: AsyncSession,
-    property_id: uuid.UUID,
-    data: AuthorizationIn,
-    user_id: uuid.UUID,
-    document_key: str | None = None,
-) -> OwnerAuthorization:
+async def publish(session: AsyncSession, property_id: uuid.UUID, channel: Channel) -> Listing:
     prop = await _load(session, property_id)
-    if data.evidence == AuthorizationEvidence.DOCUMENT and document_key is None:
-        raise AppError("authorization_document_missing", status_code=422)
-    auth = OwnerAuthorization(
-        property_id=prop.id,
-        kind=data.kind,
-        exclusive=data.exclusive,
-        evidence=data.evidence,
-        owner_name=data.owner_name,
-        document_key=document_key,
-        attested_by_user_id=user_id if data.evidence == AuthorizationEvidence.ATTESTATION else None,
-        signed_at=data.signed_at,
-        expires_at=data.expires_at,
-    )
-    session.add(auth)
-    await session.flush()
-    return auth
-
-
-async def publish(
-    session: AsyncSession, property_id: uuid.UUID, channel: Channel, today: date | None = None
-) -> Listing:
-    prop = await _load(session, property_id)
-    blockers = await blockers_for(session, prop, today or today_local())
+    blockers = await blockers_for(session, prop)
     if blockers:
         raise PublishBlocked(blockers)
     listing = await session.scalar(
@@ -365,14 +290,7 @@ async def publish(
         session.add(listing)
     if listing.status == ListingStatus.SUSPENDED:
         raise AppError("listing_suspended", status_code=409)  # only staff lift a suspension
-    auths = await _authorizations(session, prop.id)
-    if not publicly_verified(prop, auths, today or today_local()):
-        # Every broker check passes; it goes live when staff check the authorization.
-        if listing.status != ListingStatus.PUBLISHED:
-            listing.status = ListingStatus.PENDING_REVIEW
-            listing.unpublished_at = None
-            listing.unpublish_reason = None
-    elif listing.status != ListingStatus.PUBLISHED:
+    if listing.status != ListingStatus.PUBLISHED:
         listing.status = ListingStatus.PUBLISHED
         emit(
             session,
@@ -420,39 +338,6 @@ async def _unpublish_all(
     return len(rows)
 
 
-async def expire_authorizations(session: AsyncSession, today: date | None = None) -> int:
-    """Daily job: unpublish every listing whose property has no valid authorization (rule 2)."""
-    today = today or today_local()
-    count = 0
-    with cross_tenant(session):
-        published = (
-            await session.scalars(
-                select(Property)
-                .join(Listing, Listing.property_id == Property.id)
-                .where(Listing.status.in_(LIVE_OR_WAITING))
-                .distinct()
-            )
-        ).all()
-        for prop in published:
-            auths = await _authorizations(session, prop.id)
-            if valid_authorization(prop, auths, today) is not None:
-                continue
-            n = await _unpublish_all(session, prop.id, UnpublishReason.AUTHORIZATION_EXPIRED)
-            record(
-                session,
-                Actor.system(),
-                "listing.unpublished",
-                "property",
-                prop.id,
-                reason="authorization_expired",
-                listings=n,
-            )
-            count += n
-        await session.flush()
-    log.info("authorizations_expired", listings=count)
-    return count
-
-
 async def public_listings(
     session: AsyncSession,
     channel: Channel,
@@ -465,13 +350,11 @@ async def public_listings(
     neighborhood: str | None = None,
     street: str | None = None,
     code_number: int | None = None,
-    today: date | None = None,
     limit: int = 500,
 ) -> list[PublicListingOut]:
-    """Published listings that pass the gate right now (CRECI verified, valid authorization)."""
+    """Published listings that pass the gate right now (CRECI verified, publishing not paused)."""
     if channel not in PUBLIC_CHANNELS:
         raise ValueError(f"{channel} is not a public channel")
-    today = today or today_local()
     with cross_tenant(session):
         query = (
             select(Property, BrokerProfile, Listing)
@@ -515,13 +398,8 @@ async def public_listings(
             and (street is None or row[0].show_street)
         ]
         ids = [prop.id for prop, _, _ in rows]
-        auths_by_property: dict[uuid.UUID, list[OwnerAuthorization]] = {}
         photos_by_property: dict[uuid.UUID, list[str]] = {}
         if ids:
-            for auth in await session.scalars(
-                select(OwnerAuthorization).where(OwnerAuthorization.property_id.in_(ids))
-            ):
-                auths_by_property.setdefault(auth.property_id, []).append(auth)
             for media in await session.scalars(
                 select(PropertyMedia)
                 .where(PropertyMedia.property_id.in_(ids))
@@ -530,8 +408,6 @@ async def public_listings(
                 photos_by_property.setdefault(media.property_id, []).append(media.url)
         out: list[PublicListingOut] = []
         for prop, broker, listing in rows:
-            if not publicly_verified(prop, auths_by_property.get(prop.id, []), today):
-                continue  # expired today; the daily job will unpublish it
             photos = photos_by_property.get(prop.id, [])
             out.append(
                 PublicListingOut(
@@ -586,14 +462,14 @@ def code_from_slug(slug: str) -> int | None:
 
 
 async def public_listing_by_slug(
-    session: AsyncSession, slug: str, *, include_demo: bool = False, today: date | None = None
+    session: AsyncSession, slug: str, *, include_demo: bool = False
 ) -> PublicListingOut | None:
     """casvitta.com.br/imovel/{slug}: only when the listing passes the gate right now."""
     code = code_from_slug(slug)
     if code is None:
         return None
     found = await public_listings(
-        session, Channel.MARKETPLACE, include_demo=include_demo, code_number=code, today=today
+        session, Channel.MARKETPLACE, include_demo=include_demo, code_number=code
     )
     return found[0] if found and found[0].slug == slug else None
 

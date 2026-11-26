@@ -1,9 +1,9 @@
 """Casvitta Social (SOC-1a): the broker page, its onboarding, public read, visit counters, QR code.
 
 The page reads the broker profile and the properties published on the `bio_page` channel; the
-same publication gate as the portal applies to each property (verified CRECI, staff-checked owner
-authorization). The page itself goes public only with a verified CRECI unless
-`page_requires_verified_creci` is off (CLAUDE.md rule 1).
+same publication gate as the portal applies to each property (verified CRECI). The page itself
+goes public only with a verified CRECI unless `page_requires_verified_creci` is off (CLAUDE.md
+rule 1).
 """
 
 from __future__ import annotations

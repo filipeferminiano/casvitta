@@ -3553,225 +3553,6 @@
         }
       }
     },
-    "/v1/staff/authorizations": {
-      "get": {
-        "tags": [
-          "staff"
-        ],
-        "summary": "Authorization Queue",
-        "operationId": "listAuthorizationQueue",
-        "parameters": [
-          {
-            "name": "x-admin-token",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Admin-Token"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/AuthorizationItem"
-                  },
-                  "title": "Response Listauthorizationqueue"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/staff/authorizations/{authorization_id}/verify": {
-      "post": {
-        "tags": [
-          "staff"
-        ],
-        "summary": "Verify Authorization",
-        "operationId": "verifyAuthorization",
-        "parameters": [
-          {
-            "name": "authorization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Authorization Id"
-            }
-          },
-          {
-            "name": "x-admin-token",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Admin-Token"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/staff/authorizations/{authorization_id}/reject": {
-      "post": {
-        "tags": [
-          "staff"
-        ],
-        "summary": "Reject Authorization",
-        "operationId": "rejectAuthorization",
-        "parameters": [
-          {
-            "name": "authorization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Authorization Id"
-            }
-          },
-          {
-            "name": "x-admin-token",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Admin-Token"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RejectIn"
-              }
-            }
-          }
-        },
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/staff/authorizations/{authorization_id}/document": {
-      "get": {
-        "tags": [
-          "staff"
-        ],
-        "summary": "Authorization Document",
-        "operationId": "getAuthorizationDocument",
-        "parameters": [
-          {
-            "name": "authorization_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Authorization Id"
-            }
-          },
-          {
-            "name": "x-admin-token",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Admin-Token"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/staff/pages": {
       "get": {
         "tags": [
@@ -6095,59 +5876,6 @@
         },
         "responses": {
           "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PropertyOut"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/properties/{property_id}/authorizations": {
-      "post": {
-        "tags": [
-          "properties"
-        ],
-        "summary": "Add Authorization",
-        "operationId": "addOwnerAuthorization",
-        "parameters": [
-          {
-            "name": "property_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid",
-              "title": "Property Id"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "$ref": "#/components/schemas/Body_addOwnerAuthorization"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
             "description": "Successful Response",
             "content": {
               "application/json": {
@@ -10140,203 +9868,6 @@
         ],
         "title": "Author"
       },
-      "AuthorizationEvidence": {
-        "type": "string",
-        "enum": [
-          "document",
-          "attestation"
-        ],
-        "title": "AuthorizationEvidence"
-      },
-      "AuthorizationItem": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "property_code": {
-            "type": "string",
-            "title": "Property Code"
-          },
-          "property_title": {
-            "type": "string",
-            "title": "Property Title"
-          },
-          "neighborhood": {
-            "type": "string",
-            "title": "Neighborhood"
-          },
-          "city": {
-            "type": "string",
-            "title": "City"
-          },
-          "transaction": {
-            "$ref": "#/components/schemas/Transaction"
-          },
-          "workspace_name": {
-            "type": "string",
-            "title": "Workspace Name"
-          },
-          "broker_name": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Broker Name"
-          },
-          "owner_name": {
-            "type": "string",
-            "title": "Owner Name"
-          },
-          "evidence": {
-            "$ref": "#/components/schemas/AuthorizationEvidence"
-          },
-          "has_document": {
-            "type": "boolean",
-            "title": "Has Document"
-          },
-          "exclusive": {
-            "type": "boolean",
-            "title": "Exclusive"
-          },
-          "signed_at": {
-            "type": "string",
-            "format": "date",
-            "title": "Signed At"
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date",
-            "title": "Expires At"
-          },
-          "submitted_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Submitted At"
-          },
-          "waiting_listings": {
-            "type": "integer",
-            "title": "Waiting Listings"
-          },
-          "is_demo": {
-            "type": "boolean",
-            "title": "Is Demo"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "property_code",
-          "property_title",
-          "neighborhood",
-          "city",
-          "transaction",
-          "workspace_name",
-          "broker_name",
-          "owner_name",
-          "evidence",
-          "has_document",
-          "exclusive",
-          "signed_at",
-          "expires_at",
-          "submitted_at",
-          "waiting_listings",
-          "is_demo"
-        ],
-        "title": "AuthorizationItem"
-      },
-      "AuthorizationOut": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/Transaction"
-          },
-          "exclusive": {
-            "type": "boolean",
-            "title": "Exclusive"
-          },
-          "evidence": {
-            "$ref": "#/components/schemas/AuthorizationEvidence"
-          },
-          "owner_name": {
-            "type": "string",
-            "title": "Owner Name"
-          },
-          "signed_at": {
-            "type": "string",
-            "format": "date",
-            "title": "Signed At"
-          },
-          "expires_at": {
-            "type": "string",
-            "format": "date",
-            "title": "Expires At"
-          },
-          "has_document": {
-            "type": "boolean",
-            "title": "Has Document"
-          },
-          "revoked_at": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "date-time"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Revoked At"
-          },
-          "review_status": {
-            "$ref": "#/components/schemas/AuthorizationReview"
-          },
-          "review_reason": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Review Reason"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "kind",
-          "exclusive",
-          "evidence",
-          "owner_name",
-          "signed_at",
-          "expires_at",
-          "has_document",
-          "revoked_at",
-          "review_status",
-          "review_reason"
-        ],
-        "title": "AuthorizationOut"
-      },
-      "AuthorizationReview": {
-        "type": "string",
-        "enum": [
-          "pending",
-          "verified",
-          "rejected"
-        ],
-        "title": "AuthorizationReview"
-      },
       "AutomationsIn": {
         "properties": {
           "paused": {
@@ -10414,12 +9945,8 @@
           "property_not_active",
           "no_responsible_broker",
           "creci_unverified",
-          "authorization_missing",
-          "authorization_wrong_kind",
-          "authorization_expired",
           "publishing_paused",
-          "fewer_photos",
-          "authorization_rejected"
+          "fewer_photos"
         ],
         "title": "Blocker"
       },
@@ -10494,32 +10021,6 @@
           "cards"
         ],
         "title": "BoardColumn"
-      },
-      "Body_addOwnerAuthorization": {
-        "properties": {
-          "data": {
-            "type": "string",
-            "title": "Data",
-            "description": "AuthorizationIn as JSON"
-          },
-          "document": {
-            "anyOf": [
-              {
-                "type": "string",
-                "contentMediaType": "application/octet-stream"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Document"
-          }
-        },
-        "type": "object",
-        "required": [
-          "data"
-        ],
-        "title": "Body_addOwnerAuthorization"
       },
       "Body_addPropertyPhoto": {
         "properties": {
@@ -11505,7 +11006,6 @@
             "type": "string",
             "enum": [
               "creci",
-              "authorization",
               "price",
               "photo_text",
               "duplicate"
@@ -18421,16 +17921,6 @@
             "type": "boolean",
             "title": "Is Demo"
           },
-          "authorization": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AuthorizationOut"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
           "listings": {
             "items": {
               "$ref": "#/components/schemas/ListingOut"
@@ -18486,7 +17976,6 @@
           "sync_status",
           "last_synced_at",
           "is_demo",
-          "authorization",
           "listings",
           "media",
           "blockers"
@@ -20490,21 +19979,6 @@
           "searches_per_month"
         ],
         "title": "RegionRow"
-      },
-      "RejectIn": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 5,
-            "title": "Reason"
-          }
-        },
-        "type": "object",
-        "required": [
-          "reason"
-        ],
-        "title": "RejectIn"
       },
       "RentalAdminCriteria": {
         "properties": {

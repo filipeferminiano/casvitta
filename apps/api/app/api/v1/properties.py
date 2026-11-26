@@ -5,7 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, File, Form, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Query, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.deps import get_claims, get_settings_dep, get_tenant_session
@@ -16,13 +16,11 @@ from app.core.settings import Settings
 from app.domains.listings.models import Channel
 from app.domains.properties import service
 from app.domains.properties.models import (
-    AuthorizationEvidence,
     MediaKind,
     PropertyMedia,
     Transaction,
 )
 from app.domains.properties.schemas import (
-    AuthorizationIn,
     PropertyIn,
     PropertyOut,
     PropertyPatch,
@@ -39,7 +37,6 @@ IntegrationsDep = Annotated[Integrations, Depends(get_integrations)]
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 IMAGE_TYPES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
-DOCUMENT_TYPES = {**IMAGE_TYPES, "application/pdf": "pdf"}
 
 
 async def _read_upload(upload: UploadFile, allowed: dict[str, str]) -> tuple[bytes, str]:
@@ -81,33 +78,6 @@ async def update_property(
 ) -> PropertyOut:
     prop = await service.update_property(session, property_id, patch)
     out = await service.to_out(session, prop)
-    await session.commit()
-    return out
-
-
-@router.post(
-    "/{property_id}/authorizations",
-    response_model=PropertyOut,
-    status_code=status.HTTP_201_CREATED,
-    operation_id="addOwnerAuthorization",
-)
-async def add_authorization(
-    property_id: uuid.UUID,
-    *,
-    claims: ClaimsDep,
-    session: TenantSession,
-    integrations: IntegrationsDep,
-    data: Annotated[str, Form(description="AuthorizationIn as JSON")],
-    document: Annotated[UploadFile | None, File()] = None,
-) -> PropertyOut:
-    payload = AuthorizationIn.model_validate_json(data)
-    key: str | None = None
-    if payload.evidence == AuthorizationEvidence.DOCUMENT and document is not None:
-        content, ext = await _read_upload(document, DOCUMENT_TYPES)
-        key = f"authorizations/{claims.workspace_id}/{property_id}/{uuid.uuid4()}.{ext}"
-        await integrations.storage.put(key, content, document.content_type or "")
-    await service.add_authorization(session, property_id, payload, claims.user_id, key)
-    out = await service.to_out(session, await service.get_property(session, property_id))
     await session.commit()
     return out
 

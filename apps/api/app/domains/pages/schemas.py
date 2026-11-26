@@ -127,7 +127,7 @@ class PublicPageOut(BaseModel):
     is_demo: bool
     # Finder ("Encontre um imóvel para mim") and the owner form (plans with tracked_forms).
     forms: bool
-    # Only with a verified CRECI and a staff-checked owner authorization (rules 1 and 2).
+    # Only with a verified CRECI (rule 1).
     properties: list[PublicListingOut]
     # Seleções and "Vi no Instagram" (plans with page_collections); empty otherwise.
     collections: list[PublicCollectionOut] = []

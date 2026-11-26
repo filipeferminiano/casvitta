@@ -1,8 +1,8 @@
 """Seleções and "Vi no Instagram" on the broker page (plans with page_collections).
 
 Both only point at the broker's own properties. The public page shows an item only while its
-property is live on the page (same gate as the page's property list: verified CRECI and a
-staff-checked owner authorization), so a selection never brings back a property that left.
+property is live on the page (same gate as the page's property list: verified CRECI), so a
+selection never brings back a property that left.
 """
 
 from __future__ import annotations

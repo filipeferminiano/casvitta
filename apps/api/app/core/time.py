@@ -31,5 +31,5 @@ def format_date(value: date | datetime) -> str:
 
 
 def today_local() -> date:
-    """Today in São Paulo (authorization expiry, delivery days)."""
+    """Today in São Paulo (delivery days, reports)."""
     return utcnow().astimezone(TZ).date()

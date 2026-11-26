@@ -1,15 +1,13 @@
 from __future__ import annotations
 
 import uuid
-from datetime import date, datetime
+from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.domains.listings.models import Channel, ListingStatus, UnpublishReason
 from app.domains.listings.rules import Blocker
 from app.domains.properties.models import (
-    AuthorizationEvidence,
-    AuthorizationReview,
     PropertyKind,
     PropertySource,
     PropertyStatus,
@@ -65,41 +63,6 @@ class PropertyPatch(BaseModel):
     status: PropertyStatus | None = None
 
 
-class AuthorizationIn(BaseModel):
-    kind: Transaction
-    exclusive: bool = False
-    evidence: AuthorizationEvidence
-    owner_name: str = Field(min_length=2, max_length=160)
-    signed_at: date
-    expires_at: date
-    # Attestation: the broker confirms, signed in, that they hold the owner's authorization.
-    attest: bool = False
-
-    @model_validator(mode="after")
-    def _check(self) -> AuthorizationIn:
-        if self.expires_at < self.signed_at:
-            raise ValueError("expires_at must be on or after signed_at")
-        if self.evidence == AuthorizationEvidence.ATTESTATION and not self.attest:
-            raise ValueError("attestation requires attest=true")
-        return self
-
-
-class AuthorizationOut(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: uuid.UUID
-    kind: Transaction
-    exclusive: bool
-    evidence: AuthorizationEvidence
-    owner_name: str
-    signed_at: date
-    expires_at: date
-    has_document: bool
-    revoked_at: datetime | None
-    review_status: AuthorizationReview
-    review_reason: str | None
-
-
 class ListingOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -151,7 +114,6 @@ class PropertyOut(BaseModel):
     sync_status: SyncStatus | None
     last_synced_at: datetime | None
     is_demo: bool
-    authorization: AuthorizationOut | None
     listings: list[ListingOut]
     media: list[MediaOut]
     # Why the property cannot be published now (empty = publishable).

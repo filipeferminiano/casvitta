@@ -12,7 +12,6 @@ from __future__ import annotations
 import statistics
 import uuid
 from dataclasses import dataclass, field
-from datetime import date, timedelta
 from typing import Literal, Protocol
 
 from pydantic import BaseModel
@@ -20,13 +19,7 @@ from pydantic import BaseModel
 from app.core.settings import Settings
 
 Outcome = Literal["ok", "review", "fail"]
-CheckKey = Literal["creci", "authorization", "price", "photo_text", "duplicate"]
-
-
-@dataclass(frozen=True, slots=True)
-class Authorization:
-    kind: Literal["sale", "rent"]
-    expires_on: date
+CheckKey = Literal["creci", "price", "photo_text", "duplicate"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -39,7 +32,6 @@ class ListingForReview:
     broker_creci_verified: bool
     transaction: Literal["sale", "rent"]
     price_cents: int
-    authorization: Authorization | None
     # Prices (same transaction and unit) of comparable listings or sales.
     comparable_prices_cents: list[int] = field(default_factory=list)
     # Share of each photo's area covered by text (0..1), from the image analysis.
@@ -59,26 +51,6 @@ def check_creci(listing: ListingForReview) -> CheckResult:
     """CLAUDE.md rule 1: nobody publishes without a verified CRECI."""
     return CheckResult(
         key="creci", outcome="ok" if listing.broker_creci_verified else "fail", detail={}
-    )
-
-
-def check_authorization(listing: ListingForReview, today: date) -> CheckResult:
-    """CLAUDE.md rule 2: an authorization of the right kind, valid today."""
-    auth = listing.authorization
-    if auth is None:
-        return CheckResult(key="authorization", outcome="fail", detail={"reason": "missing"})
-    if auth.kind != listing.transaction:
-        return CheckResult(key="authorization", outcome="fail", detail={"reason": "wrong_kind"})
-    if auth.expires_on < today:
-        return CheckResult(
-            key="authorization",
-            outcome="fail",
-            detail={"reason": "expired", "expires_on": auth.expires_on.isoformat()},
-        )
-    return CheckResult(
-        key="authorization",
-        outcome="ok",
-        detail={"expires_on": auth.expires_on.isoformat()},
     )
 
 
@@ -110,10 +82,9 @@ def check_duplicate(listing: ListingForReview) -> CheckResult:
     return CheckResult(key="duplicate", outcome="review", detail={"of": str(listing.duplicate_of)})
 
 
-def run_checks(listing: ListingForReview, settings: Settings, today: date) -> list[CheckResult]:
+def run_checks(listing: ListingForReview, settings: Settings) -> list[CheckResult]:
     return [
         check_creci(listing),
-        check_authorization(listing, today),
         check_price(listing, settings),
         check_photo_text(listing, settings),
         check_duplicate(listing),
@@ -123,11 +94,6 @@ def run_checks(listing: ListingForReview, settings: Settings, today: date) -> li
 def needs_person(checks: list[CheckResult], listing: ListingForReview) -> bool:
     """Queue rule: anything not "ok", or any report. The rest publishes directly."""
     return bool(listing.reports) or any(c.outcome != "ok" for c in checks)
-
-
-def expires_soon(auth: Authorization | None, today: date, days: int = 30) -> bool:
-    """For the broker's reminder: the authorization ends within `days`."""
-    return auth is not None and today <= auth.expires_on <= today + timedelta(days=days)
 
 
 # ------------------------------------------------------------------ queue
@@ -160,13 +126,13 @@ class ModerationQueueOut(BaseModel):
     items: list[QueueItem]
 
 
-async def queue(source: ModerationSource, settings: Settings, today: date) -> ModerationQueueOut:
+async def queue(source: ModerationSource, settings: Settings) -> ModerationQueueOut:
     enabled = "moderation" in settings.backoffice_modules
     if not enabled:
         return ModerationQueueOut(enabled=False, items=[])
     items = []
     for listing in await source.listings_to_check():
-        checks = run_checks(listing, settings, today)
+        checks = run_checks(listing, settings)
         if needs_person(checks, listing):
             items.append(
                 QueueItem(

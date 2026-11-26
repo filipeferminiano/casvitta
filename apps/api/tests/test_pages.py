@@ -1,5 +1,5 @@
 """SOC-1a: broker page (Casvitta Social). CRECI gate on the page and its properties (rule 1),
-authorization gate (rule 2), demo never public (rule 7), visit counters without personal data."""
+demo never public (rule 7), visit counters without personal data."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from app.domains.pages.models import PageEvent
 from app.domains.properties import service as properties
 from app.integrations.registry import Integrations
 from tests.staff_helpers import add_broker, make_client
-from tests.test_properties import TODAY, _cookie, bound, ready_property
+from tests.test_properties import _cookie, bound, ready_property
 
 SETTINGS = Settings(cookie_path_prefix="")
 OPEN = Settings(cookie_path_prefix="", page_requires_verified_creci=False)
@@ -115,12 +115,13 @@ async def test_page_shows_only_checked_bio_listings_of_this_broker(
         await setup.commit()
     await _whatsapp(make_session, broker)
     s = await bound(make_session, broker)
-    shown = await ready_property(s, broker)
-    waiting = await ready_property(s, broker, verified=False)
-    portal_only = await ready_property(s, broker)
-    await properties.publish(s, shown.id, Channel.BIO_PAGE, TODAY)
-    await properties.publish(s, waiting.id, Channel.BIO_PAGE, TODAY)  # pending staff check
-    await properties.publish(s, portal_only.id, Channel.MARKETPLACE, TODAY)
+    shown = await ready_property(s)
+    taken_off = await ready_property(s)
+    portal_only = await ready_property(s)
+    await properties.publish(s, shown.id, Channel.BIO_PAGE)
+    await properties.publish(s, taken_off.id, Channel.BIO_PAGE)
+    await properties.unpublish(s, taken_off.id, Channel.BIO_PAGE)  # the broker took it off
+    await properties.publish(s, portal_only.id, Channel.MARKETPLACE)
     page, profile = await service.get_or_create(s, broker.user_id)
     await service.publish(s, page, profile)
     await s.commit()

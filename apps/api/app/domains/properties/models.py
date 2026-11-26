@@ -161,7 +161,7 @@ class AuthorizationReview(StrEnum):
 
 
 class OwnerAuthorization(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
-    """Owner's sale/rental authorization (CLAUDE.md rule 2). No valid one, no publication."""
+    """Owner's sale/rental authorization. Dormant since rule 2 was removed: nothing reads it."""
 
     __tablename__ = "owner_authorizations"
 
