@@ -234,7 +234,7 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
         <h2 id="anuncios" className="type-title">
           {t('listings.title')}
         </h2>
-        {/* Only our authorized listings with CRECI; none exist yet, so: empty state + alert. */}
+        {/* Only our listings with CRECI; none exist yet, so: empty state + alert. */}
         <EmptyState title={t('listings.emptyTitle')} description={t('listings.emptyDescription')} />
         <div className="max-w-xl">
           <AlertForm

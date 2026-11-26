@@ -49,7 +49,7 @@ test('take over a conversation the AI is answering', async ({ page }) => {
   ).toBeVisible();
 });
 
-test('Anúncios: blocked property, AI ad, budget, publish, live panel', async ({ page }) => {
+test('Anúncios: draft property blocked, AI ad, budget, publish, live panel', async ({ page }) => {
   await page.goto(app('/anuncios/novo'));
   await expect(page.getByRole('radio', { name: /Rua Cardoso de Almeida/ })).toBeDisabled();
   await page.getByRole('radio', { name: /Rua Domingos de Morais/ }).check();

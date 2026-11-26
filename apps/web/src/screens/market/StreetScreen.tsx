@@ -23,7 +23,7 @@ export const MAX_SIMILAR_STREETS = 8;
 /**
  * 06 · /rua/{cidade}/{bairro}/{rua} (docs/mockups/seo/06-street). Title and H1 carry only the
  * street and neighborhood. Stock, turnover and the long-street parent page need the IPTU
- * register (SEO-2); listings counts need real authorized listings.
+ * register (SEO-2); listings counts need real live listings.
  */
 export async function StreetScreen({ page }: { page: StreetPage }) {
   const t = await getTranslations('market.street');

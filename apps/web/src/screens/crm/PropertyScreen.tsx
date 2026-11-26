@@ -153,13 +153,7 @@ function PropertyView({ p }: { p: PropertyOut }) {
               {blockers.length > 0 ? (
                 <ul className="flex flex-col gap-2 type-body-s">
                   {blockers.map((b) => (
-                    <li key={b}>
-                      ○{' '}
-                      {t(`detail.blocker.${b}`, {
-                        min: MIN_PHOTOS,
-                        reason: p.authorization?.review_reason ?? '',
-                      })}
-                    </li>
+                    <li key={b}>○ {t(`detail.blocker.${b}`, { min: MIN_PHOTOS })}</li>
                   ))}
                 </ul>
               ) : null}

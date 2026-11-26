@@ -553,7 +553,7 @@ function PropertiesStep({ page, onDone }: { page: Page; onDone: () => void }) {
       </Button>
       {!page.checklist.creci_verified ? <p className="type-caption">{t('creciNote')}</p> : null}
       <p className="type-caption">
-        {limit === null ? t('limitUnlimited') : t('limit', { n: limit })} {t('reviewNote')}
+        {limit === null ? t('limitUnlimited') : t('limit', { n: limit })}
       </p>
       <SaveError error={error} />
       <Button type="submit" loading={busy} loadingLabel={tOn('saving')}>

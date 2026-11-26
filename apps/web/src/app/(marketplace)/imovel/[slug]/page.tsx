@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   if (isLive('listings')) {
-    // Real listings only: they passed CRECI, the owner's authorization and the Casvitta check.
+    // Real listings only: they passed the CRECI check.
     const live = await getLiveListing(slug);
     if (!live) notFound();
     return <LiveListingScreen listing={live} pageUrl={`${SITE_URL}/imovel/${live.slug}`} />;

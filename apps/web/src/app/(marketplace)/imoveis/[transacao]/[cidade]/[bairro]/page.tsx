@@ -23,7 +23,7 @@ async function load(transacao: string, cidade: string, bairro: string) {
   return { transaction: transacao as Transaction, neighborhood, listings };
 }
 
-/** Keyword map #7. Indexable with ≥ 3 live authorized listings of the transaction. */
+/** Keyword map #7. Indexable with ≥ 3 live listings of the transaction. */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { transacao, cidade, bairro } = await params;
   const data = await load(transacao, cidade, bairro);

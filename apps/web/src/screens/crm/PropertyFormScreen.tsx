@@ -9,7 +9,6 @@ import { useState, type FormEvent } from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { CrmError } from '@/lib/data/crm';
 import {
-  addAuthorization,
   addPhoto,
   createProperty,
   publish,
@@ -57,25 +56,10 @@ export function PropertyFormScreen() {
     floor: '',
   });
   const [photos, setPhotos] = useState<File[]>([]);
-  const [auth, setAuth] = useState({
-    evidence: 'attestation' as 'attestation' | 'document',
-    owner: '',
-    signedAt: '',
-    expiresAt: '',
-    exclusive: false,
-    attest: false,
-  });
-  const [document, setDocument] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const set = (key: keyof typeof f) => (e: { target: { value: string } }) =>
     setF({ ...f, [key]: e.target.value });
-
-  const hasAuth =
-    auth.owner.trim().length > 1 &&
-    auth.signedAt &&
-    auth.expiresAt &&
-    (auth.evidence === 'document' ? document !== null : auth.attest);
 
   const save = async (andPublish: boolean) => {
     const price = parseBRL(f.price);
@@ -111,21 +95,6 @@ export function PropertyFormScreen() {
       };
       const created = await createProperty(body);
       for (const photo of photos) await addPhoto(created.id, photo);
-      if (hasAuth) {
-        await addAuthorization(
-          created.id,
-          {
-            kind: f.transaction,
-            exclusive: auth.exclusive,
-            evidence: auth.evidence,
-            owner_name: auth.owner,
-            signed_at: auth.signedAt,
-            expires_at: auth.expiresAt,
-            attest: auth.evidence === 'attestation' && auth.attest,
-          },
-          auth.evidence === 'document' ? document : null,
-        );
-      }
       if (andPublish) {
         await updateProperty(created.id, { status: 'active' });
         try {
@@ -290,63 +259,6 @@ export function PropertyFormScreen() {
               onChange={(e) => setPhotos([...photos, ...Array.from(e.target.files ?? [])])}
             />
           </Panel>
-          <Panel title={t('form.authorization')}>
-            <p className="mb-3 type-body-s text-fg-muted">{t('form.authorizationHint')}</p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input
-                label={t('form.ownerName')}
-                className="sm:col-span-2"
-                value={auth.owner}
-                onChange={(e) => setAuth({ ...auth, owner: e.target.value })}
-              />
-              <Input
-                label={t('form.signedAt')}
-                type="date"
-                value={auth.signedAt}
-                onChange={(e) => setAuth({ ...auth, signedAt: e.target.value })}
-              />
-              <Input
-                label={t('form.expiresAt')}
-                type="date"
-                value={auth.expiresAt}
-                onChange={(e) => setAuth({ ...auth, expiresAt: e.target.value })}
-              />
-              <Checkbox
-                className="sm:col-span-2"
-                checked={auth.exclusive}
-                onCheckedChange={(v) => setAuth({ ...auth, exclusive: v === true })}
-                label={t('form.exclusive')}
-              />
-              <SegmentedControl
-                label={t('form.authorization')}
-                className="sm:col-span-2"
-                value={auth.evidence}
-                onValueChange={(v) =>
-                  setAuth({ ...auth, evidence: v as 'attestation' | 'document' })
-                }
-                options={[
-                  { value: 'document', label: t('form.evidenceDocument') },
-                  { value: 'attestation', label: t('form.evidenceAttestation') },
-                ]}
-              />
-              {auth.evidence === 'document' ? (
-                <Input
-                  label={t('form.document')}
-                  className="sm:col-span-2"
-                  type="file"
-                  accept="application/pdf,image/jpeg,image/png,image/webp"
-                  onChange={(e) => setDocument(e.target.files?.[0] ?? null)}
-                />
-              ) : (
-                <Checkbox
-                  className="sm:col-span-2"
-                  checked={auth.attest}
-                  onCheckedChange={(v) => setAuth({ ...auth, attest: v === true })}
-                  label={t('form.attest')}
-                />
-              )}
-            </div>
-          </Panel>
         </div>
         <aside className="flex flex-col gap-6">
           <Panel title={t('form.where')}>
@@ -358,14 +270,10 @@ export function PropertyFormScreen() {
           <Panel title={t('form.before')}>
             <ul className="flex flex-col gap-2 type-body-s">
               <li>
-                {hasAuth ? '✓' : '○'} {t('form.check.authorization')}
-              </li>
-              <li>
                 {photos.length >= MIN_PHOTOS ? '✓' : '○'}{' '}
                 {t('form.check.photos', { min: MIN_PHOTOS })}
               </li>
               <li>○ {t('form.check.creci')}</li>
-              <li>○ {t('form.check.review')}</li>
             </ul>
           </Panel>
           {error ? <Callout tone="risk">{error}</Callout> : null}

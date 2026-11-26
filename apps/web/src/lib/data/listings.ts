@@ -1,7 +1,6 @@
 /**
- * Live, authorized marketplace listings for the SEO listing pages (CLAUDE.md §4.1/§4.2): channel
- * marketplace, status live, an unexpired owner authorization for that transaction, a broker with a
- * validated CRECI. Read from GET /v1/public/listings when the "listings" area is live; until then
+ * Live marketplace listings for the SEO listing pages (CLAUDE.md §4.1): channel marketplace, status
+ * live, a broker with a validated CRECI. Read from GET /v1/public/listings when the "listings" area is live; until then
  * there are none and pages show the zero state. Demo or mock listings are never used here.
  */
 import type { components } from '@casvitta/api-client';

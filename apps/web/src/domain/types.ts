@@ -37,7 +37,7 @@ export type BrokerProfile = {
 
 export type PropertyKind = 'apartment' | 'house' | 'studio';
 export type Transaction = 'sale' | 'rent';
-export type PropertyStatus = 'live' | 'paused' | 'draft' | 'unauthorized';
+export type PropertyStatus = 'live' | 'paused' | 'draft';
 
 export type OwnerAuthorization = {
   kind: 'sale' | 'rental';
@@ -77,6 +77,7 @@ export type Property = {
   nearby: { label: string; distanceM: number } | null;
   /** Facts the owner/broker confirmed, e.g. pets allowed. */
   facts: Record<string, string>;
+  /** Optional information only: publishing never depends on it. */
   authorization: OwnerAuthorization | null;
   /** Map position (WGS84). */
   geo: { lat: number; lng: number } | null;

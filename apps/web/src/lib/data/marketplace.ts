@@ -43,7 +43,7 @@ function brokerFor(property: Property): BrokerProfile {
 export function getListingBySlug(slug: string): PublicListing | null {
   const data = db();
   const property = allProperties().find((p) => p.slug === slug);
-  // Unauthorized properties are never public (CLAUDE.md §4.2).
+  // Drafts are never public.
   if (!property || !isPublishable(property)) return null;
   const campaign =
     data.campaigns.find((c) => c.propertyId === property.id && c.status === 'live') ?? null;

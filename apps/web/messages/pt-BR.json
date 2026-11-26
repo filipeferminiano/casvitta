@@ -57,7 +57,7 @@
     "properties": {
       "title": "Imóveis",
       "emptyTitle": "Nenhum imóvel cadastrado",
-      "emptyDescription": "Cadastre um imóvel com a autorização do proprietário para anunciar no marketplace, na página do imóvel e nas redes."
+      "emptyDescription": "Cadastre um imóvel para anunciar no marketplace, na página do imóvel e nas redes."
     },
     "leads": {
       "title": "Leads",
@@ -104,7 +104,7 @@
   "marketplace": {
     "title": "Imóveis à venda e para alugar",
     "emptyTitle": "Os primeiros imóveis chegam em breve",
-    "emptyDescription": "Estamos preparando os anúncios. Todo imóvel aqui tem autorização do proprietário e um corretor com CRECI.",
+    "emptyDescription": "Estamos preparando os anúncios. Todo imóvel aqui tem um corretor com CRECI.",
     "footer": {
       "tagline": "Imóveis, corretores e proprietários conectados num lugar só, do anúncio à visita marcada.",
       "whatsapp": "WhatsApp {phone}",
@@ -812,14 +812,13 @@
     "bedrooms": "{count, plural, one {1 quarto} other {# quartos}}",
     "parking": "{count, plural, one {1 vaga} other {# vagas}}",
     "photos": "{count, plural, one {1 foto} other {# fotos}}",
+    "notReady": "Rascunho: complete o imóvel para anunciar",
+    "completeProperty": "Completar o imóvel",
     "photo": "Foto do imóvel",
     "cover": "Foto {n} · capa",
     "aiShort": "IA",
     "editText": "Editar texto",
     "back": "Voltar",
-    "authSigned": "Autorização de {kind, select, rental {locação} other {venda}} assinada · {date}",
-    "noAuth": "Sem autorização de venda: não pode ser anunciado",
-    "attachAuth": "Anexar autorização assinada",
     "included": "incluso",
     "fromBudget": "do orçamento",
     "channels": {
@@ -850,9 +849,8 @@
       "subtitle": "Escolha um imóvel. A IA monta o anúncio a partir da ficha dele.",
       "subject": "seus imóveis",
       "emptyTitle": "Nenhum imóvel cadastrado",
-      "emptyDescription": "Cadastre um imóvel com a autorização do proprietário para anunciar.",
+      "emptyDescription": "Cadastre um imóvel para anunciar.",
       "yourProperties": "Seus imóveis ({count})",
-      "onlyAuthorized": "Só imóveis com autorização podem ser anunciados",
       "aiUses": "O que a IA vai usar",
       "pickFirst": "Escolha um imóvel para ver o que entra no anúncio.",
       "usesPhotos": "{floorplan, select, true {As {count} fotos e a planta da ficha} other {As {count} fotos da ficha}}",
@@ -870,7 +868,7 @@
       "subtitle": "Tudo foi escrito a partir da ficha do imóvel. Ajuste o que quiser antes de publicar.",
       "subject": "o anúncio",
       "noPropertyTitle": "Escolha um imóvel primeiro",
-      "noPropertyDescription": "O anúncio é montado a partir da ficha de um imóvel com autorização.",
+      "noPropertyDescription": "O anúncio é montado a partir da ficha de um imóvel.",
       "pickProperty": "Escolher imóvel",
       "previewChannel": "Prévia por canal",
       "previewNote": "Prévia aproximada. A aparência final depende de cada canal. O CRECI aparece na imagem e no texto em todos os formatos.",
@@ -919,18 +917,15 @@
       "perDayLabel": "Por dia",
       "canPause": "Você pode pausar",
       "anytime": "a qualquer hora",
-      "authConfirm": "Autorização de {kind, select, rental {locação} other {venda}} assinada pelo proprietário ({date})",
       "creciShown": "CRECI-{state} {number} exibido em todos os canais (obrigatório)",
       "publish": "Publicar agora",
       "publishing": "Publicando…",
       "publishedToast": "Anúncio no ar. A página do imóvel e o marketplace já estão publicados.",
-      "publishError": "Não deu para publicar. Confira a autorização e o valor por dia e tente de novo.",
+      "publishError": "Não deu para publicar. Confira o valor por dia e tente de novo.",
       "billing": "A mídia é cobrada na forma de pagamento cadastrada, só pelo que for gasto, até {max}.",
       "channelsLabel": "Canais",
       "channelsList": "Página, marketplace, Meta, Google",
-      "durationMax": "Duração · máximo",
-      "authLabel": "Autorização de venda",
-      "signed": "Assinada"
+      "durationMax": "Duração · máximo"
     },
     "index": {
       "subtitle": "Seus anúncios no ar, com custo por lead e por visita.",
@@ -1251,7 +1246,7 @@
     "featured": "Imóveis em destaque",
     "seeAll": "Ver todos",
     "emptyTitle": "Os primeiros imóveis chegam em breve",
-    "emptyDescription": "Todo imóvel aqui tem autorização do proprietário e um corretor com CRECI.",
+    "emptyDescription": "Todo imóvel aqui tem um corretor com CRECI.",
     "how": {
       "title": "Como funciona para quem compra ou aluga",
       "search": {
@@ -1827,7 +1822,7 @@
   },
   "llms": {
     "summary": "Marketplace de imóveis à venda e para alugar no Brasil, com corretores identificados pelo CRECI, e software para corretores autônomos anunciarem, atenderem no WhatsApp e marcarem visitas.",
-    "intro": "Todo imóvel publicado na Casvitta tem autorização do proprietário e um corretor responsável com CRECI verificado. Toda intermediação é feita por corretores inscritos no CRECI. Textos escritos por IA aparecem marcados como \"Feito por IA\", e o assistente de WhatsApp se apresenta como assistente virtual do corretor.",
+    "intro": "Todo imóvel publicado na Casvitta tem um corretor responsável com CRECI verificado. Toda intermediação é feita por corretores inscritos no CRECI. Textos escritos por IA aparecem marcados como \"Feito por IA\", e o assistente de WhatsApp se apresenta como assistente virtual do corretor.",
     "nav": {
       "buy": "Comprar imóvel",
       "rent": "Alugar imóvel",
@@ -2149,7 +2144,7 @@
       "listings": {
         "title": "Apartamentos anunciados neste prédio",
         "emptyTitle": "Nenhum apartamento deste prédio está anunciado agora.",
-        "emptyDescription": "Mostramos só anúncios autorizados, de corretores com CRECI. Deixe seu contato para quando houver."
+        "emptyDescription": "Mostramos só anúncios de corretores com CRECI. Deixe seu contato para quando houver."
       },
       "owner": {
         "title": "Você mora neste prédio? Saiba quanto vale seu apartamento",
@@ -2248,17 +2243,17 @@
     "alert": {
       "neighborhood": {
         "title": "Avise-me sobre imóveis {inName}",
-        "description": "Só anúncios autorizados, de corretores com CRECI.",
+        "description": "Só anúncios de corretores com CRECI.",
         "submit": "Criar alerta"
       },
       "street": {
         "title": "Avise-me sobre imóveis na {name}",
-        "description": "Só anúncios autorizados, de corretores com CRECI.",
+        "description": "Só anúncios de corretores com CRECI.",
         "submit": "Criar alerta"
       },
       "building": {
         "title": "Avise-me quando houver apartamento neste prédio",
-        "description": "Só anúncios autorizados, de corretores com CRECI.",
+        "description": "Só anúncios de corretores com CRECI.",
         "submit": "Criar alerta"
       },
       "financing": {
@@ -2283,12 +2278,12 @@
       },
       "listingsRent": {
         "title": "Não achou? Avise-me de novos anúncios",
-        "description": "Só anúncios autorizados, de corretores com CRECI.",
+        "description": "Só anúncios de corretores com CRECI.",
         "submit": "Criar alerta"
       },
       "listingsSale": {
         "title": "Não achou? Avise-me de novos anúncios",
-        "description": "Só anúncios autorizados, de corretores com CRECI.",
+        "description": "Só anúncios de corretores com CRECI.",
         "submit": "Criar alerta"
       },
       "intents": {
@@ -2559,11 +2554,11 @@
       "metaTitleRent": "Apartamentos para alugar {where} ({count, plural, =0 {nenhum anúncio agora} one {# anúncio} other {# anúncios}})",
       "metaTitleSale": "Apartamentos à venda {where} ({count, plural, =0 {nenhum anúncio agora} one {# anúncio} other {# anúncios}})",
       "count": "{count, plural, =0 {nenhum anúncio} one {# anúncio} other {# anúncios}}",
-      "resultsCount": "{count, plural, =0 {Nenhum anúncio agora · só anúncios autorizados, com CRECI} one {# anúncio · só anúncios autorizados, com CRECI} other {# anúncios · só anúncios autorizados, com CRECI}}",
+      "resultsCount": "{count, plural, =0 {Nenhum anúncio agora · só anúncios de corretores com CRECI} one {# anúncio · só anúncios de corretores com CRECI} other {# anúncios · só anúncios de corretores com CRECI}}",
       "leadSalePrice": "Preço mediano de venda registrado {where}: {value}.",
       "zeroRent": "Ainda não há apartamentos para alugar {where}.",
       "zeroSale": "Ainda não há apartamentos à venda {where}.",
-      "zeroDescription": "Mostramos só anúncios autorizados pelo proprietário, de corretores com CRECI. Deixe seu contato para quando houver.",
+      "zeroDescription": "Mostramos só anúncios de corretores com CRECI. Deixe seu contato para quando houver.",
       "zeroLinks": "Enquanto isso",
       "sameInNeighborhood": "Mesma busca em {name}",
       "pricesLink": "Preços pagos {where}",
@@ -2620,7 +2615,6 @@
         "accounts": "Corretores e imobiliárias",
         "revenue": "Receita e assinaturas",
         "team": "Equipe e auditoria",
-        "authorizations": "Autorizações de proprietário",
         "pages": "Páginas e domínios"
       },
       "countLabel": "{count} na fila",
@@ -3253,7 +3247,7 @@
     },
     "moderation": {
       "title": "Moderação de anúncios",
-      "description": "O marketplace só mostra imóvel com CRECI verificado e autorização válida. Aqui ficam as exceções e as denúncias.",
+      "description": "O marketplace só mostra imóvel com CRECI verificado. Aqui ficam as exceções e as denúncias.",
       "subject": "a moderação",
       "tabs": {
         "review": "Para revisar",
@@ -3263,16 +3257,12 @@
       },
       "off": {
         "title": "Liga quando imóveis e anúncios estiverem no banco",
-        "description": "As checagens automáticas já estão prontas: CRECI do corretor verificado, autorização válida, preço perto dos comparáveis, fotos sem texto e anúncio sem duplicata. Só o que falhar em alguma delas, ou receber denúncia, vai aparecer aqui; o resto publica direto."
+        "description": "As checagens automáticas já estão prontas: CRECI do corretor verificado, preço perto dos comparáveis, fotos sem texto e anúncio sem duplicata. Só o que falhar em alguma delas, ou receber denúncia, vai aparecer aqui; o resto publica direto."
       },
       "empty": "Nada para revisar agora.",
       "checks": {
         "title": "Checagens automáticas",
         "creci": "CRECI do corretor verificado",
-        "authorization": "Autorização válida até {date}",
-        "authorizationMissing": "Sem autorização do proprietário",
-        "authorizationExpired": "Autorização vencida em {date}",
-        "authorizationWrongKind": "Autorização não é para este tipo de negócio",
         "price": "Preço {pct}% {direction} da mediana de {count} comparáveis ({median})",
         "priceFew": "Poucos comparáveis ({count}) para julgar o preço",
         "above": "acima",
@@ -3394,37 +3384,6 @@
       "confirmDecline": "Recusar pedido",
       "close": "Cancelar",
       "error": "Não conseguimos salvar. Atualize a página e tente de novo."
-    },
-    "authorizations": {
-      "title": "Autorizações de proprietário",
-      "description": "Confira a autorização antes de o anúncio entrar no site Casvitta. Aprovar coloca no ar os anúncios que esperam; recusar mantém fora, com o motivo para o corretor.",
-      "subject": "as autorizações",
-      "empty": "Nenhuma autorização para conferir.",
-      "columns": {
-        "property": "Imóvel",
-        "broker": "Corretor e conta",
-        "authorization": "Autorização",
-        "actions": "Decisão"
-      },
-      "waiting": "{count, plural, one {# anúncio esperando} other {# anúncios esperando}}",
-      "evidence": {
-        "document": "Documento anexado",
-        "attestation": "Declaração do corretor"
-      },
-      "exclusive": "com exclusividade",
-      "validity": "Assinada em {signed} · válida até {expires}",
-      "owner": "Proprietário: {name}",
-      "openDocument": "Abrir documento",
-      "verify": "Aprovar",
-      "reject": "Recusar",
-      "rejectTitle": "Recusar a autorização do {code}",
-      "rejectDescription": "O corretor vê o motivo no imóvel. Diga o que corrigir.",
-      "reason": "Motivo",
-      "confirmReject": "Recusar autorização",
-      "cancel": "Cancelar",
-      "error": "Não conseguimos salvar. Atualize a página e tente de novo.",
-      "checklistTitle": "O que conferir",
-      "checklist": "Nome do proprietário igual ao documento · tipo de negócio (venda ou aluguel) · assinatura e datas · imóvel descrito igual ao cadastro."
     },
     "pages": {
       "title": "Páginas e domínios",
@@ -3838,7 +3797,7 @@
         "body": "Dentro do limite do seu plano, sem custo extra. O anúncio mostra seu nome e seu CRECI, e os contatos chegam direto no seu CRM.",
         "limits": "Imóveis ativos por plano: {list}",
         "limitItem": "{plan}: {count}",
-        "rules": "Publicação depois de CRECI verificado e autorização do proprietário",
+        "rules": "Publicação depois de CRECI verificado",
         "sponsored": "Destaques são opcionais e sempre aparecem como Patrocinado",
         "label": "Exemplo ilustrativo: dois anúncios no site Casvitta com o nome e o CRECI da corretora"
       },
@@ -4308,7 +4267,7 @@
         "first_property": "Cadastrar o primeiro imóvel",
         "first_propertyHint": "Cada imóvel vira uma página no site Casvitta depois das conferências.",
         "first_publication": "Publicar um imóvel",
-        "first_publicationHint": "Precisa do CRECI conferido, da autorização do proprietário e de 5 fotos.",
+        "first_publicationHint": "Precisa do CRECI conferido e de 5 fotos.",
         "profile": "Completar seu perfil",
         "profileHint": "WhatsApp e uma apresentação curta aparecem na sua página.",
         "first_contact": "Receber o primeiro contato",
@@ -4627,30 +4586,18 @@
         "photos": "Fotos",
         "photosCount": "{count} de no mínimo {min}",
         "photosHint": "JPG, PNG ou WebP, até 10 MB cada.",
-        "authorization": "Autorização do proprietário",
-        "authorizationHint": "Obrigatória para publicar. A Casvitta confere antes de o anúncio entrar no site.",
-        "ownerName": "Nome do proprietário",
-        "signedAt": "Assinada em",
-        "expiresAt": "Válida até",
-        "exclusive": "Com exclusividade",
-        "evidenceDocument": "Anexar o documento assinado",
-        "evidenceAttestation": "Declarar que tenho a autorização assinada",
-        "document": "Documento (PDF ou foto)",
-        "attest": "Declaro que tenho a autorização assinada pelo proprietário para anunciar este imóvel e apresento o documento quando a Casvitta pedir.",
         "where": "Onde este imóvel aparece",
         "whereSite": "Página de anúncio no site Casvitta",
         "whereSearch": "Busca do portal Casvitta",
         "before": "Antes de publicar",
         "check": {
           "creci": "CRECI conferido",
-          "authorization": "Autorização anexada",
-          "photos": "Mínimo de {min} fotos",
-          "review": "Conferência da autorização pela Casvitta · até 1 dia útil"
+          "photos": "Mínimo de {min} fotos"
         },
         "saveDraft": "Salvar rascunho",
         "savePublish": "Salvar e publicar",
         "saving": "Salvando…",
-        "publishNote": "A página entra no ar assim que a autorização for conferida. Você recebe um aviso.",
+        "publishNote": "Com o CRECI conferido, o anúncio entra no ar assim que você publicar.",
         "required": "Preencha finalidade, tipo, bairro, cidade, UF e preço."
       },
       "detail": {
@@ -4658,7 +4605,7 @@
         "pending": "{code} em conferência",
         "draft": "{code}",
         "publishedSubtitle": "O imóvel já tem página no site Casvitta. Agora dá para avisar quem procura algo parecido.",
-        "pendingSubtitle": "Tudo certo do seu lado. A página entra no ar assim que a Casvitta conferir a autorização.",
+        "pendingSubtitle": "Tudo certo do seu lado. O anúncio entra no ar assim que a Casvitta concluir a conferência.",
         "draftSubtitle": "Complete o que falta para publicar.",
         "where": "Onde está publicado",
         "channel": "Canal",
@@ -4670,10 +4617,6 @@
           "property_not_active": "Marcar o imóvel como ativo",
           "no_responsible_broker": "Escolher o corretor responsável",
           "creci_unverified": "CRECI em conferência pela Casvitta",
-          "authorization_missing": "Enviar a autorização do proprietário",
-          "authorization_wrong_kind": "A autorização é para outro tipo de negócio",
-          "authorization_expired": "A autorização venceu: envie uma nova",
-          "authorization_rejected": "A Casvitta não aceitou a autorização: {reason}",
           "fewer_photos": "Adicionar pelo menos {min} fotos",
           "publishing_paused": "Publicações pausadas pela Casvitta: fale com o suporte"
         },
@@ -4816,10 +4759,6 @@
       "property_not_active": "o imóvel não está ativo;",
       "no_responsible_broker": "falta o corretor responsável;",
       "creci_unverified": "seu CRECI ainda está em conferência;",
-      "authorization_missing": "falta a autorização do proprietário;",
-      "authorization_wrong_kind": "a autorização não é do tipo certo (venda ou locação);",
-      "authorization_expired": "a autorização venceu;",
-      "authorization_rejected": "a autorização foi recusada pela Casvitta;",
       "publishing_paused": "as publicações desta conta estão pausadas;",
       "fewer_photos": "faltam fotos (mínimo de 5);"
     },
@@ -4886,8 +4825,7 @@
         "addManual": "+ Cadastrar imóvel",
         "creciNote": "Os imóveis aparecem na página depois que a Casvitta conferir seu CRECI.",
         "limit": "No seu plano, até {n} imóveis ativos.",
-        "limitUnlimited": "No seu plano, imóveis ativos sem limite.",
-        "reviewNote": "Cada imóvel entra depois que a Casvitta confere a autorização do proprietário."
+        "limitUnlimited": "No seu plano, imóveis ativos sem limite."
       },
       "preview": {
         "title": "Assim fica no celular",

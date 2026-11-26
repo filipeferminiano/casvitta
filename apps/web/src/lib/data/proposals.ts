@@ -27,7 +27,7 @@ export function listPropertiesWithProposals(): Promise<PropertyProposals[]> {
   return withScreenState<PropertyProposals[]>([], () => {
     const data = db();
     return data.properties
-      .filter((p) => p.status !== 'unauthorized')
+      .filter((p) => p.status !== 'draft')
       .map((property) => {
         const items = data.proposals
           .filter((p) => p.propertyId === property.id && p.status !== 'rejected')

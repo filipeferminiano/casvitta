@@ -1,7 +1,6 @@
 /**
  * Anúncios (Ads Studio internally): the 3-step flow, live ad panel and weekly report.
- * Rules enforced here as in the API later: no authorization -> no publishing (CLAUDE.md §4.2);
- * daily budget ≥ minimum; max spend = daily × days (§4.10).
+ * Rules enforced here as in the API: drafts are not published; daily budget ≥ minimum; max spend = daily × days (§4.10).
  */
 import type {
   AdChannel,
@@ -27,9 +26,9 @@ export const RECOMMENDED_RANGE = { min: 8, max: 14, days: 7 } as const;
 
 export type PickerProperty = Property & { publishable: boolean };
 
+/** Drafts are not ready; no owner authorization is required (old rule 2 removed). */
 export function isPublishable(property: Property): boolean {
-  if (!property.authorization) return false;
-  return new Date(property.authorization.expiresAt) > now();
+  return property.status !== 'draft';
 }
 
 export function listPickerProperties(): Promise<PickerProperty[]> {
@@ -45,7 +44,7 @@ export function getAdDraft(): Promise<AdDraft> {
 export async function selectProperty(propertyId: string): Promise<void> {
   mutate((data) => {
     const property = byId(data.properties, propertyId);
-    if (!isPublishable(property)) throw new Error('Property has no valid owner authorization');
+    if (!isPublishable(property)) throw new Error('Property is a draft');
     data.adDraft = { ...DEFAULT_AD_DRAFT, propertyId };
   });
 }
@@ -103,7 +102,7 @@ export async function publishDraft(): Promise<string> {
     const draft = data.adDraft;
     if (!draft.propertyId) throw new Error('No property selected');
     const property = byId(data.properties, draft.propertyId);
-    if (!isPublishable(property)) throw new Error('Property has no valid owner authorization');
+    if (!isPublishable(property)) throw new Error('Property is a draft');
     // CLAUDE.md rule 1: no publishing until the broker's CRECI is verified.
     if (!data.broker.creciVerifiedAt) throw new Error('CRECI not verified');
     if (draft.dailyBudgetCents < MIN_DAILY_BUDGET_CENTS)

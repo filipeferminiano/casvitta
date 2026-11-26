@@ -49,7 +49,7 @@ import {
 import { toValue, track } from '@/lib/analytics';
 import { claimHandoff } from '@/lib/data/signup';
 import { simulateSac } from '@/lib/finance';
-import { formatBRL, formatBRLShort, formatDayMonth } from '@/lib/format';
+import { formatBRL, formatBRLShort } from '@/lib/format';
 
 export const TITLE_MAX = 40;
 export const BODY_MAX = 125;
@@ -212,7 +212,6 @@ export function AdsStepProperty() {
                   <span className="type-body font-semibold">
                     {t('step1.yourProperties', { count: list.length })}
                   </span>
-                  <span className="type-body-s text-fg-muted">{t('step1.onlyAuthorized')}</span>
                 </legend>
                 {list.map((p) => (
                   <PickerRow
@@ -293,25 +292,14 @@ function PickerRow({
           .filter(Boolean)
           .join(' · ')}
         price={priceLabel(p, t)}
-        status={
-          p.authorization ? (
-            <Chip tone="success">
-              {t('authSigned', {
-                kind: p.authorization.kind,
-                date: formatDayMonth(p.authorization.signedAt),
-              })}
-            </Chip>
-          ) : (
-            <Chip tone="danger">{t('noAuth')}</Chip>
-          )
-        }
+        status={p.publishable ? null : <Chip tone="danger">{t('notReady')}</Chip>}
         footer={
           !p.publishable ? (
             <Link
               href="/imoveis"
               className="relative z-10 w-fit type-body-s font-semibold text-action underline underline-offset-2"
             >
-              {t('attachAuth')}
+              {t('completeProperty')}
             </Link>
           ) : null
         }
@@ -710,14 +698,9 @@ function PublishForm({ property }: { property: Property }) {
   const update = useAction(actions.updateDraft);
   const { publish, run } = usePublish();
   const max = maxSpendCents(draft);
-  const auth = property.authorization;
-  const [confirmed, setConfirmed] = useState(true);
   const creciOk = Boolean(broker?.creciVerifiedAt);
   const valid =
-    creciOk &&
-    draft.dailyBudgetCents >= MIN_DAILY_BUDGET_CENTS &&
-    draft.channels.length > 0 &&
-    confirmed;
+    creciOk && draft.dailyBudgetCents >= MIN_DAILY_BUDGET_CENTS && draft.channels.length > 0;
 
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -830,14 +813,6 @@ function PublishForm({ property }: { property: Property }) {
             },
           ]}
         />
-        {auth ? (
-          <Checkbox
-            className="mt-2"
-            label={t('step3.authConfirm', { kind: auth.kind, date: formatDayMonth(auth.signedAt) })}
-            checked={confirmed}
-            onCheckedChange={(v) => setConfirmed(v === true)}
-          />
-        ) : null}
         {broker ? (
           <Checkbox
             label={t('step3.creciShown', { state: broker.creciState, number: broker.creciNumber })}
@@ -936,16 +911,6 @@ function MobilePublish() {
               label: t('step3.durationMax'),
               value: (
                 <span className="font-mono">{`${t('step3.days', { days: draft.durationDays })} · ${formatBRL(max)}`}</span>
-              ),
-            },
-            {
-              key: 'auth',
-              label: t('step3.authLabel'),
-              value: (
-                <span className="inline-flex items-center gap-1 text-success">
-                  <Check aria-hidden="true" strokeWidth={2} className="size-4" />
-                  {t('step3.signed')}
-                </span>
               ),
             },
           ]}

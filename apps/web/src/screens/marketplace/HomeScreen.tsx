@@ -32,7 +32,7 @@ export async function HomeScreen() {
   const t = await getTranslations('home');
   const tTools = await getTranslations('marketplace.tools');
   const hoods = navHoods(await getCityIndex(NAV_CITY).catch(() => null));
-  // Featured: published listings only (rule 2). Not a search, so no sponsored slots here:
+  // Featured: published listings only. Not a search, so no sponsored slots here:
   // "Patrocinado" only appears in searches the property matches (Destaques §4).
   const featured = listPublicListings().slice(0, 4);
   const sample = featured[0]?.property.priceCents ?? 69_000_000;

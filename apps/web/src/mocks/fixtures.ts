@@ -186,7 +186,7 @@ export const properties: Property[] = [
     condoFeeCents: null,
     iptuYearCents: null,
     priceCents: 98_000_000,
-    status: 'unauthorized',
+    status: 'draft',
     photoCount: 11,
     authorization: null,
   },

@@ -42,15 +42,6 @@ export function useCheckLabel() {
     switch (check.key) {
       case 'creci':
         return t('creci');
-      case 'authorization':
-        if (d.reason === 'missing') return t('authorizationMissing');
-        if (d.reason === 'wrong_kind') return t('authorizationWrongKind');
-        if (d.reason === 'expired') {
-          return t('authorizationExpired', {
-            date: formatDate(new Date(`${d.expires_on}T12:00:00Z`)),
-          });
-        }
-        return t('authorization', { date: formatDate(new Date(`${d.expires_on}T12:00:00Z`)) });
       case 'price':
         if (d.few) return t('priceFew', { count: Number(d.count) });
         return t('price', {

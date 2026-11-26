@@ -89,11 +89,13 @@ describe('calendar', () => {
   });
 });
 
-describe('ads (CLAUDE.md §4.2 and §4.10)', () => {
-  it('blocks properties without owner authorization', async () => {
+describe('ads (CLAUDE.md §4.10)', () => {
+  it('blocks drafts but needs no owner authorization', async () => {
     const picker = await ads.listPickerProperties();
-    expect(picker.find((p) => p.id === 'prop-perdizes')?.publishable).toBe(false);
+    expect(picker.find((p) => p.id === 'prop-perdizes')?.publishable).toBe(false); // draft
     await expect(ads.selectProperty('prop-perdizes')).rejects.toThrow();
+    const noAuth = picker.find((p) => p.authorization === null && p.status !== 'draft');
+    if (noAuth) expect(noAuth.publishable).toBe(true);
   });
 
   it('publishes with max spend = daily budget × days and refuses budgets under the minimum', async () => {
@@ -127,8 +129,8 @@ describe('modules (CLAUDE.md §4.9)', () => {
   });
 });
 
-describe('marketplace (CLAUDE.md §4.2, §4.4)', () => {
-  it('never exposes a property without authorization', () => {
+describe('marketplace (CLAUDE.md §4.4)', () => {
+  it('never exposes a draft', () => {
     expect(marketplace.getListingBySlug('apto-perdizes')).toBeNull();
     expect(marketplace.getListingBySlug('apto-vila-mariana')).not.toBeNull();
   });
@@ -158,10 +160,10 @@ describe('marketplace (CLAUDE.md §4.2, §4.4)', () => {
   });
 });
 
-describe('search (mockup 53, CLAUDE.md rules 2 and 12)', () => {
+describe('search (mockup 53, CLAUDE.md rule 12)', () => {
   const base = parseFilters(new URLSearchParams(), 'sale');
 
-  it('sponsored slots come only from a delivering Destaque, and never unauthorized properties', () => {
+  it('sponsored slots come only from a delivering Destaque, and never drafts', () => {
     const results = marketplace.searchListings(base);
     const sponsored = results.filter((r) => r.sponsored);
     // DST-2611-0042 is active; DST-2611-0051 (mk-3) is only scheduled; Ads Studio campaigns never count.

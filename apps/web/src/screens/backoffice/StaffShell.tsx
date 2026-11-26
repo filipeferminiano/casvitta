@@ -15,7 +15,6 @@ import {
   Receipt,
   Search,
   Settings,
-  ShieldCheck,
   Upload,
   Users,
 } from 'lucide-react';
@@ -36,7 +35,6 @@ export const BO_PATHS = {
   overview: '/',
   creci: '/creci',
   captures: '/captacoes',
-  authorizations: '/autorizacoes',
   moderation: '/moderacao',
   pages: '/paginas',
   accounts: '/contas',
@@ -52,7 +50,6 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   overview: House,
   creci: FileText,
   captures: Users,
-  authorizations: ShieldCheck,
   moderation: ClipboardList,
   pages: Globe,
   accounts: LayoutGrid,
@@ -65,7 +62,6 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
 const SEGMENT: Record<string, BoModule> = {
   creci: 'creci',
   captacoes: 'captures',
-  autorizacoes: 'authorizations',
   moderacao: 'moderation',
   paginas: 'pages',
   contas: 'accounts',
@@ -111,7 +107,7 @@ export function StaffShell({ children }: { children: ReactNode }) {
     {
       key: 'operation',
       label: t('groups.operation'),
-      items: [item('creci'), item('captures'), item('authorizations'), item('moderation')],
+      items: [item('creci'), item('captures'), item('moderation')],
     },
     ...(me?.modules.includes('prospecting') && can(me, 'prospecting.view')
       ? [

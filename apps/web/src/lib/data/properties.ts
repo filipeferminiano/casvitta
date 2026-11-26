@@ -1,6 +1,6 @@
 /**
  * Imóveis (CRM mockups 04, 05) on the live API: the same properties table as the portal and the
- * broker page. Uploads (photos, owner authorization) go as multipart.
+ * broker page. Photo uploads go as multipart.
  */
 import type { components } from '@casvitta/api-client';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
@@ -13,16 +13,6 @@ type S = components['schemas'];
 export type PropertyOut = S['PropertyOut'];
 export type PropertyIn = S['PropertyIn'];
 export type PropertyPatch = S['PropertyPatch'];
-/** Sent as the JSON "data" field of the multipart request (see AuthorizationIn in the API). */
-export type AuthorizationIn = {
-  kind: 'sale' | 'rent';
-  exclusive: boolean;
-  evidence: 'document' | 'attestation';
-  owner_name: string;
-  signed_at: string;
-  expires_at: string;
-  attest: boolean;
-};
 export type Blocker = S['Blocker'];
 export type MatchingContact = S['MatchingContact'];
 export type ListingChannel = S['Channel'];
@@ -89,19 +79,6 @@ export async function addPhoto(id: string, file: File) {
   form.append('photo', file);
   return check(
     await api.POST('/v1/properties/{property_id}/photos', {
-      params: { path: { property_id: id } },
-      body: asForm(form) as never,
-      bodySerializer: asForm,
-    }),
-  );
-}
-
-export async function addAuthorization(id: string, data: AuthorizationIn, document: File | null) {
-  const form = new FormData();
-  form.append('data', JSON.stringify(data));
-  if (document) form.append('document', document);
-  return check(
-    await api.POST('/v1/properties/{property_id}/authorizations', {
       params: { path: { property_id: id } },
       body: asForm(form) as never,
       bodySerializer: asForm,

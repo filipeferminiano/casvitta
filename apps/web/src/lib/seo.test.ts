@@ -34,7 +34,7 @@ describe('sitemapFor', () => {
     );
   });
 
-  it('adds published listings of a verified broker, never unauthorized ones', () => {
+  it('adds published listings of a verified broker, never drafts', () => {
     makeReal();
     const listed = urls(sitemapFor({ kind: 'marketplace' }, ORIGIN));
     for (const p of db().properties) {
