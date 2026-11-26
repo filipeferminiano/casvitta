@@ -54,6 +54,7 @@ import { formatDate, formatNumber } from '@/lib/format';
 import { formatDayTime } from '../format';
 import { isReauthCancelled, useSensitive } from '../ReauthProvider';
 import {
+  CreciBadge,
   QUADRANTS,
   QUEUE_PATH,
   Quadrant,
@@ -106,6 +107,7 @@ const MANUAL_FIELDS: ManualField[] = [
   'linkedin',
   'warm_path',
   'creci_status',
+  'creci_number',
 ];
 
 export function ProspectScreen({ id }: { id: string }) {
@@ -183,6 +185,25 @@ export function ProspectScreen({ id }: { id: string }) {
   );
 }
 
+// ------------------------------------------------------------------ CRECI from websites
+
+/** CRECI-SP's public search: a person checks the number there (it has a CAPTCHA, by design). */
+const CRECI_SP_SEARCH = 'https://www.crecisp.gov.br/cidadao/buscaporcorretores';
+
+type CreciCandidate = {
+  found: boolean;
+  reachable?: boolean;
+  number: string;
+  url: string;
+  snippet: string;
+};
+
+/** "28115-J" -> "CRECI-SP 28.115-J" */
+function formatCreciNumber(number: string): string {
+  const [digits = '', letter = ''] = number.split('-');
+  return `CRECI-SP ${Number(digits).toLocaleString('pt-BR')}-${letter}`;
+}
+
 // ------------------------------------------------------------------ header
 
 function Banners({ prospect, canReview }: { prospect: Prospect; canReview: boolean }) {
@@ -217,7 +238,11 @@ function Banners({ prospect, canReview }: { prospect: Prospect; canReview: boole
         <Callout tone="attention">
           {t('review', {
             source: pending.source_label ?? pending.source,
-            value: `${tFields(pending.field)}: ${String(pending.value)}`,
+            value: `${tFields(pending.field)}: ${
+              pending.field === 'creci_candidate'
+                ? formatCreciNumber((pending.value as CreciCandidate).number)
+                : String(pending.value)
+            }`,
             confidence: formatConfidence(pending.confidence),
           })}
           {canReview ? (
@@ -353,9 +378,7 @@ function Header({
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="type-display-l">{prospect.name}</h2>
-            <span className="rounded-control border border-ink-700 px-1.5 type-code whitespace-nowrap">
-              {prospect.creci}
-            </span>
+            <CreciBadge creci={prospect.creci} />
             <span className="rounded-control bg-ink-100 px-1.5 type-caption text-ink-700">
               {tc(`kinds.${prospect.kind}`)}
             </span>
@@ -646,6 +669,24 @@ function EnrichmentPanel({
   const t = useTranslations('backoffice.prospecting.prospect.enrichment');
   const review = useReviewEnrichment();
   const value = (field: string, v: unknown): ReactNode => {
+    if (field === 'creci_candidate' && v && typeof v === 'object') {
+      const c = v as CreciCandidate;
+      if (!c.found) return c.reachable === false ? t('siteUnreachable') : t('creciNotOnSite');
+      return (
+        <span className="flex flex-col gap-0.5">
+          <span className="type-code">{formatCreciNumber(c.number)}</span>
+          <span className="type-caption text-fg-muted">“{c.snippet}”</span>
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="type-caption font-semibold underline"
+          >
+            {t('openPage')}
+          </a>
+        </span>
+      );
+    }
     if (v && typeof v === 'object' && 'found' in v) {
       const obj = v as { found: boolean; legal_name?: string; status?: string };
       if (!obj.found) return t('notFound');
@@ -707,6 +748,16 @@ function EnrichmentPanel({
               actions:
                 r.needs_review && canReview ? (
                   <span className="flex flex-wrap gap-2">
+                    {r.field === 'creci_candidate' ? (
+                      <a
+                        href={CRECI_SP_SEARCH}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="type-caption font-semibold underline"
+                      >
+                        {t('checkOnCreci')}
+                      </a>
+                    ) : null}
                     <Button
                       size="sm"
                       variant="secondary"
@@ -715,7 +766,7 @@ function EnrichmentPanel({
                         review.mutate({ id: prospect.id, recordId: r.id, decision: 'confirmed' })
                       }
                     >
-                      {t('confirm')}
+                      {r.field === 'creci_candidate' ? t('confirmCreci') : t('confirm')}
                     </Button>
                     <Button
                       size="sm"
@@ -1283,7 +1334,7 @@ function EnrichmentDialog({
     const raw = value.trim();
     if (field === 'warm_path') return raw === 'yes';
     if (field === 'creci_status') return raw ? { status: raw } : null;
-    if (field === 'website' || field === 'linkedin') return raw || null;
+    if (field === 'website' || field === 'linkedin' || field === 'creci_number') return raw || null;
     if (field === 'exclusive_share') {
       const n = Number(raw.replace('%', '').replace(',', '.'));
       return Number.isFinite(n) ? n / 100 : null;
@@ -1348,7 +1399,13 @@ function EnrichmentDialog({
           ]}
         />
       ) : (
-        <Input label={t('value')} value={value} onChange={(e) => setValue(e.target.value)} />
+        <Input
+          label={t('value')}
+          value={value}
+          placeholder={field === 'creci_number' ? t('creciNumberPlaceholder') : undefined}
+          help={field === 'creci_number' ? t('creciNumberHint') : undefined}
+          onChange={(e) => setValue(e.target.value)}
+        />
       )}
       <Input
         label={t('source')}

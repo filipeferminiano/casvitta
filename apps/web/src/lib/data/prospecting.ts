@@ -192,6 +192,7 @@ export type QueueFilters = {
   mine?: boolean;
   neighborhood?: string;
   kind?: 'pf' | 'pj';
+  creci?: 'pending' | 'confirmed';
   listings_min?: number;
   owner?: string;
   last_contact?: 'never' | '7d' | '30d' | 'older';

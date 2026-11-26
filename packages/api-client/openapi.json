@@ -5081,6 +5081,26 @@
             }
           },
           {
+            "name": "creci",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "pending",
+                    "confirmed"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Creci"
+            }
+          },
+          {
             "name": "offset",
             "in": "query",
             "required": false,
@@ -15102,7 +15122,8 @@
               "website",
               "linkedin",
               "warm_path",
-              "creci_status"
+              "creci_status",
+              "creci_number"
             ],
             "title": "Field"
           },
@@ -18759,7 +18780,14 @@
             "title": "Name"
           },
           "creci": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Creci"
           },
           "kind": {
@@ -19031,7 +19059,14 @@
             "title": "Name"
           },
           "creci": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Creci"
           },
           "kind": {

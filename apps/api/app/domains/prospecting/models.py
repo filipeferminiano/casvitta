@@ -127,8 +127,10 @@ class Prospect(UUIDPrimaryKey, Timestamps, DemoFlag, Base):
     name: Mapped[str] = mapped_column(String(200))
     creci_uf: Mapped[str] = mapped_column(String(2))
     # Canonical "214583-F" / "28115-J": digits and the kind letter (PF and PJ numbers are separate
-    # series at CRECI-SP, so the letter is part of the identity).
-    creci_number: Mapped[str] = mapped_column(String(16))
+    # series at CRECI-SP, so the letter is part of the identity). None = "CRECI pendente": a
+    # company from the Receita CNPJ data whose registration staff have not confirmed yet. Such a
+    # prospect is scored but never contacted until a person confirms the number on CRECI-SP.
+    creci_number: Mapped[str | None] = mapped_column(String(16))
     creci_status: Mapped[ProspectCreciStatus] = mapped_column(
         str_enum(ProspectCreciStatus, 16, name="creci_status")
     )
@@ -586,6 +588,11 @@ class CnpjCompany(Base):
     uf: Mapped[str] = mapped_column(String(2))
     registration_status: Mapped[str] = mapped_column(String(20))  # ativa, baixada, ...
     opened_on: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    neighborhood: Mapped[str | None] = mapped_column(String(120))
+    postal_code: Mapped[str | None] = mapped_column(String(8))
+    # Domain of the registered e-mail when it is the company's own ("imobcedro.com.br"), the
+    # starting point for reading its CRECI from its website. Free mail domains are left out.
+    email_domain: Mapped[str | None] = mapped_column(String(120))
     loaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 

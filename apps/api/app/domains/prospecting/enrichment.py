@@ -26,6 +26,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
 from app.core.time import utcnow
+from app.domains.prospecting.creci import parse_creci
 from app.domains.prospecting.events import EventType, add_event
 from app.domains.prospecting.files import fold
 from app.domains.prospecting.models import (
@@ -53,6 +54,7 @@ ManualField = Literal[
     "linkedin",
     "warm_path",
     "creci_status",
+    "creci_number",  # typed by staff after checking CRECI-SP: becomes the prospect's CRECI
 ]
 INT_FIELDS = {"active_listings", "new_listings_30d", "median_price_cents", "instagram_followers"}
 
@@ -227,6 +229,11 @@ class ManualFactIn(BaseModel):
             isinstance(v, str) and 3 <= len(v) <= 300
         ):
             raise ValueError("field.invalid")
+        if self.field == "creci_number":
+            parsed = parse_creci(v) if isinstance(v, str) else None
+            if parsed is None or parsed.uf not in {None, "SP"}:
+                raise ValueError("field.invalid")
+            self.value = parsed.number
         if self.field == "creci_status" and not (
             isinstance(v, dict)
             and v.get("status") in {"active", "inactive", "suspended", "cancelled"}
@@ -242,12 +249,15 @@ async def add_manual(
     if prospect is None:
         raise AppError("not_found", status_code=404)
     now = utcnow()
+    is_number = fact.field == "creci_number"
     rec = EnrichmentRecord(
         prospect_id=prospect.id,
-        source="creci_manual" if fact.field == "creci_status" else "manual",
+        source="creci_manual" if fact.field in {"creci_status", "creci_number"} else "manual",
         source_label=fact.source_label,
-        field=fact.field,
-        value=fact.value,
+        field="creci_candidate" if is_number else fact.field,
+        value={"found": True, "number": fact.value, "url": None, "snippet": None}
+        if is_number
+        else fact.value,
         confidence=1.0,
         collected_at=now,
         review_status=EnrichmentReview.CONFIRMED,
@@ -255,6 +265,8 @@ async def add_manual(
         reviewed_at=now,
         created_by_staff_id=actor.staff_id,
     )
+    if is_number:
+        await _confirm_creci(session, actor, prospect.id, rec)
     session.add(rec)
     if fact.field == "creci_status" and isinstance(fact.value, dict):
         from app.domains.prospecting.models import ProspectCreciStatus  # noqa: PLC0415
@@ -283,6 +295,8 @@ async def review(
     rec = await session.get(EnrichmentRecord, record_id)
     if rec is None or rec.prospect_id != prospect_id:
         raise AppError("not_found", status_code=404)
+    if decision == "confirmed" and rec.field == "creci_candidate":
+        await _confirm_creci(session, actor, prospect_id, rec)
     rec.review_status = EnrichmentReview(decision)
     rec.reviewed_by_staff_id = actor.staff_id
     rec.reviewed_at = utcnow()
@@ -297,6 +311,51 @@ async def review(
     )
     await session.flush()
     return rec
+
+
+async def _confirm_creci(
+    session: AsyncSession, actor: Actor, prospect_id: uuid.UUID, rec: EnrichmentRecord
+) -> None:
+    """Staff checked the number on CRECI-SP's public search: it becomes the prospect's CRECI."""
+    from app.domains.prospecting.models import ProspectCreciStatus  # noqa: PLC0415
+
+    value = rec.value if isinstance(rec.value, dict) else {}
+    number = value.get("number")
+    prospect = await session.get(Prospect, prospect_id, with_for_update=True)
+    if prospect is None or not isinstance(number, str):
+        raise AppError("not_found", status_code=404)
+    if prospect.creci_number not in (None, number):
+        raise AppError("prospecting.creci_already_set", status_code=409)
+    taken = (
+        await session.execute(
+            select(Prospect.id).where(
+                Prospect.creci_uf == prospect.creci_uf,
+                Prospect.creci_number == number,
+                Prospect.id != prospect.id,
+            )
+        )
+    ).scalar_one_or_none()
+    if taken is not None:
+        raise AppError("prospecting.creci_taken", status_code=409)
+    prospect.creci_number = number
+    prospect.creci_status = ProspectCreciStatus.ACTIVE
+    add_event(
+        session,
+        prospect.id,
+        EventType.CRECI_CONFIRMED,
+        actor,
+        number=number,
+        source_url=value.get("url"),
+    )
+    record(
+        session,
+        actor,
+        "prospect.creci_confirmed",
+        "prospects",
+        prospect.id,
+        number=number,
+        source=value.get("url"),
+    )
 
 
 async def records_for(session: AsyncSession, prospect_id: uuid.UUID) -> list[EnrichmentRecord]:

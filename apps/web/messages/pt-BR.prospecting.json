@@ -277,7 +277,9 @@
         "close": "Fechar",
         "save": "Salvar",
         "saving": "Salvando…",
-        "error": "Não deu certo. Tente de novo em instantes."
+        "error": "Não deu certo. Tente de novo em instantes.",
+        "creciPending": "CRECI pendente",
+        "creciPendingHelp": "Empresa da Receita sem CRECI confirmado. Confira no CRECI-SP antes de qualquer contato."
       },
       "queue": {
         "breadcrumb": "Prospecção · {date}",
@@ -316,6 +318,10 @@
           "neighborhoodPlaceholder": "Todos os bairros",
           "kind": "PF/PJ",
           "kindAll": "PF e PJ",
+          "creci": "CRECI",
+          "creciAll": "Todos",
+          "creciPending": "CRECI pendente",
+          "creciConfirmed": "CRECI confirmado",
           "listings": "Anúncios",
           "listingsAll": "Qualquer quantidade",
           "listingsMin": "{count}+ anúncios",
@@ -552,7 +558,9 @@
             "website": "Site",
             "linkedin": "LinkedIn",
             "warm_path": "Caminho quente",
-            "creci_status": "Situação no CRECI"
+            "creci_status": "Situação no CRECI",
+            "creci_candidate": "CRECI no site",
+            "creci_number": "Número do CRECI"
           },
           "notFound": "Não encontrado",
           "found": "Encontrado",
@@ -575,7 +583,14 @@
             "inactive": "Inativo",
             "suspended": "Suspenso",
             "cancelled": "Cancelado"
-          }
+          },
+          "openPage": "Abrir a página",
+          "checkOnCreci": "Consultar no CRECI-SP",
+          "confirmCreci": "Conferi no CRECI-SP: ativo",
+          "creciNotOnSite": "Nenhum CRECI no site",
+          "siteUnreachable": "Site fora do ar ou bloqueado",
+          "creciNumberPlaceholder": "28.115-J",
+          "creciNumberHint": "Só depois de conferir no CRECI-SP. O número passa a ser o CRECI desta ficha, com situação ativa."
         },
         "timeline": {
           "title": "Linha do tempo",

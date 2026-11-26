@@ -566,7 +566,7 @@ async def _review(  # noqa: PLR0912, PLR0915
                 Prospect.creci_number.in_(numbers)
             )
         ):
-            if (uf, number) in keys:
+            if number is not None and (uf, number) in keys:
                 existing_by_creci[(uf, number)] = pid
     existing_by_cnpj: dict[str, uuid.UUID] = {}
     if cnpjs:

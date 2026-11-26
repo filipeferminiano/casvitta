@@ -76,6 +76,22 @@ async def record_legitimate_interest(
     session: AsyncSession, prospect_id: uuid.UUID, job: ProspectImportJob, now: datetime
 ) -> None:
     """E-mail basis at import. Never overrides a revocation (an unsubscribe stays)."""
+    await record_legitimate_interest_basis(
+        session,
+        prospect_id,
+        {
+            "import_job_id": str(job.id),
+            "source": job.source_label,
+            "legal_basis_note": job.legal_basis_note,
+        },
+        now,
+    )
+
+
+async def record_legitimate_interest_basis(
+    session: AsyncSession, prospect_id: uuid.UUID, proof: dict[str, str], now: datetime
+) -> None:
+    """E-mail basis with its proof (source and legal-basis note). Never overrides a revocation."""
     existing = await _consent(session, prospect_id, ProspectChannel.EMAIL)
     if existing is not None:
         return
@@ -87,12 +103,7 @@ async def record_legitimate_interest(
             basis=ConsentBasis.LEGITIMATE_INTEREST,
             status=ConsentStatus.GRANTED,
             source=ConsentSource.IMPORT,
-            proof={
-                "import_job_id": str(job.id),
-                "source": job.source_label,
-                "legal_basis_note": job.legal_basis_note,
-                "recorded_at": now.isoformat(),
-            },
+            proof={**proof, "recorded_at": now.isoformat()},
             granted_at=now,
         )
     )

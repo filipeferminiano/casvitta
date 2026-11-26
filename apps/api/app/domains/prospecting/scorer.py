@@ -143,7 +143,10 @@ def _gate(snap: Snapshot) -> str | None:
     )
     return scoring.gate(
         scoring.GateInput(
-            creci_active=p.creci_status == ProspectCreciStatus.ACTIVE,
+            # A pending CRECI (company from the Receita data, number not confirmed yet) is scored
+            # so staff know whom to verify first; contacting still needs a confirmed number.
+            creci_active=p.creci_status == ProspectCreciStatus.ACTIVE
+            or (p.creci_number is None and p.creci_status == ProspectCreciStatus.UNKNOWN),
             in_sao_paulo=in_sp,
             has_contact_point=snap.has_email or snap.has_mobile or snap.has_landline,
             suppressed=p.suppressed_at is not None,

@@ -118,6 +118,9 @@ class Settings(BaseSettings):
     # top two quadrants. Portal listing counts stay manual until legal approves a source.
     prospect_places_enabled: bool = False
     google_places_api_key: SecretStr | None = None
+    # Reading companies' own websites for the CRECI number they publish (never the portals, never
+    # CRECI-SP's search). Off by default: the sandbox serves a fixture.
+    prospect_web_fetch_enabled: bool = False
     # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
     prospect_score_retry_hour: int = 12
     # Owner requests go back to the queue when the broker does not accept within this time.

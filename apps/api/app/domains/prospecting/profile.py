@@ -134,7 +134,7 @@ class PersonRef(BaseModel):
 class ProspectOut(BaseModel):
     id: uuid.UUID
     name: str
-    creci: str
+    creci: str | None  # None: CRECI pendente
     kind: ProspectKind
     status: ProspectStatus
     quadrant: Quadrant | None

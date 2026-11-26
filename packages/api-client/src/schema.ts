@@ -4819,7 +4819,7 @@ export interface components {
              * Field
              * @enum {string}
              */
-            field: "active_listings" | "new_listings_30d" | "median_price_cents" | "exclusive_share" | "instagram_followers" | "website" | "linkedin" | "warm_path" | "creci_status";
+            field: "active_listings" | "new_listings_30d" | "median_price_cents" | "exclusive_share" | "instagram_followers" | "website" | "linkedin" | "warm_path" | "creci_status" | "creci_number";
             /** Value */
             value: number | string | boolean | {
                 [key: string]: unknown;
@@ -5923,7 +5923,7 @@ export interface components {
             /** Name */
             name: string;
             /** Creci */
-            creci: string;
+            creci: string | null;
             kind: components["schemas"]["ProspectKind"];
             status: components["schemas"]["ProspectStatus"];
             quadrant: components["schemas"]["Quadrant"] | null;
@@ -5980,7 +5980,7 @@ export interface components {
             /** Name */
             name: string;
             /** Creci */
-            creci: string;
+            creci: string | null;
             kind: components["schemas"]["ProspectKind"];
             /** Agency Name */
             agency_name: string | null;
@@ -10162,6 +10162,7 @@ export interface operations {
                 last_contact?: ("never" | "7d" | "30d" | "older") | null;
                 q?: string | null;
                 holdout?: boolean;
+                creci?: ("pending" | "confirmed") | null;
                 offset?: number;
             };
             header?: {

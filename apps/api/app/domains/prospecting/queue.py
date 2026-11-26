@@ -65,6 +65,7 @@ class QueueFilters(BaseModel):
     last_contact: LastContact | None = None
     q: str | None = Field(default=None, max_length=120)
     holdout: bool = False  # "Mostrar grupo de controle"
+    creci: Literal["pending", "confirmed"] | None = None  # "CRECI pendente" or with a number
     offset: int = Field(default=0, ge=0)
 
 
@@ -96,7 +97,7 @@ class Driver(BaseModel):
 class ProspectQueueItem(BaseModel):
     id: uuid.UUID
     name: str
-    creci: str
+    creci: str | None  # None: CRECI pendente
     kind: ProspectKind
     agency_name: str | None
     team_size: int | None
@@ -340,6 +341,10 @@ async def build(  # noqa: PLR0912, PLR0915
         query = query.where(literal(filters.neighborhood) == any_(Prospect.neighborhoods))
     if filters.kind:
         query = query.where(Prospect.kind == filters.kind)
+    if filters.creci == "pending":
+        query = query.where(Prospect.creci_number.is_(None))
+    elif filters.creci == "confirmed":
+        query = query.where(Prospect.creci_number.is_not(None))
     if filters.listings_min is not None:
         listings = cast(ProspectScore.p_components["inventory"]["value"].astext, Integer)
         query = query.where(listings >= filters.listings_min)
@@ -349,6 +354,8 @@ async def build(  # noqa: PLR0912, PLR0915
         conditions = [Prospect.name.ilike(term)]
         if digits:
             conditions.append(Prospect.creci_number.like(f"{int(digits)}%"))
+            if len(digits) >= 8:
+                conditions.append(Prospect.cnpj.like(f"{digits}%"))
         from sqlalchemy import or_  # noqa: PLC0415
 
         query = query.where(or_(*conditions))

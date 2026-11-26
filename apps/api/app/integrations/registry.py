@@ -36,6 +36,9 @@ from app.integrations.social.fake import FakeSocialPages
 from app.integrations.social.port import SocialPagesPort
 from app.integrations.storage.fake import FakeStorage
 from app.integrations.storage.port import StoragePort
+from app.integrations.web_pages.fake import FakeWebPages
+from app.integrations.web_pages.http import HttpWebPages
+from app.integrations.web_pages.port import WebPagesPort
 from app.integrations.whatsapp.fake import FakeWhatsApp
 from app.integrations.whatsapp.port import WhatsAppPort
 
@@ -112,6 +115,13 @@ def build_places(settings: Settings) -> PlacesPort:
     if settings.prospect_places_enabled and settings.google_places_api_key:
         return GooglePlaces(settings.google_places_api_key.get_secret_value())
     return FakePlaces()
+
+
+def build_web_pages(settings: Settings) -> WebPagesPort:
+    """Real websites only when switched on; the sandbox fixture otherwise."""
+    if settings.prospect_web_fetch_enabled:
+        return HttpWebPages()
+    return FakeWebPages()
 
 
 def build_payments(settings: Settings) -> PaymentsPort:

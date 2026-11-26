@@ -714,14 +714,17 @@ async def test_receita_loader_keeps_real_estate_in_sao_paulo(
     emp.write_bytes(
         '"12345678";"CEDRO IMÓVEIS LTDA";"2062";"49";"0,00";"03";""\n'.encode("latin-1")
     )
-    assert await load(session, [est], [emp]) == 2
+    assert await load(session, CIPHER, [est], [emp], prospects=False) == (2, 0)
     cedro = await session.get(CnpjCompany, "12345678000190")
     assert (
         cedro is not None
-        and cedro.legal_name == "CEDRO IMÓVEIS LTDA"
+        and cedro.legal_name == "Cedro Imóveis LTDA"
         and cedro.registration_status == "ativa"
     )
     assert cedro.opened_on is not None and cedro.opened_on.year == 2014
     closed = await session.get(CnpjCompany, "33334444000190")
     assert closed is not None and closed.registration_status == "baixada"
-    assert await load(session, [est], [emp]) == 2  # re-run: same rows, no duplicates
+    assert await load(session, CIPHER, [est], [emp], prospects=False) == (
+        2,
+        0,
+    )  # re-run: same rows, no duplicates

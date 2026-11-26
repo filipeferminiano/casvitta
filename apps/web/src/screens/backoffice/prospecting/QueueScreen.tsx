@@ -41,7 +41,15 @@ import { formatNumber } from '@/lib/format';
 
 import { formatDayTime, formatToday } from '../format';
 import { IMPORT_PATH } from './ImportScreen';
-import { QUADRANTS, Quadrant, Score, formatPriority, initials, prospectPath } from './shared';
+import {
+  CreciBadge,
+  QUADRANTS,
+  Quadrant,
+  Score,
+  formatPriority,
+  initials,
+  prospectPath,
+} from './shared';
 
 /** BO17 · Fila (docs/mockups/backoffice/17-prospecting-queue, -states). */
 
@@ -120,6 +128,7 @@ export function QueueScreen() {
                   set({
                     neighborhood: undefined,
                     kind: undefined,
+                    creci: undefined,
                     listings_min: undefined,
                     owner: undefined,
                     last_contact: undefined,
@@ -361,6 +370,19 @@ function Filters({
         className="w-32"
       />
       <Select
+        label={t('creci')}
+        value={filters.creci ?? ALL}
+        onValueChange={(v) =>
+          onChange({ creci: v === ALL ? undefined : (v as 'pending' | 'confirmed') })
+        }
+        options={[
+          { value: ALL, label: t('creciAll') },
+          { value: 'pending', label: t('creciPending') },
+          { value: 'confirmed', label: t('creciConfirmed') },
+        ]}
+        className="w-40"
+      />
+      <Select
         label={t('listings')}
         value={filters.listings_min !== undefined ? String(filters.listings_min) : ALL}
         onValueChange={(v) => onChange({ listings_min: v === ALL ? undefined : Number(v) })}
@@ -474,6 +496,7 @@ function Table({
     filters.q ||
     filters.neighborhood ||
     filters.kind ||
+    filters.creci ||
     filters.listings_min ||
     filters.owner ||
     filters.last_contact,
@@ -571,9 +594,7 @@ function Table({
                   {item.name}
                 </button>
                 <div className="mt-1 flex flex-wrap gap-1">
-                  <span className="rounded-control border border-ink-700 px-1.5 type-code whitespace-nowrap">
-                    {item.creci}
-                  </span>
+                  <CreciBadge creci={item.creci} />
                   {item.holdout ? (
                     <span className="rounded-control border border-dashed border-ink-300 px-1.5 type-caption">
                       {t('common.holdout')}
@@ -852,9 +873,7 @@ function DetailPanel({
         <div>
           <h2 className="type-title">{prospect.name}</h2>
           <div className="mt-1 flex gap-1">
-            <span className="rounded-control border border-ink-700 px-1.5 type-code whitespace-nowrap">
-              {prospect.creci}
-            </span>
+            <CreciBadge creci={prospect.creci} />
             <span className="rounded-control bg-ink-100 px-1.5 type-caption text-ink-700">
               {t(`common.kinds.${prospect.kind}`)}
             </span>

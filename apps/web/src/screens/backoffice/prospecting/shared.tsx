@@ -62,6 +62,26 @@ export function Score({
   );
 }
 
+/** The CRECI chip; a dashed "CRECI pendente" until staff confirm the number on CRECI-SP. */
+export function CreciBadge({ creci }: { creci: string | null | undefined }) {
+  const t = useTranslations('backoffice.prospecting.common');
+  if (!creci) {
+    return (
+      <span
+        className="rounded-control border border-dashed border-ink-500 px-1.5 type-caption whitespace-nowrap text-ink-700"
+        title={t('creciPendingHelp')}
+      >
+        {t('creciPending')}
+      </span>
+    );
+  }
+  return (
+    <span className="rounded-control border border-ink-700 px-1.5 type-code whitespace-nowrap">
+      {creci}
+    </span>
+  );
+}
+
 /** Initials for the owner avatar: "Filipe Tavares" -> "FT". */
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/);

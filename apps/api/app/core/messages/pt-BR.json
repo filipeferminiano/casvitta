@@ -175,5 +175,7 @@
   "prospecting.owner_unknown": "Essa pessoa não está na equipe ativa. Escolha outra.",
   "prospecting.closed": "Este corretor saiu da prospecção (cadastrado ou pediu para não ser contatado).",
   "prospecting.event_in_future": "A data do evento não pode ser no futuro.",
-  "prospecting.channel_required": "Escolha o canal que será suprimido."
+  "prospecting.channel_required": "Escolha o canal que será suprimido.",
+  "prospecting.creci_already_set": "Este corretor já tem outro CRECI confirmado. Corrija o CRECI na ficha antes de confirmar este.",
+  "prospecting.creci_taken": "Este CRECI já está em outra ficha da base. Abra a outra ficha e una as duas."
 }

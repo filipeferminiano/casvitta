@@ -39,6 +39,20 @@ FREE_MAIL_DOMAINS = frozenset(
         "terra.com.br",
         "icloud.com",
         "ig.com.br",
+        "outlook.com.br",
+        "hotmail.com.br",
+        "live.com.br",
+        "msn.com",
+        "globo.com",
+        "globomail.com",
+        "r7.com",
+        "me.com",
+        "aol.com",
+        "zipmail.com.br",
+        "protonmail.com",
+        "proton.me",
+        "gmail.com.br",
+        "yahoo.com.ar",
     }
 )
 

@@ -47,6 +47,7 @@ class EventType(StrEnum):
     PARKED = "parked"
     CONVERTED = "converted"
     REVEALED = "contact_revealed"
+    CRECI_CONFIRMED = "creci_confirmed"  # staff checked a website candidate on CRECI-SP
 
 
 # Outbound touches that count as "contacted" (and lock the pre-registered hypotheses; the

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from typing import overload
 
 from app.domains.prospecting.models import ProspectKind
 
@@ -56,8 +57,18 @@ def parse_creci(value: str, kind_hint: ProspectKind | None = None) -> ParsedCrec
     )
 
 
-def display_creci(uf: str, number: str) -> str:
-    """("SP", "214583-F") -> "CRECI-SP 214.583-F"."""
+@overload
+def display_creci(uf: str, number: str) -> str: ...
+@overload
+def display_creci(uf: str, number: None) -> None: ...
+@overload
+def display_creci(uf: str, number: str | None) -> str | None: ...
+
+
+def display_creci(uf: str, number: str | None) -> str | None:
+    """("SP", "214583-F") -> "CRECI-SP 214.583-F". None while the CRECI is pending."""
+    if number is None:
+        return None
     digits, _, letter = number.partition("-")
     grouped = f"{int(digits):,}".replace(",", ".")
     return f"CRECI-{uf} {grouped}-{letter}"

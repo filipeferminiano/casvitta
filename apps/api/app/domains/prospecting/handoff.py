@@ -97,7 +97,7 @@ async def link_broker(
             staff_user_id=None,
             body=(
                 f"Veio da prospecção: {prospect.name}, "
-                f"{display_creci(prospect.creci_uf, prospect.creci_number)} "
+                f"{display_creci(prospect.creci_uf, prospect.creci_number) or 'CRECI pendente'} "
                 f"(correspondência por {'CRECI' if matched_on == 'creci' else 'e-mail'})."
             ),
             created_at=now,
