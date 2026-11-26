@@ -1,0 +1,39 @@
+{
+  "model_version": "v1.0",
+  "registered_on": "2026-11-25",
+  "p_weights": {
+    "inventory": 0.30,
+    "neighborhood_fit": 0.20,
+    "segment_fit": 0.15,
+    "scale": 0.15,
+    "velocity": 0.10,
+    "uniqueness": 0.10
+  },
+  "e0_weights": {
+    "digital_activity": 0.25,
+    "reachability": 0.20,
+    "channel_openness": 0.20,
+    "career_stage": 0.15,
+    "warm_path": 0.20
+  },
+  "quadrant_threshold": { "p": 60, "e": 60 },
+  "coverage_minimum": 0.5,
+  "e1": {
+    "points": {
+      "opened": 3,
+      "clicked": 3,
+      "replied": 15,
+      "positive_reply": 25,
+      "demo_booked": 30,
+      "demo_attended": 40,
+      "first_listing": 60,
+      "ten_listings": 80
+    },
+    "half_life_days": 30,
+    "cap": 100
+  },
+  "blend_touches": 3,
+  "focus_neighborhoods": ["Moema", "Vila Mariana", "Pinheiros", "Jardim Paulista", "Perdizes", "Tatuapé"],
+  "segment_band_cents": [50000000, 250000000],
+  "career_peak_years": [1, 8]
+}

@@ -416,4 +416,177 @@ class Hypothesis(UUIDPrimaryKey, Base):
     evaluated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
+# ------------------------------------------------------------------ PRO-2: enrichment and scores
+
+
+class EnrichmentReview(StrEnum):
+    AUTO = "auto"  # used by scoring only at confidence >= REVIEW_THRESHOLD
+    CONFIRMED = "confirmed"  # a person said it is this broker
+    REJECTED = "rejected"  # "Não é esta pessoa": never used
+
+
+class EnrichmentRecord(UUIDPrimaryKey, Base):
+    """One fact about a prospect from one source. Facts are added, not edited: the newest usable
+    record per field wins. Google Places content is not cached (terms): only place_id is kept."""
+
+    __tablename__ = "enrichment_records"
+    __table_args__ = (Index("ix_enrichment_prospect_field", "prospect_id", "field"),)
+
+    prospect_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("prospects.id", ondelete="CASCADE"))
+    source: Mapped[str] = mapped_column(String(40))  # receita, places, manual, creci_manual
+    source_label: Mapped[str | None] = mapped_column(String(80))  # "ZAP (manual)"
+    field: Mapped[str] = mapped_column(String(40))
+    value: Mapped[Any] = mapped_column(JSONB())
+    confidence: Mapped[float] = mapped_column(Float)
+    collected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    review_status: Mapped[EnrichmentReview] = mapped_column(
+        str_enum(EnrichmentReview, 16), default=EnrichmentReview.AUTO
+    )
+    reviewed_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+
+
+class ScoreRunStatus(StrEnum):
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
+class ScoreRun(UUIDPrimaryKey, Base):
+    """One scoring pass over the eligible base. The queue serves the newest succeeded run."""
+
+    __tablename__ = "score_runs"
+
+    model_version: Mapped[str] = mapped_column(String(16))
+    weights: Mapped[dict[str, Any]] = mapped_column(JSONB())  # the whole config file
+    thresholds: Mapped[dict[str, Any]] = mapped_column(JSONB())
+    # Sorted values per P component across the eligible base: single-prospect rescores rank
+    # against the same base as the run.
+    distributions: Mapped[dict[str, list[float]]] = mapped_column(JSONB(), default=dict)
+    trigger: Mapped[str] = mapped_column(String(16))  # nightly, backfill, manual
+    triggered_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    status: Mapped[ScoreRunStatus] = mapped_column(
+        str_enum(ScoreRunStatus, 16), default=ScoreRunStatus.RUNNING
+    )
+    scored_count: Mapped[int] = mapped_column(Integer, default=0)
+    excluded: Mapped[dict[str, int]] = mapped_column(JSONB(), default=dict)
+    error: Mapped[str | None] = mapped_column(String(300))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ProspectScore(UUIDPrimaryKey, Base):
+    __tablename__ = "prospect_scores"
+    __table_args__ = (
+        UniqueConstraint("run_id", "prospect_id", name="uq_prospect_score_run"),
+        Index("ix_prospect_scores_run_priority", "run_id", "priority"),
+    )
+
+    prospect_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("prospects.id", ondelete="CASCADE"), index=True
+    )
+    run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("score_runs.id", ondelete="CASCADE"))
+    p: Mapped[float] = mapped_column(Float)
+    p_components: Mapped[dict[str, Any]] = mapped_column(JSONB())
+    coverage: Mapped[float] = mapped_column(Float)
+    e0: Mapped[float] = mapped_column(Float)
+    e0_inputs: Mapped[dict[str, Any]] = mapped_column(JSONB())
+    e1: Mapped[float] = mapped_column(Float)
+    e1_events: Mapped[list[dict[str, Any]]] = mapped_column(JSONB())
+    e: Mapped[float] = mapped_column(Float)
+    blend_alpha: Mapped[float] = mapped_column(Float)
+    touches: Mapped[int] = mapped_column(Integer, default=0)
+    priority: Mapped[float] = mapped_column(Float)
+    quadrant: Mapped[Quadrant | None] = mapped_column(str_enum(Quadrant, 16, name="score_quadrant"))
+    insufficient: Mapped[bool] = mapped_column(Boolean, default=False)  # coverage < minimum
+    parked_reason: Mapped[str | None] = mapped_column(String(40))  # "no_contact_point"
+    drivers: Mapped[list[dict[str, Any]]] = mapped_column(JSONB(), default=list)
+    scored_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class ProspectTask(UUIDPrimaryKey, Timestamps, Base):
+    __tablename__ = "prospect_tasks"
+    __table_args__ = (Index("ix_prospect_tasks_open_due", "completed_at", "due_at"),)
+
+    prospect_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("prospects.id", ondelete="CASCADE"), index=True
+    )
+    title: Mapped[str] = mapped_column(String(200))
+    due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    owner_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    created_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    via_claude: Mapped[bool] = mapped_column(Boolean, default=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    completed_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+
+
+class ProspectNote(UUIDPrimaryKey, Base):
+    """Staff notes; append-only."""
+
+    __tablename__ = "prospect_notes"
+
+    prospect_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("prospects.id", ondelete="CASCADE"), index=True
+    )
+    body: Mapped[str] = mapped_column(String(2000))
+    author_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    via_claude: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class JobRunStatus(StrEnum):
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
+class JobRun(UUIDPrimaryKey, Base):
+    """Background job bookkeeping (Cloud Run Jobs): status, and a cursor to resume from."""
+
+    __tablename__ = "job_runs"
+    __table_args__ = (Index("ix_job_runs_name_started", "name", "started_at"),)
+
+    name: Mapped[str] = mapped_column(String(60))
+    status: Mapped[JobRunStatus] = mapped_column(
+        str_enum(JobRunStatus, 16, name="job_run_status"), default=JobRunStatus.RUNNING
+    )
+    cursor: Mapped[dict[str, Any]] = mapped_column(JSONB(), default=dict)
+    details: Mapped[dict[str, Any]] = mapped_column(JSONB(), default=dict)
+    error: Mapped[str | None] = mapped_column(String(300))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class CnpjCompany(Base):
+    """Receita Federal CNPJ open data, filtered to real-estate activities in São Paulo city
+    (loaded by `python -m app.jobs.receita_cnpj`). Public registry data about companies."""
+
+    __tablename__ = "cnpj_companies"
+
+    cnpj: Mapped[str] = mapped_column(String(14), primary_key=True)
+    legal_name: Mapped[str] = mapped_column(String(200))
+    trade_name: Mapped[str | None] = mapped_column(String(200))
+    cnae: Mapped[str] = mapped_column(String(7))
+    city: Mapped[str] = mapped_column(String(120))
+    uf: Mapped[str] = mapped_column(String(2))
+    registration_status: Mapped[str] = mapped_column(String(20))  # ativa, baixada, ...
+    opened_on: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    loaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 ddl.attach(Hypothesis.__table__)  # type: ignore[arg-type]

@@ -170,5 +170,10 @@
   "prospecting.import_create_new_bulk": "\"Criar novo\" é decidido linha a linha.",
   "prospecting.import_create_new_creci": "A linha {line} tem o mesmo CRECI de um registro que já existe. Escolha mesclar ou manter o existente.",
   "prospecting.import_not_ready": "Termine a revisão antes de importar.",
-  "prospecting.import_duplicates_pending": "Faltam {count} duplicadas para decidir antes de importar."
+  "prospecting.import_duplicates_pending": "Faltam {count} duplicadas para decidir antes de importar.",
+  "prospecting.no_score_run": "Ainda não há pontuação. A primeira sai na rodada da noite depois da importação.",
+  "prospecting.owner_unknown": "Essa pessoa não está na equipe ativa. Escolha outra.",
+  "prospecting.closed": "Este corretor saiu da prospecção (cadastrado ou pediu para não ser contatado).",
+  "prospecting.event_in_future": "A data do evento não pode ser no futuro.",
+  "prospecting.channel_required": "Escolha o canal que será suprimido."
 }

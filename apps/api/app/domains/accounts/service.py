@@ -571,7 +571,18 @@ async def update_broker_profile(
         profile.creci_submitted_at = utcnow() if profile.creci_number else None
         profile.creci_review_status = CreciReviewStatus.PENDING if profile.creci_number else None
     await session.flush()
+    if creci_changed and profile.creci_number:
+        await _prospecting_handoff(session, profile)
     return broker_out(profile)
+
+
+async def _prospecting_handoff(session: AsyncSession, profile: BrokerProfile) -> None:
+    """A broker we prospected signed up: link the prospect record (staff side) to this account."""
+    from app.core.crypto import get_cipher  # noqa: PLC0415 - keeps accounts free of the import
+    from app.domains.prospecting.handoff import link_broker  # noqa: PLC0415
+
+    user = await session.get(User, profile.user_id)
+    await link_broker(session, get_cipher(), profile, user.email if user else None)
 
 
 async def set_plan(session: AsyncSession, plan: Plan) -> WorkspaceOut:

@@ -4917,6 +4917,1028 @@
         }
       }
     },
+    "/v1/staff/prospecting/queue": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Get Queue",
+        "operationId": "getProspectQueue",
+        "parameters": [
+          {
+            "name": "quadrant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Quadrant",
+              "default": "close_now"
+            }
+          },
+          {
+            "name": "insufficient",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Insufficient"
+            }
+          },
+          {
+            "name": "mine",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Mine"
+            }
+          },
+          {
+            "name": "neighborhood",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Neighborhood"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ProspectKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "listings_min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Listings Min"
+            }
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Owner"
+            }
+          },
+          {
+            "name": "unassigned",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unassigned"
+            }
+          },
+          {
+            "name": "last_contact",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "never",
+                    "7d",
+                    "30d",
+                    "older"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last Contact"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "holdout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Holdout"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueueOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/queue/assign": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Assign Prospects",
+        "operationId": "assignProspects",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProspectAssignIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "title": "Response Assignprospects"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/queue/park": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Park Prospects",
+        "operationId": "parkProspects",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParkIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "title": "Response Parkprospects"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/settings/reach-only": {
+      "put": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Set Reach Only",
+        "operationId": "setProspectingReachOnly",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReachOnlyIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean",
+                  "title": "Response Setprospectingreachonly"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}": {
+      "get": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Get Prospect",
+        "operationId": "getProspect",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProspectOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/notes": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Add Prospect Note",
+        "operationId": "addProspectNote",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProspectNoteIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/tasks": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Create Prospect Task",
+        "operationId": "createProspectTask",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProspectTaskIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/tasks/{task_id}/complete": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Complete Prospect Task",
+        "operationId": "completeProspectTask",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Task Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/events": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Log Prospect Event",
+        "operationId": "logProspectEvent",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/quadrant": {
+      "put": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Set Prospect Quadrant",
+        "operationId": "setProspectQuadrant",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuadrantIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/suppress": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Suppress Prospect",
+        "operationId": "suppressProspect",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuppressIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/enrichment": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Add Enrichment",
+        "operationId": "addProspectEnrichment",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualFactIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/enrichment/{record_id}/review": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Review Enrichment",
+        "operationId": "reviewProspectEnrichment",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "record_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Record Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/prospecting/prospects/{prospect_id}/rescore": {
+      "post": {
+        "tags": [
+          "prospecting"
+        ],
+        "summary": "Rescore Prospect",
+        "operationId": "rescoreProspect",
+        "parameters": [
+          {
+            "name": "prospect_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Prospect Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/properties": {
       "get": {
         "tags": [
@@ -8132,6 +9154,16 @@
         ],
         "title": "ActivityItem"
       },
+      "ActorType": {
+        "type": "string",
+        "enum": [
+          "staff",
+          "automation",
+          "model",
+          "claude_mcp"
+        ],
+        "title": "ActorType"
+      },
       "AddOnIn": {
         "properties": {
           "key": {
@@ -10684,6 +11716,14 @@
         ],
         "title": "ComparableGroupOut"
       },
+      "ConsentBasis": {
+        "type": "string",
+        "enum": [
+          "legitimate_interest",
+          "opt_in"
+        ],
+        "title": "ConsentBasis"
+      },
       "ConsentIn": {
         "properties": {
           "contact_about_properties": {
@@ -10703,6 +11743,77 @@
         ],
         "title": "ConsentIn"
       },
+      "ConsentOut": {
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/ProspectChannel"
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConsentBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConsentStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConsentSource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "granted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Granted At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel",
+          "basis",
+          "status",
+          "source",
+          "granted_at",
+          "revoked_at"
+        ],
+        "title": "ConsentOut"
+      },
       "ConsentPurpose": {
         "type": "string",
         "enum": [
@@ -10710,6 +11821,22 @@
           "marketing"
         ],
         "title": "ConsentPurpose"
+      },
+      "ConsentSource": {
+        "type": "string",
+        "enum": [
+          "import",
+          "email_link",
+          "web_form",
+          "phone_request",
+          "inbound",
+          "unsubscribe",
+          "whatsapp_stop",
+          "bounce",
+          "complaint",
+          "staff"
+        ],
+        "title": "ConsentSource"
       },
       "ConsentState": {
         "properties": {
@@ -11282,6 +12409,39 @@
         "type": "object",
         "title": "ContactPatch"
       },
+      "ContactPointOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/ProspectChannel"
+          },
+          "masked": {
+            "type": "string",
+            "title": "Masked"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "channel",
+          "masked",
+          "verified",
+          "source"
+        ],
+        "title": "ContactPointOut"
+      },
       "ContactRow": {
         "properties": {
           "id": {
@@ -11720,6 +12880,32 @@
         "title": "CreciReviewStatus",
         "description": "Staff review of the CRECI (BO2). Only \"verified\" lets the broker publish (rule 1)."
       },
+      "DayLine": {
+        "properties": {
+          "close_now": {
+            "type": "integer",
+            "title": "Close Now"
+          },
+          "replies_to_handle": {
+            "type": "integer",
+            "title": "Replies To Handle"
+          },
+          "sends": {
+            "items": {
+              "$ref": "#/components/schemas/SendCounter"
+            },
+            "type": "array",
+            "title": "Sends"
+          }
+        },
+        "type": "object",
+        "required": [
+          "close_now",
+          "replies_to_handle",
+          "sends"
+        ],
+        "title": "DayLine"
+      },
       "DecisionItem": {
         "properties": {
           "line": {
@@ -12061,6 +13247,55 @@
         ],
         "title": "DomainStatus"
       },
+      "Driver": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "p",
+              "e1"
+            ],
+            "title": "Kind"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "points": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Points"
+          },
+          "percentile": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentile"
+          },
+          "value": {
+            "title": "Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "key",
+          "points",
+          "percentile"
+        ],
+        "title": "Driver"
+      },
       "DuplicateDecision": {
         "type": "string",
         "enum": [
@@ -12168,6 +13403,148 @@
         "type": "object",
         "title": "EmailLinkSent",
         "description": "Same body whether or not the address has an account (no account enumeration)."
+      },
+      "EnrichmentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "source_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Label"
+          },
+          "field": {
+            "type": "string",
+            "title": "Field"
+          },
+          "value": {
+            "title": "Value"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Collected At"
+          },
+          "review_status": {
+            "$ref": "#/components/schemas/EnrichmentReview"
+          },
+          "needs_review": {
+            "type": "boolean",
+            "title": "Needs Review"
+          },
+          "used": {
+            "type": "boolean",
+            "title": "Used"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "source_label",
+          "field",
+          "value",
+          "confidence",
+          "collected_at",
+          "review_status",
+          "needs_review",
+          "used"
+        ],
+        "title": "EnrichmentOut"
+      },
+      "EnrichmentReview": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "confirmed",
+          "rejected"
+        ],
+        "title": "EnrichmentReview"
+      },
+      "EventChannel": {
+        "type": "string",
+        "enum": [
+          "email",
+          "whatsapp",
+          "phone",
+          "linkedin",
+          "web"
+        ],
+        "title": "EventChannel"
+      },
+      "EventIn": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "call_logged",
+              "linkedin_logged",
+              "replied",
+              "positive_reply",
+              "demo_booked",
+              "demo_attended",
+              "first_listing",
+              "ten_listings"
+            ],
+            "title": "Type"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EventChannel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "EventIn"
       },
       "FailedCharge": {
         "properties": {
@@ -13564,6 +14941,37 @@
         ],
         "title": "ItbiRulesOut"
       },
+      "LastContactOut": {
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "at",
+          "channel",
+          "type"
+        ],
+        "title": "LastContactOut"
+      },
       "LeadSummary": {
         "properties": {
           "id": {
@@ -13680,6 +15088,59 @@
           "suspended"
         ],
         "title": "ListingStatus"
+      },
+      "ManualFactIn": {
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "active_listings",
+              "new_listings_30d",
+              "median_price_cents",
+              "exclusive_share",
+              "instagram_followers",
+              "website",
+              "linkedin",
+              "warm_path",
+              "creci_status"
+            ],
+            "title": "Field"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ],
+            "title": "Value"
+          },
+          "source_label": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Source Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "value",
+          "source_label"
+        ],
+        "title": "ManualFactIn"
       },
       "MappingIn": {
         "properties": {
@@ -14078,6 +15539,44 @@
         ],
         "title": "MoveIn"
       },
+      "NeedsYou": {
+        "properties": {
+          "replies": {
+            "type": "integer",
+            "title": "Replies"
+          },
+          "replies_overnight": {
+            "type": "integer",
+            "title": "Replies Overnight"
+          },
+          "tasks_due_today": {
+            "type": "integer",
+            "title": "Tasks Due Today"
+          },
+          "demos_today": {
+            "type": "integer",
+            "title": "Demos Today"
+          },
+          "matches_to_review": {
+            "type": "integer",
+            "title": "Matches To Review"
+          },
+          "insufficient": {
+            "type": "integer",
+            "title": "Insufficient"
+          }
+        },
+        "type": "object",
+        "required": [
+          "replies",
+          "replies_overnight",
+          "tasks_due_today",
+          "demos_today",
+          "matches_to_review",
+          "insufficient"
+        ],
+        "title": "NeedsYou"
+      },
       "NeighborIncome": {
         "properties": {
           "place": {
@@ -14249,6 +15748,49 @@
         ],
         "title": "NeighborhoodRow"
       },
+      "NextStepOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "first_contact",
+              "follow_up"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "title",
+          "due_at"
+        ],
+        "title": "NextStepOut"
+      },
       "Note": {
         "properties": {
           "id": {
@@ -14293,6 +15835,48 @@
           "body"
         ],
         "title": "NoteIn"
+      },
+      "NoteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "author_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Name"
+          },
+          "via_claude": {
+            "type": "boolean",
+            "title": "Via Claude"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "body",
+          "author_name",
+          "via_claude",
+          "created_at"
+        ],
+        "title": "NoteOut"
       },
       "OverviewOut": {
         "properties": {
@@ -14644,6 +16228,25 @@
           "criteria"
         ],
         "title": "OwnerListingStartSignup"
+      },
+      "OwnerOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "OwnerOut"
       },
       "PackageOut": {
         "properties": {
@@ -15671,6 +17274,32 @@
         ],
         "title": "PagesQueueOut"
       },
+      "ParkIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason"
+          },
+          "prospect_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Prospect Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "prospect_ids"
+        ],
+        "title": "ParkIn"
+      },
       "PaymentRow": {
         "properties": {
           "occurred_at": {
@@ -15727,6 +17356,25 @@
           "mcp.connect"
         ],
         "title": "Permission"
+      },
+      "PersonRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "PersonRef"
       },
       "PlaceRef": {
         "properties": {
@@ -17024,6 +18672,38 @@
         ],
         "title": "PropertyStatus"
       },
+      "ProspectAssignIn": {
+        "properties": {
+          "prospect_ids": {
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "minItems": 1,
+            "title": "Prospect Ids"
+          },
+          "owner_staff_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Staff Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prospect_ids",
+          "owner_staff_id"
+        ],
+        "title": "ProspectAssignIn"
+      },
       "ProspectChannel": {
         "type": "string",
         "enum": [
@@ -17043,6 +18723,482 @@
           "unknown"
         ],
         "title": "ProspectCreciStatus"
+      },
+      "ProspectKind": {
+        "type": "string",
+        "enum": [
+          "pf",
+          "pj"
+        ],
+        "title": "ProspectKind"
+      },
+      "ProspectNoteIn": {
+        "properties": {
+          "body": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Body"
+          }
+        },
+        "type": "object",
+        "required": [
+          "body"
+        ],
+        "title": "ProspectNoteIn"
+      },
+      "ProspectOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creci": {
+            "type": "string",
+            "title": "Creci"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ProspectKind"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProspectStatus"
+          },
+          "quadrant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadrant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quadrant_override": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadrant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quadrant_override_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quadrant Override Reason"
+          },
+          "holdout": {
+            "type": "boolean",
+            "title": "Holdout"
+          },
+          "agency": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "agency_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Name"
+          },
+          "team_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Size"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "neighborhoods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Neighborhoods"
+          },
+          "registered_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered Year"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "contact_points": {
+            "items": {
+              "$ref": "#/components/schemas/ContactPointOut"
+            },
+            "type": "array",
+            "title": "Contact Points"
+          },
+          "consents": {
+            "items": {
+              "$ref": "#/components/schemas/ConsentOut"
+            },
+            "type": "array",
+            "title": "Consents"
+          },
+          "suppressed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suppressed At"
+          },
+          "suppression_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suppression Reason"
+          },
+          "converted_account_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted Account Id"
+          },
+          "converted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Converted At"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScoreOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enrichment": {
+            "items": {
+              "$ref": "#/components/schemas/EnrichmentOut"
+            },
+            "type": "array",
+            "title": "Enrichment"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/ProspectTimelineItem"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/ProspectTaskOut"
+            },
+            "type": "array",
+            "title": "Tasks"
+          },
+          "notes": {
+            "items": {
+              "$ref": "#/components/schemas/NoteOut"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "region": {
+            "items": {
+              "$ref": "#/components/schemas/RegionRow"
+            },
+            "type": "array",
+            "title": "Region"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creci",
+          "kind",
+          "status",
+          "quadrant",
+          "quadrant_override",
+          "quadrant_override_reason",
+          "holdout",
+          "agency",
+          "agency_name",
+          "team_size",
+          "city",
+          "neighborhoods",
+          "registered_year",
+          "owner",
+          "contact_points",
+          "consents",
+          "suppressed_at",
+          "suppression_reason",
+          "converted_account_id",
+          "converted_at",
+          "score",
+          "enrichment",
+          "timeline",
+          "tasks",
+          "notes",
+          "region",
+          "is_demo"
+        ],
+        "title": "ProspectOut"
+      },
+      "ProspectQueueItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "creci": {
+            "type": "string",
+            "title": "Creci"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ProspectKind"
+          },
+          "agency_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Name"
+          },
+          "team_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Team Size"
+          },
+          "neighborhoods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Neighborhoods"
+          },
+          "active_listings": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active Listings"
+          },
+          "p": {
+            "type": "number",
+            "title": "P"
+          },
+          "e": {
+            "type": "number",
+            "title": "E"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "quadrant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadrant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insufficient": {
+            "type": "boolean",
+            "title": "Insufficient"
+          },
+          "holdout": {
+            "type": "boolean",
+            "title": "Holdout"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ProspectStatus"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "channels": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "email",
+                "whatsapp",
+                "phone"
+              ]
+            },
+            "type": "array",
+            "title": "Channels"
+          },
+          "last_contact": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LastContactOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_step": {
+            "$ref": "#/components/schemas/NextStepOut"
+          },
+          "owner": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OwnerOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "drivers": {
+            "items": {
+              "$ref": "#/components/schemas/Driver"
+            },
+            "type": "array",
+            "title": "Drivers"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "creci",
+          "kind",
+          "agency_name",
+          "team_size",
+          "neighborhoods",
+          "active_listings",
+          "p",
+          "e",
+          "coverage",
+          "priority",
+          "quadrant",
+          "insufficient",
+          "holdout",
+          "status",
+          "phone",
+          "channels",
+          "last_contact",
+          "next_step",
+          "owner",
+          "drivers",
+          "is_demo"
+        ],
+        "title": "ProspectQueueItem"
       },
       "ProspectRevealIn": {
         "properties": {
@@ -17081,6 +19237,179 @@
           "value"
         ],
         "title": "ProspectRevealOut"
+      },
+      "ProspectStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "in_contact",
+          "demo_booked",
+          "activated",
+          "parked",
+          "suppressed",
+          "converted"
+        ],
+        "title": "ProspectStatus"
+      },
+      "ProspectTaskIn": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 2,
+            "title": "Title"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "owner_staff_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Staff Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "title": "ProspectTaskIn"
+      },
+      "ProspectTaskOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "owner_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Owner Name"
+          },
+          "via_claude": {
+            "type": "boolean",
+            "title": "Via Claude"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "due_at",
+          "owner_name",
+          "via_claude",
+          "completed_at"
+        ],
+        "title": "ProspectTaskOut"
+      },
+      "ProspectTimelineItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Channel"
+          },
+          "payload": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Payload"
+          },
+          "actor_type": {
+            "$ref": "#/components/schemas/ActorType"
+          },
+          "actor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "channel",
+          "payload",
+          "actor_type",
+          "actor_name",
+          "created_at"
+        ],
+        "title": "ProspectTimelineItem"
       },
       "PublicBroker": {
         "properties": {
@@ -17850,6 +20179,121 @@
         ],
         "title": "Purpose"
       },
+      "Quadrant": {
+        "type": "string",
+        "enum": [
+          "close_now",
+          "win_attention",
+          "self_serve",
+          "park"
+        ],
+        "title": "Quadrant"
+      },
+      "QuadrantIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason"
+          },
+          "quadrant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadrant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "quadrant"
+        ],
+        "title": "QuadrantIn"
+      },
+      "QueueOut": {
+        "properties": {
+          "has_base": {
+            "type": "boolean",
+            "title": "Has Base"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/ScoresState"
+          },
+          "reach_only": {
+            "type": "boolean",
+            "title": "Reach Only"
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayLine"
+          },
+          "needs_you": {
+            "$ref": "#/components/schemas/NeedsYou"
+          },
+          "quadrants": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Quadrant"
+            },
+            "type": "object",
+            "title": "Quadrants"
+          },
+          "holdout_count": {
+            "type": "integer",
+            "title": "Holdout Count"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ProspectQueueItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "has_base",
+          "scores",
+          "reach_only",
+          "day",
+          "needs_you",
+          "quadrants",
+          "holdout_count",
+          "total",
+          "items"
+        ],
+        "title": "QueueOut"
+      },
+      "ReachOnlyIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "enabled"
+        ],
+        "title": "ReachOnlyIn"
+      },
       "ReadinessOut": {
         "properties": {
           "status": {
@@ -17981,6 +20425,36 @@
           "path"
         ],
         "title": "Redirect"
+      },
+      "RegionRow": {
+        "properties": {
+          "neighborhood": {
+            "type": "string",
+            "title": "Neighborhood"
+          },
+          "our_stock": {
+            "type": "integer",
+            "title": "Our Stock"
+          },
+          "searches_per_month": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Searches Per Month"
+          }
+        },
+        "type": "object",
+        "required": [
+          "neighborhood",
+          "our_stock",
+          "searches_per_month"
+        ],
+        "title": "RegionRow"
       },
       "RejectIn": {
         "properties": {
@@ -18464,6 +20938,23 @@
         ],
         "title": "RevenueSummary"
       },
+      "ReviewIn": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "rejected"
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "ReviewIn"
+      },
       "Role": {
         "type": "string",
         "enum": [
@@ -18473,6 +20964,180 @@
           "assistant"
         ],
         "title": "Role"
+      },
+      "ScoreOut": {
+        "properties": {
+          "p": {
+            "type": "number",
+            "title": "P"
+          },
+          "e": {
+            "type": "number",
+            "title": "E"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "insufficient": {
+            "type": "boolean",
+            "title": "Insufficient"
+          },
+          "p_components": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "P Components"
+          },
+          "e0": {
+            "type": "number",
+            "title": "E0"
+          },
+          "e0_inputs": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "E0 Inputs"
+          },
+          "e1": {
+            "type": "number",
+            "title": "E1"
+          },
+          "e1_events": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "E1 Events"
+          },
+          "blend_alpha": {
+            "type": "number",
+            "title": "Blend Alpha"
+          },
+          "touches": {
+            "type": "integer",
+            "title": "Touches"
+          },
+          "quadrant": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quadrant"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_version": {
+            "type": "string",
+            "title": "Model Version"
+          },
+          "scored_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Scored At"
+          },
+          "drivers": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Drivers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "p",
+          "e",
+          "coverage",
+          "priority",
+          "insufficient",
+          "p_components",
+          "e0",
+          "e0_inputs",
+          "e1",
+          "e1_events",
+          "blend_alpha",
+          "touches",
+          "quadrant",
+          "model_version",
+          "scored_at",
+          "drivers"
+        ],
+        "title": "ScoreOut"
+      },
+      "ScoresState": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "stale",
+              "none"
+            ],
+            "title": "State"
+          },
+          "model_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Version"
+          },
+          "last_scored_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Scored At"
+          },
+          "last_failed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Failed At"
+          },
+          "retry_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retry At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "model_version",
+          "last_scored_at",
+          "last_failed_at",
+          "retry_at"
+        ],
+        "title": "ScoresState"
       },
       "SearchHit": {
         "properties": {
@@ -18533,6 +21198,33 @@
           "hits"
         ],
         "title": "SearchOut"
+      },
+      "SendCounter": {
+        "properties": {
+          "channel": {
+            "type": "string",
+            "enum": [
+              "whatsapp",
+              "email"
+            ],
+            "title": "Channel"
+          },
+          "used": {
+            "type": "integer",
+            "title": "Used"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "channel",
+          "used",
+          "limit"
+        ],
+        "title": "SendCounter"
       },
       "SettingsIn": {
         "properties": {
@@ -19636,6 +22328,40 @@
           "accepted"
         ],
         "title": "SuggestionOut"
+      },
+      "SuppressIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 5,
+            "title": "Reason"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "channel",
+              "all"
+            ],
+            "title": "Scope"
+          },
+          "channel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProspectChannel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason",
+          "scope"
+        ],
+        "title": "SuppressIn"
       },
       "SyncStatus": {
         "type": "string",

@@ -26,6 +26,9 @@ from app.integrations.messaging.resend import ResendEmail
 from app.integrations.payments.fake import FakePayments
 from app.integrations.payments.port import PaymentsPort
 from app.integrations.payments.stripe import StripePayments
+from app.integrations.places.fake import FakePlaces
+from app.integrations.places.google import GooglePlaces
+from app.integrations.places.port import PlacesPort
 from app.integrations.search_index.fake import FakeSearchIndex
 from app.integrations.search_index.indexnow import IndexNow
 from app.integrations.search_index.port import SearchIndexPort
@@ -50,6 +53,7 @@ class Integrations:
     search_index: SearchIndexPort
     domains: DomainsPort
     payments: PaymentsPort
+    places: PlacesPort
     is_fake: bool
 
     def llm_service(self, model: str) -> LLMService:
@@ -69,6 +73,7 @@ def fake_integrations() -> Integrations:
         search_index=FakeSearchIndex(),
         domains=FakeDomains(),
         payments=FakePayments(),
+        places=FakePlaces(),
         is_fake=True,
     )
 
@@ -79,6 +84,7 @@ def build_integrations(settings: Settings) -> Integrations:
             fake_integrations(),
             search_index=build_search_index(settings),
             payments=build_payments(settings),
+            places=build_places(settings),
         )
         # Per-integration opt-in: a real adapter replaces its fake as soon as it has credentials.
         if settings.email_api_key:
@@ -99,6 +105,13 @@ def build_search_index(settings: Settings) -> SearchIndexPort:
     if not settings.indexnow_key:
         raise IntegrationNotConfigured("INDEXNOW_ENABLED=true needs INDEXNOW_KEY.")
     return IndexNow(settings.indexnow_key)
+
+
+def build_places(settings: Settings) -> PlacesPort:
+    """Google Places only when prospecting enrichment is switched on and has a key."""
+    if settings.prospect_places_enabled and settings.google_places_api_key:
+        return GooglePlaces(settings.google_places_api_key.get_secret_value())
+    return FakePlaces()
 
 
 def build_payments(settings: Settings) -> PaymentsPort:

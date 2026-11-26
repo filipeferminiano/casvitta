@@ -51,7 +51,10 @@ from app.domains.pages.models import (
 )
 from app.domains.properties.models import OwnerAuthorization, Property, PropertyMedia
 from app.domains.prospecting.models import (
+    CnpjCompany,
+    EnrichmentRecord,
     Hypothesis,
+    JobRun,
     Prospect,
     ProspectConsent,
     ProspectContactPoint,
@@ -59,7 +62,11 @@ from app.domains.prospecting.models import (
     ProspectImportJob,
     ProspectImportRow,
     ProspectingSetting,
+    ProspectNote,
+    ProspectScore,
     ProspectSuppression,
+    ProspectTask,
+    ScoreRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
 
@@ -72,11 +79,13 @@ __all__ = [
     "BrokerProfile",
     "CalendarBlock",
     "CalendarSettings",
+    "CnpjCompany",
     "Consent",
     "ContactInterest",
     "ContactNote",
     "Conversation",
     "CustomDomain",
+    "EnrichmentRecord",
     "Hypothesis",
     "InterestAssignment",
     "InterestSignup",
@@ -87,6 +96,7 @@ __all__ = [
     "ItbiLocationReview",
     "ItbiTransaction",
     "ItbiTransactionRaw",
+    "JobRun",
     "KeyEvent",
     "Lead",
     "Listing",
@@ -121,8 +131,12 @@ __all__ = [
     "ProspectEvent",
     "ProspectImportJob",
     "ProspectImportRow",
+    "ProspectNote",
+    "ProspectScore",
     "ProspectSuppression",
+    "ProspectTask",
     "ProspectingSetting",
+    "ScoreRun",
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",

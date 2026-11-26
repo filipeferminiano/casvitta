@@ -114,6 +114,12 @@ class Settings(BaseSettings):
     prospect_import_max_rows: int = 100_000
     # One import "run" call works this many seconds, then returns progress (resumable).
     prospect_import_step_seconds: float = 20.0
+    # Enrichment with Google Places (official API): off unless enabled with a key; only for the
+    # top two quadrants. Portal listing counts stay manual until legal approves a source.
+    prospect_places_enabled: bool = False
+    google_places_api_key: SecretStr | None = None
+    # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
+    prospect_score_retry_hour: int = 12
     # Owner requests go back to the queue when the broker does not accept within this time.
     capture_assignment_timeout_hours: int = 24
     # CRECI review promise shown at sign-up ("1 dia útil"): older requests get the SLA badge.
