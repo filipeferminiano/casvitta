@@ -65,9 +65,11 @@ const jsonLd = (container: HTMLElement) =>
   JSON.parse(container.querySelector('script[type="application/ld+json"]')!.innerHTML) as {
     '@graph': Node[];
   };
-const productPrices = (container: HTMLElement) => {
+const offerPrices = (container: HTMLElement) => {
   const graph = jsonLd(container)['@graph'];
-  return graph.filter((n) => n['@type'] === 'Product').map((p) => p.offers!.price);
+  // Never Product: that sends plans to Google's merchant listings report.
+  expect(graph.some((n) => n['@type'] === 'Product')).toBe(false);
+  return graph.filter((n) => n['@type'] === 'Service').map((p) => p.offers!.price);
 };
 
 /** Real catalog prices (plans, annual, add-ons, Destaques, owner packs) and the old tables. */
@@ -97,7 +99,7 @@ describe('audience pages read every price and limit from the catalog', () => {
     const text = textOf(container);
     expect(text).toContain('30 dias por R$ 77 ou 90 dias por R$ 199');
     noRealPrices(text);
-    expect(productPrices(container)).toEqual(['77.00', '199.00']);
+    expect(offerPrices(container)).toEqual(['77.00', '199.00']);
   });
 
   it('brokers page: the five plans, extras and FAQ', () => {
@@ -117,7 +119,7 @@ describe('audience pages read every price and limit from the catalog', () => {
     expect(text).not.toMatch(/Anual|meses grátis|para sempre/);
     for (const plan of ['free', 'essential', 'automation', 'pro'])
       expect(container.querySelector(`a[href="/cadastro/conta?plano=${plan}"]`)).not.toBeNull();
-    expect(productPrices(container)).toEqual(['53.00', '157.00', '311.00', '523.00']);
+    expect(offerPrices(container)).toEqual(['53.00', '157.00', '311.00', '523.00']);
   });
 
   it('prices page: the full table, no FAQPage', () => {
@@ -130,7 +132,7 @@ describe('audience pages read every price and limit from the catalog', () => {
     expect(text).toContain('R$ 77 por 30 dias ou R$ 199 por 90 dias');
     noRealPrices(text);
     expect(jsonLd(container)['@graph'].some((n) => n['@type'] === 'FAQPage')).toBe(false);
-    expect(productPrices(container)).toEqual(['53.00', '157.00', '311.00', '523.00']);
+    expect(offerPrices(container)).toEqual(['53.00', '157.00', '311.00', '523.00']);
   });
 
   it('agencies page: the Imobiliária plan from the catalog', () => {
@@ -141,7 +143,7 @@ describe('audience pages read every price and limit from the catalog', () => {
     expect(text).toContain('Mais de 1.200 imóveis');
     expect(text).toContain('a partir de R$ 523 por mês'); // FAQ answer
     noRealPrices(text);
-    expect(productPrices(container)).toEqual(['523.00']);
+    expect(offerPrices(container)).toEqual(['523.00']);
     expect(
       jsonLd(container)['@graph'].find((n) => n['@type'] === 'FAQPage')!.mainEntity,
     ).toHaveLength(6);

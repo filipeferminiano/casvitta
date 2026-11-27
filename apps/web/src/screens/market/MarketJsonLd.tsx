@@ -1,7 +1,7 @@
 /**
  * schema.org for price pages: BreadcrumbList on every page, Dataset on price pages (the
- * Prefeitura is the source), Place for neighborhoods and buildings. No FAQPage: these pages
- * have no question-and-answer content.
+ * Prefeitura is the source), Place for neighborhoods and streets, ApartmentComplex for
+ * buildings, ItemList on listing pages with listings. Never Product: nothing here is sold online.
  */
 import { SITE_URL } from '@/config/site';
 import type { PlaceRef, PublicStats, SourceInfo } from '@/lib/data/market';
@@ -98,6 +98,54 @@ export function place({
       addressCountry: 'BR',
     },
     ...(containedIn ? { containedInPlace: { '@type': 'Place', name: containedIn } } : {}),
+  };
+}
+
+/** Condominium pages: the building as an ApartmentComplex at its full address. */
+export function apartmentComplex({
+  name,
+  path,
+  streetAddress,
+  neighborhood,
+  locality,
+  image,
+}: {
+  name: string;
+  path: string;
+  streetAddress: string;
+  neighborhood: string;
+  locality: string;
+  image?: string;
+}): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ApartmentComplex',
+    name,
+    url: absolute(path),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress,
+      addressLocality: locality,
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    },
+    containedInPlace: { '@type': 'Place', name: `${neighborhood}, ${locality}` },
+    ...(image ? { image: absolute(image) } : {}),
+  };
+}
+
+/** /imoveis/ pages with listings: the live listings, in the order shown. */
+export function listingItemList({ name, paths }: { name: string; paths: string[] }): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: paths.length,
+    itemListElement: paths.map((path, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: absolute(path),
+    })),
   };
 }
 

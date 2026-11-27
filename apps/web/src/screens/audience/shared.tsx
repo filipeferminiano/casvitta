@@ -150,7 +150,11 @@ export function FinalCta({
   );
 }
 
-/** A schema.org Product with one Offer, for each priced offer (never "Sob consulta"). */
+/**
+ * A schema.org Service with one Offer, for each priced offer (never "Sob consulta"). Not Product:
+ * plans and listing packages are services, and Product sends them to Google's merchant listings
+ * report, which then asks for images, shipping and return policies.
+ */
 export type JsonLdOffer = {
   name: string;
   priceCents: number;
@@ -161,7 +165,7 @@ export type JsonLdOffer = {
 const price = (cents: number) => (cents / 100).toFixed(2);
 
 /**
- * BreadcrumbList, FAQPage (only the questions shown on the page) and Product/Offer for the priced
+ * BreadcrumbList, FAQPage (only the questions shown on the page) and Service/Offer for the priced
  * offers, all read from the same config and messages the page renders.
  */
 export function AudienceJsonLd({
@@ -202,9 +206,10 @@ export function AudienceJsonLd({
           ]
         : []),
       ...offers.map((offer) => ({
-        '@type': 'Product',
+        '@type': 'Service',
         name: offer.name,
-        brand: { '@id': `${SITE_URL}/#organization` },
+        provider: { '@type': 'Organization', name: 'Casvitta', url: `${SITE_URL}/` },
+        areaServed: { '@type': 'Country', name: 'BR' },
         offers: {
           '@type': 'Offer',
           url,
