@@ -1,7 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { customDomainSlug } from '@/lib/custom-domains';
-import { isCustomDomainCandidate, resolveSite, routeRequest, type Site } from '@/lib/hosts';
+import {
+  canonicalHost,
+  isCustomDomainCandidate,
+  resolveSite,
+  routeRequest,
+  type Site,
+} from '@/lib/hosts';
 import { isLive } from '@/lib/live';
 
 const ROOT_DOMAIN = process.env.ROOT_DOMAIN ?? 'localhost:3000';
@@ -10,6 +16,12 @@ const APP_SUBDOMAIN = process.env.APP_SUBDOMAIN ?? 'app';
 /** Routes each host to its route group (see src/lib/hosts.ts). */
 export async function proxy(request: NextRequest) {
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
+  const apex = canonicalHost(host, ROOT_DOMAIN);
+  if (apex) {
+    // One hop, permanent: https://www.casvitta.com.br/x?y -> https://casvitta.com.br/x?y
+    const target = `https://${apex}${request.nextUrl.pathname}${request.nextUrl.search}`;
+    return NextResponse.redirect(target, 301);
+  }
   let site: Site = resolveSite(host, ROOT_DOMAIN, APP_SUBDOMAIN);
   // A broker's own domain serves their page (active domains only; see lib/custom-domains).
   if (

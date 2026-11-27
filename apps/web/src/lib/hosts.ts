@@ -47,6 +47,16 @@ export function resolveSite(host: string, rootDomain: string, appSubdomain = 'ap
   return { kind: 'landing', brokerSlug: subdomain };
 }
 
+/**
+ * The marketplace answers on one host only: www.{root} 301s to {root} (same path and query), so
+ * search engines see a single canonical host. Null for every other host.
+ */
+export function canonicalHost(host: string, rootDomain: string): string | null {
+  const normalizedHost = host.trim().toLowerCase().replace(/\.$/, '');
+  const root = rootDomain.trim().toLowerCase();
+  return normalizedHost === `www.${root}` ? root : null;
+}
+
 export type RouteDecision =
   | { action: 'next' }
   | { action: 'rewrite'; pathname: string }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isCustomDomainCandidate, resolveSite, routeRequest } from './hosts.ts';
+import { canonicalHost, isCustomDomainCandidate, resolveSite, routeRequest } from './hosts.ts';
 
 const ROOT = 'casvitta.com.br';
 
@@ -106,5 +106,15 @@ describe('isCustomDomainCandidate', () => {
       expect(isCustomDomainCandidate(host, root)).toBe(false);
     }
     expect(isCustomDomainCandidate('www.mariana.test:3000', 'localhost:3000')).toBe(true);
+  });
+});
+
+describe('canonicalHost', () => {
+  it('sends www to the apex and leaves every other host alone', () => {
+    expect(canonicalHost('www.casvitta.com.br', 'casvitta.com.br')).toBe('casvitta.com.br');
+    expect(canonicalHost('WWW.casvitta.com.br.', 'casvitta.com.br')).toBe('casvitta.com.br');
+    expect(canonicalHost('casvitta.com.br', 'casvitta.com.br')).toBeNull();
+    expect(canonicalHost('app.casvitta.com.br', 'casvitta.com.br')).toBeNull();
+    expect(canonicalHost('www.marianaimoveis.com.br', 'casvitta.com.br')).toBeNull();
   });
 });
