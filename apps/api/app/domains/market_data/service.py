@@ -769,8 +769,7 @@ async def sitemap(
         return None
     entries: list[SitemapEntry] = []
     if template == "imoveis":
-        # Listing pages are indexable only with 3+ live authorized listings; none exist yet.
-        return Sitemap(template="imoveis", entries=[])
+        return Sitemap(template="imoveis", entries=await _listing_page_entries(session, city))
     if template == "itbi":
         source = await source_info(session, city)
         if itbi_reviewed:  # noindex until a person reviews the legal rules
@@ -861,6 +860,45 @@ async def sitemap(
             for b, n, s in rows_b
         ]
     return Sitemap(template=template, entries=entries)
+
+
+LISTING_TRANSACTIONS = {"sale": "venda", "rent": "aluguel"}
+
+
+async def _listing_page_entries(session: AsyncSession, city: MarketCity) -> list[SitemapEntry]:
+    """/imoveis/{venda|aluguel}/{city}/{bairro}[/{rua}] with at least one live marketplace listing
+    (the pages are indexable from one; see MIN_LISTINGS_INDEXABLE on the web). Only places that
+    have a price page resolve, so only those are listed. lastmod = newest listing."""
+    from app.domains.listings.models import Channel  # noqa: PLC0415 - avoids an import cycle
+    from app.domains.properties.service import public_listings, slug_text  # noqa: PLC0415
+
+    listings = await public_listings(session, Channel.MARKETPLACE, city=city.slug, limit=5_000)
+    if not listings:
+        return []
+    hoods = {
+        n.slug: n.id
+        for n in await session.scalars(
+            select(MarketNeighborhood).where(MarketNeighborhood.city_id == city.id)
+        )
+    }
+    streets = {
+        (s.neighborhood_id, s.slug)
+        for s in await session.scalars(select(MarketStreet).where(MarketStreet.city_id == city.id))
+    }
+    newest: dict[str, Any] = {}
+    for listing in listings:
+        hood = slug_text(listing.neighborhood)
+        if hood not in hoods:
+            continue
+        base = f"/imoveis/{LISTING_TRANSACTIONS[listing.transaction]}/{city.slug}/{hood}"
+        paths = [base]
+        if listing.street and (hoods[hood], slug_text(listing.street)) in streets:
+            paths.append(f"{base}/{slug_text(listing.street)}")
+        for path in paths:
+            when = listing.published_at
+            if path not in newest or (when and (newest[path] is None or when > newest[path])):
+                newest[path] = when
+    return [SitemapEntry(path=p, last_modified=newest[p]) for p in sorted(newest)]
 
 
 # --- SEO-3 helpers ----------------------------------------------------------------------------

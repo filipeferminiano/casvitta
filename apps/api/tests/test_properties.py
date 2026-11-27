@@ -251,3 +251,55 @@ async def test_api_is_confined_to_the_workspace(make_session, integrations: Inte
         assert wrong.status_code == 415
 
         assert (await api.get("/v1/public/listings?channel=meta")).status_code == 404
+
+
+async def test_listing_pages_with_a_live_listing_enter_the_sitemap(make_session) -> None:  # type: ignore[no-untyped-def]
+    """SEO Task 1: /imoveis/ pages are indexable from one live listing, so they are listed."""
+    from app.domains.market_data import service as market  # noqa: PLC0415
+    from app.domains.market_data.gates import Gates  # noqa: PLC0415
+    from app.domains.market_data.models import (  # noqa: PLC0415
+        MarketCity,
+        MarketNeighborhood,
+        MarketStreet,
+    )
+
+    async with make_session() as setup:
+        broker = await add_broker(setup, "Iara Lopes", verified=True)
+        city = MarketCity(slug="sao-paulo", name="São Paulo", uf="SP")
+        setup.add(city)
+        await setup.flush()
+        hood = MarketNeighborhood(city_id=city.id, slug="vila-mariana", name="Vila Mariana")
+        setup.add(hood)
+        await setup.flush()
+        setup.add(
+            MarketStreet(
+                city_id=city.id,
+                neighborhood_id=hood.id,
+                name_key="R DOMINGOS DE MORAIS",
+                name="Rua Domingos de Morais",
+                slug="rua-domingos-de-morais",
+            )
+        )
+        await setup.commit()
+    async with make_session() as public:
+        empty = await market.sitemap(
+            public, "sao-paulo", "imoveis", Gates.from_settings(Settings())
+        )
+        assert empty is not None and empty.entries == []
+
+    s = await bound(make_session, broker)
+    prop = await ready_property(s, show_street=True)
+    await service.publish(s, prop.id, Channel.MARKETPLACE)
+    await s.commit()
+    await s.close()
+
+    async with make_session() as public:
+        result = await market.sitemap(
+            public, "sao-paulo", "imoveis", Gates.from_settings(Settings())
+        )
+        assert result is not None
+        assert [e.path for e in result.entries] == [
+            "/imoveis/venda/sao-paulo/vila-mariana",
+            "/imoveis/venda/sao-paulo/vila-mariana/rua-domingos-de-morais",
+        ]
+        assert all(e.last_modified is not None for e in result.entries)
