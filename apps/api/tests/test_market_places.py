@@ -30,7 +30,7 @@ from app.domains.market_data.places import LocatedRow, sync_buildings, sync_stre
 
 
 def _row(sql: str, street: str, number: int, reference: str = "", year: int = 1966) -> LocatedRow:
-    digest = hashlib.sha1(f"{sql}{street}{number}{reference}".encode()).hexdigest()
+    digest = hashlib.sha256(f"{sql}{street}{number}{reference}".encode()).hexdigest()
     row = CleanRow(
         row_hash=digest,
         sql=sql,
