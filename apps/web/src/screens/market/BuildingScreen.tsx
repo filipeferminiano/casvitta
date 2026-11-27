@@ -15,8 +15,9 @@ import { formatBRL } from '@/lib/format';
 import { formatChange, formatPriceM2 } from '@/lib/market-format';
 
 import { AlertForm } from './AlertForm';
-import { JsonLd, breadcrumbList, dataset, place } from './MarketJsonLd';
+import { JsonLd, apartmentComplex, breadcrumbList, dataset } from './MarketJsonLd';
 import { MarketSimulator } from './MarketSimulator';
+import { buildingAddress, buildingSummary } from './summaries';
 import {
   ContinueLinks,
   MarketBreadcrumbs,
@@ -32,8 +33,7 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
   const crumbs = [page.city, page.neighborhood, page.street, page.building];
   const name = page.building.name;
   const inName = page.neighborhood.in_name ?? page.neighborhood.name;
-  const number = page.street_number.toLocaleString('pt-BR');
-  const address = `${page.street.name}, ${number}`;
+  const address = buildingAddress(page);
   const stats = page.stats;
   const priced = Boolean(stats?.priced);
   const city = page.city.slug;
@@ -46,12 +46,14 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
       <JsonLd
         data={[
           breadcrumbList(crumbs),
-          place({
+          apartmentComplex({
             name,
             path: page.building.path,
+            streetAddress: address,
+            neighborhood: page.neighborhood.name,
             locality: page.city.name,
-            street: address,
-            containedIn: page.neighborhood.name,
+            // The route's opengraph-image: the building's card with its headline number.
+            image: `${page.building.path}/opengraph-image`,
           }),
           ...(priced
             ? [
@@ -77,7 +79,12 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
       <header className="flex flex-col gap-3">
         <p className="type-eyebrow">{t('eyebrow')}</p>
         <h1 className="max-w-[32ch] type-display-l">
-          {t('title', { name, address, neighborhood: page.neighborhood.name })}
+          {t('title', {
+            named: page.named ? 'true' : 'false',
+            name,
+            address,
+            neighborhood: page.neighborhood.name,
+          })}
         </h1>
         <BuildingFactsRow
           label={t('facts.label')}
@@ -88,11 +95,7 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
           ]}
         />
         <p className="max-w-[65ch] type-body text-fg-strong" data-testid="lead">
-          {priced && stats?.median_value_cents != null
-            ? t('lead', { sales: page.sales, value: formatBRL(stats.median_value_cents) })
-            : page.sales > 0
-              ? t('leadFew', { sales: page.sales })
-              : t('leadNone')}
+          {buildingSummary(page, t)}
         </p>
       </header>
 
@@ -234,8 +237,23 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
         <h2 id="anuncios" className="type-title">
           {t('listings.title')}
         </h2>
-        {/* Only our listings with CRECI; none exist yet, so: empty state + alert. */}
+        {/* Only our listings with CRECI; none are tied to a building yet: the street's listing
+            pages, then the alert. */}
         <EmptyState title={t('listings.emptyTitle')} description={t('listings.emptyDescription')} />
+        <ul className="flex flex-col gap-1 sm:flex-row sm:gap-6">
+          {(['venda', 'aluguel'] as const).map((transacao) => (
+            <li key={transacao}>
+              <a
+                href={`/imoveis/${transacao}/${city}/${neighborhood}/${page.street.slug}`}
+                className="inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline"
+              >
+                {t(transacao === 'venda' ? 'listings.sale' : 'listings.rent', {
+                  street: page.street.name,
+                })}
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className="max-w-xl">
           <AlertForm
             variant="building"
@@ -284,6 +302,32 @@ export async function BuildingScreen({ page }: { page: BuildingPage }) {
               </a>
             }
           />
+        </section>
+      ) : null}
+
+      {page.nearby_buildings?.length ? (
+        <section aria-labelledby="proximos" className="flex flex-col gap-3">
+          <h2 id="proximos" className="type-title">
+            {t('nearby.title', { inName })}
+          </h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {page.nearby_buildings.map((b) => (
+              <li key={b.place.slug} className="border-b border-line py-2">
+                <a
+                  href={b.place.path}
+                  className="inline-flex min-h-11 items-center font-semibold text-action underline-offset-4 hover:underline"
+                >
+                  {b.place.name}
+                </a>
+                {b.construction_year ? (
+                  <span className="type-caption">
+                    {' · '}
+                    {t('nearby.builtIn', { year: String(b.construction_year) })}
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 

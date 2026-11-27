@@ -2064,7 +2064,7 @@
     "street": {
       "eyebrow": "Rua · {neighborhood}",
       "title": "{name}, {neighborhood}",
-      "metaTitle": "{name}, {neighborhood}: prédios, imóveis e vendas reais",
+      "metaTitle": "{name}, {neighborhood}, São Paulo: prédios e vendas reais",
       "lead12": "{sales} imóveis foram vendidos aqui nos últimos 12 meses, em {buildings} prédios com vendas registradas.",
       "lead36": "Foram {sales} vendas registradas nesta rua nos últimos 3 anos.",
       "datasetName": "Vendas de imóveis na {name}, {neighborhood} (guias de ITBI)",
@@ -2106,12 +2106,19 @@
         "tools": "Ferramentas",
         "financing": "Quanto preciso ganhar",
         "itbi": "Calcular ITBI"
+      },
+      "summary": {
+        "buildings": "Nesta rua {inName}, {buildings, plural, one {# prédio tem} other {# prédios têm}} vendas registradas.",
+        "sales": "Nos últimos 3 anos, {sales, plural, one {# imóvel foi vendido} other {# imóveis foram vendidos}} nesta rua, pela mediana de {value}{priceM2, select, none {} other { ({priceM2} de área construída)}}.",
+        "salesFew": "Nos últimos 3 anos, {sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nesta rua, poucas para mostrar preços.",
+        "area": "A área construída típica dos imóveis vendidos é de {area} m².",
+        "recent": "{sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nos últimos 12 meses."
       }
     },
     "building": {
       "eyebrow": "Condomínio residencial",
-      "title": "{name} · {address} — {neighborhood}",
-      "metaTitle": "{name}, {street}, {number} – {neighborhood}: vendas e apartamentos",
+      "title": "{named, select, true {{name} · {address} — {neighborhood}} other {Edifício na {address} — {neighborhood}}}",
+      "metaTitle": "{named, select, true {{name}, {street}, {number} – {neighborhood}, São Paulo} other {{street}, {number} – {neighborhood}, São Paulo: prédio e vendas}}",
       "facts": {
         "label": "Dados do prédio",
         "year": "construído em {year}"
@@ -2144,7 +2151,9 @@
       "listings": {
         "title": "Apartamentos anunciados neste prédio",
         "emptyTitle": "Nenhum apartamento deste prédio está anunciado agora.",
-        "emptyDescription": "Mostramos só anúncios de corretores com CRECI. Deixe seu contato para quando houver."
+        "emptyDescription": "Mostramos só anúncios de corretores com CRECI. Veja os anúncios da rua ou deixe seu contato para quando houver.",
+        "sale": "Apartamentos à venda na {street}",
+        "rent": "Apartamentos para alugar na {street}"
       },
       "owner": {
         "title": "Você mora neste prédio? Saiba quanto vale seu apartamento",
@@ -2169,6 +2178,19 @@
         "tools": "Ferramentas",
         "itbi": "Calcular ITBI",
         "financing": "Quanto preciso ganhar para comprar aqui"
+      },
+      "summary": {
+        "where": "{named, select, true {O {name}} other {O prédio}} fica {streetIn} {address}, {inName}, {city}{year, select, none {} other {, e foi construído em {year}}}.",
+        "sales": "Desde 2019, {sales, plural, one {# apartamento foi vendido} other {# apartamentos foram vendidos}} aqui, pela mediana de {value}{priceM2, select, none {} other { ({priceM2} de área construída)}}.",
+        "salesFew": "Desde 2019, {sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} aqui, poucas para mostrar preços.",
+        "none": "Ainda não há vendas registradas deste prédio nos dados da Prefeitura.",
+        "area": "A área construída típica das unidades vendidas é de {area} m².",
+        "comparison": "O m² aqui está {change} {direction, select, above {acima} other {abaixo}} da mediana {inName}.",
+        "recent": "{sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nos últimos 24 meses."
+      },
+      "nearby": {
+        "title": "Outros condomínios {inName}",
+        "builtIn": "construído em {year}"
       }
     },
     "financing": {

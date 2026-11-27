@@ -179,6 +179,9 @@ class BuildingPage(BaseModel):
     neighborhood: PlaceRef
     street: PlaceRef
     building: PlaceRef
+    # The name comes from the source ("Edifício Copan"); false: an address name ("Edifício na
+    # Rua X, 12"), which titles and headings must not repeat after the address.
+    named: bool = False
     street_number: int
     construction_year: int | None
     gate: GateInfo
@@ -190,6 +193,9 @@ class BuildingPage(BaseModel):
     comparison: PriceComparison | None
     street_stats: PublicStats | None  # fallback numbers when the building has few sales
     other_buildings: list[BuildingRow]
+    # Top buildings of the neighborhood off this street: links to nearby condominiums even when
+    # the building is the only one on its street.
+    nearby_buildings: list[BuildingRow] = []
 
 
 class Simulation(BaseModel):

@@ -63,6 +63,7 @@ from app.domains.market_data.schemas import (
 )
 
 TOP_LIMIT = 10
+NEARBY_BUILDINGS = 6
 FIRST_YEAR = 2019
 
 
@@ -584,6 +585,7 @@ async def building_page(  # noqa: PLR0911 - one return per outcome
             building.name,
             building_path(city.slug, neighborhood.slug, building.slug),
         ),
+        named=building.has_named_reference,
         street_number=building.street_number,
         construction_year=building.construction_year,
         gate=gate,
@@ -602,6 +604,12 @@ async def building_page(  # noqa: PLR0911 - one return per outcome
             if b.place.slug != building.slug
         ],
     )
+    on_street = {b.place.slug for b in page.other_buildings} | {building.slug}
+    page.nearby_buildings = [
+        b
+        for b in await _top_buildings(session, city, neighborhood, gates)
+        if b.place.slug not in on_street
+    ][:NEARBY_BUILDINGS]
     # The street's numbers are the fallback when the building has few priced sales.
     street_all = await _one(session, StatsEntity.STREET, street.id, "all", "all")
     page.street_stats = gates.publish(street_all, gates.street_36m)

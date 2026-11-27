@@ -62,7 +62,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -116,7 +116,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -131,7 +131,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -148,7 +148,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 96,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -214,7 +214,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -230,7 +230,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -260,6 +260,8 @@
     },
     "kind": "building",
     "last_24m": null,
+    "named": true,
+    "nearby_buildings": [],
     "neighborhood": {
       "in_name": "na Aclimação",
       "name": "Aclimação",
@@ -272,7 +274,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -318,7 +320,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -333,7 +335,7 @@
     },
     "gate": {
       "indexable": false,
-      "min_sales": 10,
+      "min_sales": 5,
       "passes": false,
       "window": "last_36m"
     },
@@ -351,7 +353,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -361,6 +363,228 @@
       "path": "/rua/sao-paulo/aclimacao/rua-dos-cedros-ficticios",
       "slug": "rua-dos-cedros-ficticios"
     }
+  },
+  "sao-paulo/barra-funda": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Barra Funda",
+      "name": "Barra Funda",
+      "path": "/preco-m2/sao-paulo/barra-funda",
+      "slug": "barra-funda"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/barra-funda/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Barra Funda",
+      "name": "Barra Funda",
+      "path": "/preco-m2/sao-paulo/barra-funda",
+      "slug": "barra-funda"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/bela-vista": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Bela Vista",
+      "name": "Bela Vista",
+      "path": "/preco-m2/sao-paulo/bela-vista",
+      "slug": "bela-vista"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/bela-vista/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Bela Vista",
+      "name": "Bela Vista",
+      "path": "/preco-m2/sao-paulo/bela-vista",
+      "slug": "bela-vista"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/belenzinho": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Belenzinho",
+      "name": "Belenzinho",
+      "path": "/preco-m2/sao-paulo/belenzinho",
+      "slug": "belenzinho"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/belenzinho/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Belenzinho",
+      "name": "Belenzinho",
+      "path": "/preco-m2/sao-paulo/belenzinho",
+      "slug": "belenzinho"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
   },
   "sao-paulo/bosque-da-saude": {
     "area_bands": [],
@@ -391,7 +615,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -431,7 +655,303 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/bras": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Brás",
+      "name": "Brás",
+      "path": "/preco-m2/sao-paulo/bras",
+      "slug": "bras"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/bras/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Brás",
+      "name": "Brás",
+      "path": "/preco-m2/sao-paulo/bras",
+      "slug": "bras"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/brooklin": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Brooklin",
+      "name": "Brooklin",
+      "path": "/preco-m2/sao-paulo/brooklin",
+      "slug": "brooklin"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/brooklin/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Brooklin",
+      "name": "Brooklin",
+      "path": "/preco-m2/sao-paulo/brooklin",
+      "slug": "brooklin"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/butanta": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Butantã",
+      "name": "Butantã",
+      "path": "/preco-m2/sao-paulo/butanta",
+      "slug": "butanta"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/butanta/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Butantã",
+      "name": "Butantã",
+      "path": "/preco-m2/sao-paulo/butanta",
+      "slug": "butanta"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/cambuci": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Cambuci",
+      "name": "Cambuci",
+      "path": "/preco-m2/sao-paulo/cambuci",
+      "slug": "cambuci"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/cambuci/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Cambuci",
+      "name": "Cambuci",
+      "path": "/preco-m2/sao-paulo/cambuci",
+      "slug": "cambuci"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -482,7 +1002,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -498,7 +1018,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -538,7 +1058,81 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/centro": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Centro",
+      "name": "Centro",
+      "path": "/preco-m2/sao-paulo/centro",
+      "slug": "centro"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/centro/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Centro",
+      "name": "Centro",
+      "path": "/preco-m2/sao-paulo/centro",
+      "slug": "centro"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -561,7 +1155,7 @@
     "kind": "neighborhood",
     "monthly": [],
     "neighborhood": {
-      "in_name": "em Cerqueira César",
+      "in_name": "no Cerqueira César",
       "name": "Cerqueira César",
       "path": "/preco-m2/sao-paulo/cerqueira-cesar",
       "slug": "cerqueira-cesar"
@@ -572,7 +1166,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -601,7 +1195,7 @@
     "median_value_cents": null,
     "min_down_payment_pct": 20,
     "neighborhood": {
-      "in_name": "em Cerqueira César",
+      "in_name": "no Cerqueira César",
       "name": "Cerqueira César",
       "path": "/preco-m2/sao-paulo/cerqueira-cesar",
       "slug": "cerqueira-cesar"
@@ -612,7 +1206,303 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/chacara-santo-antonio": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Chácara Santo Antônio",
+      "name": "Chácara Santo Antônio",
+      "path": "/preco-m2/sao-paulo/chacara-santo-antonio",
+      "slug": "chacara-santo-antonio"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/chacara-santo-antonio/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Chácara Santo Antônio",
+      "name": "Chácara Santo Antônio",
+      "path": "/preco-m2/sao-paulo/chacara-santo-antonio",
+      "slug": "chacara-santo-antonio"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/consolacao": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Consolação",
+      "name": "Consolação",
+      "path": "/preco-m2/sao-paulo/consolacao",
+      "slug": "consolacao"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/consolacao/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Consolação",
+      "name": "Consolação",
+      "path": "/preco-m2/sao-paulo/consolacao",
+      "slug": "consolacao"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/freguesia-do-o": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Freguesia do Ó",
+      "name": "Freguesia do Ó",
+      "path": "/preco-m2/sao-paulo/freguesia-do-o",
+      "slug": "freguesia-do-o"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/freguesia-do-o/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Freguesia do Ó",
+      "name": "Freguesia do Ó",
+      "path": "/preco-m2/sao-paulo/freguesia-do-o",
+      "slug": "freguesia-do-o"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/higienopolis": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Higienópolis",
+      "name": "Higienópolis",
+      "path": "/preco-m2/sao-paulo/higienopolis",
+      "slug": "higienopolis"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/higienopolis/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Higienópolis",
+      "name": "Higienópolis",
+      "path": "/preco-m2/sao-paulo/higienopolis",
+      "slug": "higienopolis"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -669,7 +1559,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -709,7 +1599,155 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/itaim-bibi": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Itaim Bibi",
+      "name": "Itaim Bibi",
+      "path": "/preco-m2/sao-paulo/itaim-bibi",
+      "slug": "itaim-bibi"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/itaim-bibi/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Itaim Bibi",
+      "name": "Itaim Bibi",
+      "path": "/preco-m2/sao-paulo/itaim-bibi",
+      "slug": "itaim-bibi"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/itaquera": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Itaquera",
+      "name": "Itaquera",
+      "path": "/preco-m2/sao-paulo/itaquera",
+      "slug": "itaquera"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/itaquera/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Itaquera",
+      "name": "Itaquera",
+      "path": "/preco-m2/sao-paulo/itaquera",
+      "slug": "itaquera"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -823,9 +1861,157 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     }
+  },
+  "sao-paulo/jabaquara": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Jabaquara",
+      "name": "Jabaquara",
+      "path": "/preco-m2/sao-paulo/jabaquara",
+      "slug": "jabaquara"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/jabaquara/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Jabaquara",
+      "name": "Jabaquara",
+      "path": "/preco-m2/sao-paulo/jabaquara",
+      "slug": "jabaquara"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/jardim-america": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Jardim América",
+      "name": "Jardim América",
+      "path": "/preco-m2/sao-paulo/jardim-america",
+      "slug": "jardim-america"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/jardim-america/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Jardim América",
+      "name": "Jardim América",
+      "path": "/preco-m2/sao-paulo/jardim-america",
+      "slug": "jardim-america"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
   },
   "sao-paulo/jardim-da-saude": {
     "area_bands": [],
@@ -856,7 +2042,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -896,7 +2082,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -930,7 +2116,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -970,7 +2156,155 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/lapa": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Lapa",
+      "name": "Lapa",
+      "path": "/preco-m2/sao-paulo/lapa",
+      "slug": "lapa"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/lapa/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Lapa",
+      "name": "Lapa",
+      "path": "/preco-m2/sao-paulo/lapa",
+      "slug": "lapa"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/liberdade": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Liberdade",
+      "name": "Liberdade",
+      "path": "/preco-m2/sao-paulo/liberdade",
+      "slug": "liberdade"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/liberdade/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Liberdade",
+      "name": "Liberdade",
+      "path": "/preco-m2/sao-paulo/liberdade",
+      "slug": "liberdade"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1111,7 +2445,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1127,7 +2461,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -1144,7 +2478,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1175,7 +2509,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1209,7 +2543,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1261,7 +2595,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1269,6 +2603,8 @@
       "window_end": "2026-08-31",
       "window_start": "2024-09-01"
     },
+    "named": true,
+    "nearby_buildings": [],
     "neighborhood": {
       "in_name": "em Moema",
       "name": "Moema",
@@ -1322,7 +2658,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -1339,7 +2675,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1368,7 +2704,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1448,7 +2784,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1477,7 +2813,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1497,7 +2833,7 @@
     },
     "gate": {
       "indexable": true,
-      "min_sales": 10,
+      "min_sales": 5,
       "passes": true,
       "window": "last_36m"
     },
@@ -1516,7 +2852,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1577,7 +2913,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -1594,7 +2930,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -1608,6 +2944,672 @@
       "path": "/rua/sao-paulo/moema/alameda-das-palmeiras-ficticias",
       "slug": "alameda-das-palmeiras-ficticias"
     }
+  },
+  "sao-paulo/mooca": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Mooca",
+      "name": "Mooca",
+      "path": "/preco-m2/sao-paulo/mooca",
+      "slug": "mooca"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/mooca/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Mooca",
+      "name": "Mooca",
+      "path": "/preco-m2/sao-paulo/mooca",
+      "slug": "mooca"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/paraiso": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Paraíso",
+      "name": "Paraíso",
+      "path": "/preco-m2/sao-paulo/paraiso",
+      "slug": "paraiso"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/paraiso/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Paraíso",
+      "name": "Paraíso",
+      "path": "/preco-m2/sao-paulo/paraiso",
+      "slug": "paraiso"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/perdizes": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Perdizes",
+      "name": "Perdizes",
+      "path": "/preco-m2/sao-paulo/perdizes",
+      "slug": "perdizes"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/perdizes/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Perdizes",
+      "name": "Perdizes",
+      "path": "/preco-m2/sao-paulo/perdizes",
+      "slug": "perdizes"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/pinheiros": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Pinheiros",
+      "name": "Pinheiros",
+      "path": "/preco-m2/sao-paulo/pinheiros",
+      "slug": "pinheiros"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/pinheiros/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Pinheiros",
+      "name": "Pinheiros",
+      "path": "/preco-m2/sao-paulo/pinheiros",
+      "slug": "pinheiros"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/pirituba": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Pirituba",
+      "name": "Pirituba",
+      "path": "/preco-m2/sao-paulo/pirituba",
+      "slug": "pirituba"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/pirituba/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Pirituba",
+      "name": "Pirituba",
+      "path": "/preco-m2/sao-paulo/pirituba",
+      "slug": "pirituba"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/santa-cecilia": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Santa Cecília",
+      "name": "Santa Cecília",
+      "path": "/preco-m2/sao-paulo/santa-cecilia",
+      "slug": "santa-cecilia"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/santa-cecilia/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Santa Cecília",
+      "name": "Santa Cecília",
+      "path": "/preco-m2/sao-paulo/santa-cecilia",
+      "slug": "santa-cecilia"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/santana": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Santana",
+      "name": "Santana",
+      "path": "/preco-m2/sao-paulo/santana",
+      "slug": "santana"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/santana/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Santana",
+      "name": "Santana",
+      "path": "/preco-m2/sao-paulo/santana",
+      "slug": "santana"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/santo-amaro": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em Santo Amaro",
+      "name": "Santo Amaro",
+      "path": "/preco-m2/sao-paulo/santo-amaro",
+      "slug": "santo-amaro"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/santo-amaro/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em Santo Amaro",
+      "name": "Santo Amaro",
+      "path": "/preco-m2/sao-paulo/santo-amaro",
+      "slug": "santo-amaro"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/sao-miguel-paulista": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "em São Miguel Paulista",
+      "name": "São Miguel Paulista",
+      "path": "/preco-m2/sao-paulo/sao-miguel-paulista",
+      "slug": "sao-miguel-paulista"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/sao-miguel-paulista/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "em São Miguel Paulista",
+      "name": "São Miguel Paulista",
+      "path": "/preco-m2/sao-paulo/sao-miguel-paulista",
+      "slug": "sao-miguel-paulista"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
   },
   "sao-paulo/saude": {
     "area_bands": [],
@@ -1677,7 +3679,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1693,7 +3695,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1733,7 +3735,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1741,15 +3743,15 @@
   "sao-paulo/sitemaps/avaliacao": {
     "entries": [
       {
-        "last_modified": "2026-11-21T12:32:18.710654Z",
+        "last_modified": "2026-11-27T11:56:01.198924Z",
         "path": "/quanto-vale-meu-imovel"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/quanto-vale-meu-imovel/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/quanto-vale-meu-imovel/sao-paulo/vila-mariana"
       }
     ],
@@ -1758,15 +3760,15 @@
   "sao-paulo/sitemaps/bairros": {
     "entries": [
       {
-        "last_modified": "2026-11-21T12:32:18.710654Z",
+        "last_modified": "2026-11-27T11:56:01.198924Z",
         "path": "/preco-m2/sao-paulo"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/preco-m2/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/preco-m2/sao-paulo/vila-mariana"
       }
     ],
@@ -1775,23 +3777,23 @@
   "sao-paulo/sitemaps/condominios": {
     "entries": [
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/condominio/sao-paulo/moema/condominio-moema-exemplo"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/condominio/sao-paulo/vila-mariana/condominio-jardim-exemplo"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/condominio/sao-paulo/vila-mariana/condominio-reserva-demonstrativa"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/condominio/sao-paulo/vila-mariana/edificio-na-avenida-dos-ipes-ficticios-200"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/condominio/sao-paulo/vila-mariana/edificio-torre-exemplo"
       }
     ],
@@ -1800,11 +3802,11 @@
   "sao-paulo/sitemaps/financiamento": {
     "entries": [
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/financiamento/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/financiamento/sao-paulo/vila-mariana"
       }
     ],
@@ -1821,19 +3823,315 @@
   "sao-paulo/sitemaps/ruas": {
     "entries": [
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/rua/sao-paulo/moema/alameda-das-palmeiras-ficticias"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/rua/sao-paulo/vila-mariana/avenida-dos-ipes-ficticios"
       },
       {
-        "last_modified": "2026-11-21T12:32:18.682634Z",
+        "last_modified": "2026-11-27T11:56:01.170324Z",
         "path": "/rua/sao-paulo/vila-mariana/rua-das-acacias-ficticias"
       }
     ],
     "template": "ruas"
+  },
+  "sao-paulo/tatuape": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Tatuapé",
+      "name": "Tatuapé",
+      "path": "/preco-m2/sao-paulo/tatuape",
+      "slug": "tatuape"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/tatuape/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Tatuapé",
+      "name": "Tatuapé",
+      "path": "/preco-m2/sao-paulo/tatuape",
+      "slug": "tatuape"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/tucuruvi": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "no Tucuruvi",
+      "name": "Tucuruvi",
+      "path": "/preco-m2/sao-paulo/tucuruvi",
+      "slug": "tucuruvi"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/tucuruvi/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "no Tucuruvi",
+      "name": "Tucuruvi",
+      "path": "/preco-m2/sao-paulo/tucuruvi",
+      "slug": "tucuruvi"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-andrade": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Andrade",
+      "name": "Vila Andrade",
+      "path": "/preco-m2/sao-paulo/vila-andrade",
+      "slug": "vila-andrade"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-andrade/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Andrade",
+      "name": "Vila Andrade",
+      "path": "/preco-m2/sao-paulo/vila-andrade",
+      "slug": "vila-andrade"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-carrao": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Carrão",
+      "name": "Vila Carrão",
+      "path": "/preco-m2/sao-paulo/vila-carrao",
+      "slug": "vila-carrao"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-carrao/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Carrão",
+      "name": "Vila Carrão",
+      "path": "/preco-m2/sao-paulo/vila-carrao",
+      "slug": "vila-carrao"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
   },
   "sao-paulo/vila-clementino": {
     "area_bands": [],
@@ -1881,7 +4179,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1924,7 +4222,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1940,7 +4238,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1980,7 +4278,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2014,7 +4312,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2054,7 +4352,303 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-formosa": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Formosa",
+      "name": "Vila Formosa",
+      "path": "/preco-m2/sao-paulo/vila-formosa",
+      "slug": "vila-formosa"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-formosa/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Formosa",
+      "name": "Vila Formosa",
+      "path": "/preco-m2/sao-paulo/vila-formosa",
+      "slug": "vila-formosa"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-guarani": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Guarani",
+      "name": "Vila Guarani",
+      "path": "/preco-m2/sao-paulo/vila-guarani",
+      "slug": "vila-guarani"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-guarani/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Guarani",
+      "name": "Vila Guarani",
+      "path": "/preco-m2/sao-paulo/vila-guarani",
+      "slug": "vila-guarani"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-madalena": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Madalena",
+      "name": "Vila Madalena",
+      "path": "/preco-m2/sao-paulo/vila-madalena",
+      "slug": "vila-madalena"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-madalena/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Madalena",
+      "name": "Vila Madalena",
+      "path": "/preco-m2/sao-paulo/vila-madalena",
+      "slug": "vila-madalena"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-maria": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Maria",
+      "name": "Vila Maria",
+      "path": "/preco-m2/sao-paulo/vila-maria",
+      "slug": "vila-maria"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-maria/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Maria",
+      "name": "Vila Maria",
+      "path": "/preco-m2/sao-paulo/vila-maria",
+      "slug": "vila-maria"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2189,7 +4783,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2227,7 +4821,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2244,7 +4838,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1270000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 56,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2275,7 +4869,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2308,7 +4902,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2341,7 +4935,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -2374,7 +4968,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -2408,7 +5002,7 @@
           "p75_built_area_m2": 86,
           "p75_price_m2_cents": 1267000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 42,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2438,7 +5032,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1271000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2490,7 +5084,7 @@
       "p75_built_area_m2": 75,
       "p75_price_m2_cents": 1237000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2498,6 +5092,75 @@
       "window_end": "2026-08-31",
       "window_start": "2024-09-01"
     },
+    "named": true,
+    "nearby_buildings": [
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Condomínio Reserva Demonstrativa",
+          "path": "/condominio/sao-paulo/vila-mariana/condominio-reserva-demonstrativa",
+          "slug": "condominio-reserva-demonstrativa"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 8,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 120
+      },
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Edifício Torre Exemplo",
+          "path": "/condominio/sao-paulo/vila-mariana/edificio-torre-exemplo",
+          "slug": "edificio-torre-exemplo"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 6,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 300
+      }
+    ],
     "neighborhood": {
       "in_name": "na Vila Mariana",
       "name": "Vila Mariana",
@@ -2527,7 +5190,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2585,7 +5248,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2602,7 +5265,7 @@
       "p75_built_area_m2": 75,
       "p75_price_m2_cents": 1237000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2631,7 +5294,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2676,7 +5339,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 8,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -2684,6 +5347,75 @@
       "window_end": "2026-08-31",
       "window_start": "2024-09-01"
     },
+    "named": true,
+    "nearby_buildings": [
+      {
+        "construction_year": 2005,
+        "place": {
+          "in_name": null,
+          "name": "Edifício na Avenida dos Ipes Ficticios, 200",
+          "path": "/condominio/sao-paulo/vila-mariana/edificio-na-avenida-dos-ipes-ficticios-200",
+          "slug": "edificio-na-avenida-dos-ipes-ficticios-200"
+        },
+        "stats": {
+          "financed_pct": 46,
+          "last_sale_year": 2026,
+          "median_built_area_m2": 68,
+          "median_construction_year": 2005,
+          "median_financed_pct": 70,
+          "median_price_m2_cents": 1181000,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": 85400000,
+          "p25_built_area_m2": 62,
+          "p25_price_m2_cents": 1134000,
+          "p75_built_area_m2": 90,
+          "p75_price_m2_cents": 1317000,
+          "priced": true,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 26,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": 1,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Avenida dos Ipes Ficticios",
+        "street_number": 200
+      },
+      {
+        "construction_year": 2012,
+        "place": {
+          "in_name": null,
+          "name": "Condomínio Jardim Exemplo",
+          "path": "/condominio/sao-paulo/vila-mariana/condominio-jardim-exemplo",
+          "slug": "condominio-jardim-exemplo"
+        },
+        "stats": {
+          "financed_pct": 79,
+          "last_sale_year": 2026,
+          "median_built_area_m2": 68,
+          "median_construction_year": 2012,
+          "median_financed_pct": 70,
+          "median_price_m2_cents": 1179000,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": 78800000,
+          "p25_built_area_m2": 64,
+          "p25_price_m2_cents": 1048000,
+          "p75_built_area_m2": 75,
+          "p75_price_m2_cents": 1237000,
+          "priced": true,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 14,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": 1,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Avenida dos Ipes Ficticios",
+        "street_number": 45
+      }
+    ],
     "neighborhood": {
       "in_name": "na Vila Mariana",
       "name": "Vila Mariana",
@@ -2713,7 +5445,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -2771,7 +5503,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2788,7 +5520,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 8,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -2817,7 +5549,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2867,7 +5599,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1317000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 26,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2875,6 +5607,75 @@
       "window_end": "2026-08-31",
       "window_start": "2024-09-01"
     },
+    "named": false,
+    "nearby_buildings": [
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Condomínio Reserva Demonstrativa",
+          "path": "/condominio/sao-paulo/vila-mariana/condominio-reserva-demonstrativa",
+          "slug": "condominio-reserva-demonstrativa"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 8,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 120
+      },
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Edifício Torre Exemplo",
+          "path": "/condominio/sao-paulo/vila-mariana/edificio-torre-exemplo",
+          "slug": "edificio-torre-exemplo"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 6,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 300
+      }
+    ],
     "neighborhood": {
       "in_name": "na Vila Mariana",
       "name": "Vila Mariana",
@@ -2904,7 +5705,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2962,7 +5763,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2979,7 +5780,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1317000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 26,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3008,7 +5809,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3040,6 +5841,75 @@
     },
     "kind": "building",
     "last_24m": null,
+    "named": true,
+    "nearby_buildings": [
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Condomínio Reserva Demonstrativa",
+          "path": "/condominio/sao-paulo/vila-mariana/condominio-reserva-demonstrativa",
+          "slug": "condominio-reserva-demonstrativa"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 8,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 120
+      },
+      {
+        "construction_year": 1998,
+        "place": {
+          "in_name": null,
+          "name": "Edifício Torre Exemplo",
+          "path": "/condominio/sao-paulo/vila-mariana/edificio-torre-exemplo",
+          "slug": "edificio-torre-exemplo"
+        },
+        "stats": {
+          "financed_pct": null,
+          "last_sale_year": 2026,
+          "median_built_area_m2": null,
+          "median_construction_year": null,
+          "median_financed_pct": null,
+          "median_price_m2_cents": null,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": null,
+          "p25_built_area_m2": null,
+          "p25_price_m2_cents": null,
+          "p75_built_area_m2": null,
+          "p75_price_m2_cents": null,
+          "priced": false,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 6,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": null,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Rua das Acacias Ficticias",
+        "street_number": 300
+      }
+    ],
     "neighborhood": {
       "in_name": "na Vila Mariana",
       "name": "Vila Mariana",
@@ -3069,7 +5939,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3102,7 +5972,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3119,7 +5989,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3144,7 +6014,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3189,7 +6059,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 6,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -3197,6 +6067,75 @@
       "window_end": "2026-08-31",
       "window_start": "2024-09-01"
     },
+    "named": true,
+    "nearby_buildings": [
+      {
+        "construction_year": 2005,
+        "place": {
+          "in_name": null,
+          "name": "Edifício na Avenida dos Ipes Ficticios, 200",
+          "path": "/condominio/sao-paulo/vila-mariana/edificio-na-avenida-dos-ipes-ficticios-200",
+          "slug": "edificio-na-avenida-dos-ipes-ficticios-200"
+        },
+        "stats": {
+          "financed_pct": 46,
+          "last_sale_year": 2026,
+          "median_built_area_m2": 68,
+          "median_construction_year": 2005,
+          "median_financed_pct": 70,
+          "median_price_m2_cents": 1181000,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": 85400000,
+          "p25_built_area_m2": 62,
+          "p25_price_m2_cents": 1134000,
+          "p75_built_area_m2": 90,
+          "p75_price_m2_cents": 1317000,
+          "priced": true,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 26,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": 1,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Avenida dos Ipes Ficticios",
+        "street_number": 200
+      },
+      {
+        "construction_year": 2012,
+        "place": {
+          "in_name": null,
+          "name": "Condomínio Jardim Exemplo",
+          "path": "/condominio/sao-paulo/vila-mariana/condominio-jardim-exemplo",
+          "slug": "condominio-jardim-exemplo"
+        },
+        "stats": {
+          "financed_pct": 79,
+          "last_sale_year": 2026,
+          "median_built_area_m2": 68,
+          "median_construction_year": 2012,
+          "median_financed_pct": 70,
+          "median_price_m2_cents": 1179000,
+          "median_price_m2_change_12m_pct": null,
+          "median_value_cents": 78800000,
+          "p25_built_area_m2": 64,
+          "p25_price_m2_cents": 1048000,
+          "p75_built_area_m2": 75,
+          "p75_price_m2_cents": 1237000,
+          "priced": true,
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "sales": 14,
+          "sales_change_12m_pct": null,
+          "top_financing_type_code": 1,
+          "window": "all",
+          "window_end": "2026-08-31",
+          "window_start": null
+        },
+        "street_name": "Avenida dos Ipes Ficticios",
+        "street_number": 45
+      }
+    ],
     "neighborhood": {
       "in_name": "na Vila Mariana",
       "name": "Vila Mariana",
@@ -3226,7 +6165,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -3284,7 +6223,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -3301,7 +6240,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 6,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -3330,7 +6269,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3421,7 +6360,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3450,7 +6389,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3483,7 +6422,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3503,7 +6442,7 @@
     },
     "gate": {
       "indexable": true,
-      "min_sales": 10,
+      "min_sales": 5,
       "passes": true,
       "window": "last_36m"
     },
@@ -3522,7 +6461,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3601,7 +6540,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1271000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3614,7 +6553,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -3631,7 +6570,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3670,7 +6609,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -3703,7 +6642,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -3723,7 +6662,7 @@
     },
     "gate": {
       "indexable": true,
-      "min_sales": 10,
+      "min_sales": 5,
       "passes": true,
       "window": "last_36m"
     },
@@ -3742,7 +6681,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3821,7 +6760,7 @@
           "p75_built_area_m2": 86,
           "p75_price_m2_cents": 1267000,
           "priced": true,
-          "refreshed_at": "2026-11-21T12:32:18.682634Z",
+          "refreshed_at": "2026-11-27T11:56:01.170324Z",
           "sales": 42,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3834,7 +6773,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-21T12:32:18.710654Z",
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -3851,7 +6790,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-21T12:32:18.682634Z",
+      "refreshed_at": "2026-11-27T11:56:01.170324Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -3865,5 +6804,301 @@
       "path": "/rua/sao-paulo/vila-mariana/rua-das-acacias-ficticias",
       "slug": "rua-das-acacias-ficticias"
     }
+  },
+  "sao-paulo/vila-mascote": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Mascote",
+      "name": "Vila Mascote",
+      "path": "/preco-m2/sao-paulo/vila-mascote",
+      "slug": "vila-mascote"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-mascote/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Mascote",
+      "name": "Vila Mascote",
+      "path": "/preco-m2/sao-paulo/vila-mascote",
+      "slug": "vila-mascote"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-matilde": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Matilde",
+      "name": "Vila Matilde",
+      "path": "/preco-m2/sao-paulo/vila-matilde",
+      "slug": "vila-matilde"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-matilde/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Matilde",
+      "name": "Vila Matilde",
+      "path": "/preco-m2/sao-paulo/vila-matilde",
+      "slug": "vila-matilde"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-olimpia": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Olímpia",
+      "name": "Vila Olímpia",
+      "path": "/preco-m2/sao-paulo/vila-olimpia",
+      "slug": "vila-olimpia"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-olimpia/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Olímpia",
+      "name": "Vila Olímpia",
+      "path": "/preco-m2/sao-paulo/vila-olimpia",
+      "slug": "vila-olimpia"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
+  },
+  "sao-paulo/vila-prudente": {
+    "area_bands": [],
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "neighborhood",
+    "monthly": [],
+    "neighborhood": {
+      "in_name": "na Vila Prudente",
+      "name": "Vila Prudente",
+      "path": "/preco-m2/sao-paulo/vila-prudente",
+      "slug": "vila-prudente"
+    },
+    "neighbors": [],
+    "price_m2_change_5y_pct": null,
+    "sales_12m": 0,
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "stats": null,
+    "top_buildings": [],
+    "top_streets": []
+  },
+  "sao-paulo/vila-prudente/financing": {
+    "annual_rate_bps": 1150,
+    "city": {
+      "in_name": null,
+      "name": "São Paulo",
+      "path": "/preco-m2/sao-paulo",
+      "slug": "sao-paulo"
+    },
+    "down_payment_pct": 20,
+    "financed_by_year": [],
+    "financing": null,
+    "gate": {
+      "indexable": false,
+      "min_sales": 30,
+      "passes": false,
+      "window": "last_12m"
+    },
+    "kind": "financing",
+    "max_income_commitment_pct": 30,
+    "median_value_cents": null,
+    "min_down_payment_pct": 20,
+    "neighborhood": {
+      "in_name": "na Vila Prudente",
+      "name": "Vila Prudente",
+      "path": "/preco-m2/sao-paulo/vila-prudente",
+      "slug": "vila-prudente"
+    },
+    "neighbors": [],
+    "property_kind": "all",
+    "simulations": [],
+    "source": {
+      "data_through": "2026-09-01",
+      "is_demo": true,
+      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "window_end": "2026-08-31"
+    },
+    "term_months": 360
   }
 }

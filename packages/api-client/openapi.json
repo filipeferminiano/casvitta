@@ -11628,6 +11628,11 @@
           "building": {
             "$ref": "#/components/schemas/PlaceRef"
           },
+          "named": {
+            "type": "boolean",
+            "title": "Named",
+            "default": false
+          },
           "street_number": {
             "type": "integer",
             "title": "Street Number"
@@ -11706,6 +11711,14 @@
             },
             "type": "array",
             "title": "Other Buildings"
+          },
+          "nearby_buildings": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingRow"
+            },
+            "type": "array",
+            "title": "Nearby Buildings",
+            "default": []
           }
         },
         "type": "object",

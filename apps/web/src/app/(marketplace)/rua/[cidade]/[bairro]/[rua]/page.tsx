@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { getStreet, isRedirect } from '@/lib/data/market';
 import { marketMetadata } from '@/lib/market-metadata';
 import { StreetScreen } from '@/screens/market/StreetScreen';
+import { streetSummary } from '@/screens/market/summaries';
 
 export const revalidate = 86400;
 
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return marketMetadata({
     title: t('metaTitle', { name, neighborhood }),
     description:
-      page.last_12m && page.last_12m.sales > 0
+      streetSummary(page, t) ||
+      (page.last_12m && page.last_12m.sales > 0
         ? t('lead12', { sales: page.last_12m.sales, buildings: page.buildings.length })
-        : t('lead36', { sales: page.sales_36m }),
+        : t('lead36', { sales: page.sales_36m })),
     path: page.street.path,
     indexable: page.gate.indexable,
   });
