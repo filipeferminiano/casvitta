@@ -4905,6 +4905,10 @@ export interface components {
             sfh_rate_bps: number;
             /** Sfh Limit Cents */
             sfh_limit_cents: number | null;
+            /** Sfh Property Limit Cents */
+            sfh_property_limit_cents?: number | null;
+            /** Exemption Limit Cents */
+            exemption_limit_cents?: number | null;
             /** Effective From */
             effective_from: string;
             /** Reviewed */

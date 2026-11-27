@@ -229,6 +229,10 @@ class Settings(BaseSettings):
     itbi_sp_rate_bps: int = 300
     itbi_sp_sfh_rate_bps: int = 50
     itbi_sp_sfh_limit_cents: int | None = None
+    # Above this property value the SFH reduced rate does not apply (all at the general rate).
+    itbi_sp_sfh_property_limit_cents: int | None = None
+    # First residential acquisition up to this value is exempt (Lei 13.402/2002); shown in the copy.
+    itbi_sp_exemption_limit_cents: int | None = None
     itbi_sp_rules_effective_from: str = "2026-01-01"
     itbi_sp_rules_reviewed: bool = False
     # Registration (cartório) costs shown as an estimate range; hidden while unset.

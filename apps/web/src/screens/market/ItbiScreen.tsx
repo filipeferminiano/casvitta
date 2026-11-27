@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import type { ItbiNeighborhoodRow, ItbiPage } from '@/lib/data/market';
 import { formatBRL } from '@/lib/format';
+import { computeItbi } from '@/lib/itbi';
 
 import { AlertForm } from './AlertForm';
 import { ItbiCalculator } from './ItbiCalculator';
@@ -11,9 +12,35 @@ import { JsonLd, breadcrumbList, webApplication } from './MarketJsonLd';
 import { MarketSimulator } from './MarketSimulator';
 import { ContinueLinks, MarketBreadcrumbs, SourceLine, linkClass, pageClass } from './MarketParts';
 
-export const PREFEITURA_ITBI_URL =
-  'https://www.prefeitura.sp.gov.br/cidade/secretarias/fazenda/servicos/itbi/';
-const QUESTIONS = ['who', 'when', 'base', 'financing', 'guide'] as const;
+export const PREFEITURA_ITBI_URL = 'https://prefeitura.sp.gov.br/web/fazenda/servicos/itbi/';
+/** Official sources of the rules on this page (checked 27/11/2026; see SEO_CHANGES.md). */
+const SOURCES = [
+  ['law', 'https://legislacao.prefeitura.sp.gov.br/leis/lei-11154-de-30-de-dezembro-de-1991'],
+  ['calculation', 'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2513'],
+  ['exemptions', 'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2517'],
+  ['deadlines', 'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/2519'],
+  ['faq', 'https://prefeitura.sp.gov.br/web/fazenda/w/servicos/itbi/6278'],
+  ['vvr', 'https://itbi.prefeitura.sp.gov.br/valorreferencia/tvm/frm_tvm_consulta_valor.aspx'],
+  ['guide', 'https://itbi.prefeitura.sp.gov.br/emissaodamsp/#/?tipo=SQL'],
+  [
+    'stj',
+    'https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1113&cod_tema_final=1113',
+  ],
+] as const;
+const RULES_CHECKED = '27/11/2026';
+/** Ordered by the searches they answer: aliquota, como calcular, base, financiamento… */
+const QUESTIONS = [
+  'rate',
+  'howTo',
+  'base',
+  'financing',
+  'exemption',
+  'who',
+  'when',
+  'late',
+  'guide',
+] as const;
+const EXAMPLE_PRICE = 50_000_000;
 const pct = (bps: number) =>
   (bps / 100).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
@@ -30,7 +57,24 @@ export async function ItbiScreen({ page }: { page: ItbiPage }) {
   const city = { slug: page.city.slug, name: page.city.name, path: `/preco-m2/${page.city.slug}` };
   const crumbs = [city, self];
   const rows = [...(page.city_row ? [page.city_row] : []), ...page.neighborhoods];
-  const values = { rate: pct(rules.rate_bps), sfhRate: pct(rules.sfh_rate_bps) };
+  const year = rules.effective_from.slice(0, 4);
+  const cash = computeItbi(rules, { priceCents: EXAMPLE_PRICE });
+  const limits = rules.sfh_limit_cents != null && rules.sfh_property_limit_cents != null;
+  const values = {
+    rate: pct(rules.rate_bps),
+    sfhRate: pct(rules.sfh_rate_bps),
+    year,
+    limits: limits ? 'set' : 'unset',
+    sfhCap: rules.sfh_limit_cents != null ? formatBRL(rules.sfh_limit_cents) : '',
+    propertyLimit:
+      rules.sfh_property_limit_cents != null ? formatBRL(rules.sfh_property_limit_cents) : '',
+    exemption: rules.exemption_limit_cents != null ? 'set' : 'unset',
+    exemptionLimit:
+      rules.exemption_limit_cents != null ? formatBRL(rules.exemption_limit_cents) : '',
+    examplePrice: formatBRL(EXAMPLE_PRICE),
+    exampleTax: formatBRL(cash?.totalCents ?? 0),
+  };
+  const examples = itbiExamples(rules);
 
   return (
     <div className={pageClass}>
@@ -133,6 +177,41 @@ export async function ItbiScreen({ page }: { page: ItbiPage }) {
         </section>
       ) : null}
 
+      <section aria-labelledby="exemplos" className="flex flex-col gap-3">
+        <h2 id="exemplos" className="type-title">
+          {t('examples.title')}
+        </h2>
+        <DataTable<ItbiExample>
+          caption={t('examples.caption')}
+          rows={examples}
+          rowKey={(row) => row.key}
+          columns={[
+            {
+              key: 'case',
+              header: t('examples.case'),
+              cell: (row) =>
+                t(`examples.${row.key}`, {
+                  price: formatBRL(row.priceCents),
+                  financed: formatBRL(row.financedCents ?? 0),
+                }),
+            },
+            {
+              key: 'base',
+              header: t('examples.base'),
+              numeric: true,
+              cell: (row) => formatBRL(row.baseCents),
+            },
+            {
+              key: 'itbi',
+              header: t('examples.itbi'),
+              numeric: true,
+              cell: (row) => <strong>{formatBRL(row.totalCents)}</strong>,
+            },
+          ]}
+        />
+        {review ? <span className="type-caption">{review}</span> : null}
+      </section>
+
       <MarketSimulator
         medianValueCents={page.city_row?.median_value_cents}
         where={tMarket('simulator.inCity', { city: page.city.name })}
@@ -152,6 +231,26 @@ export async function ItbiScreen({ page }: { page: ItbiPage }) {
         <a href={PREFEITURA_ITBI_URL} className={linkClass} rel="noopener">
           {t('official')}
         </a>
+      </section>
+
+      <section aria-labelledby="fontes" className="flex max-w-[65ch] flex-col gap-2">
+        <h2 id="fontes" className="type-title">
+          {t('sources.title')}
+        </h2>
+        <ul className="flex flex-col gap-1">
+          {SOURCES.map(([key, href]) => (
+            <li key={key}>
+              <a
+                href={href}
+                className={`${linkClass} inline-flex min-h-11 items-center`}
+                rel="noopener"
+              >
+                {t(`sources.${key}`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="type-caption">{t('sources.checked', { date: RULES_CHECKED })}</p>
       </section>
 
       <section aria-label={tMarket('alert.itbi.title')} className="max-w-xl">
@@ -175,4 +274,40 @@ export async function ItbiScreen({ page }: { page: ItbiPage }) {
       />
     </div>
   );
+}
+
+type ItbiExample = {
+  key: 'cash' | 'sfh' | 'above';
+  priceCents: number;
+  financedCents: number | null;
+  baseCents: number;
+  totalCents: number;
+};
+
+/**
+ * Worked examples computed with the same function as the calculator, so they follow the
+ * configured rules. "Above the SFH limit" only when that limit is configured.
+ */
+export function itbiExamples(rules: ItbiPage['rules']): ItbiExample[] {
+  const cases: { key: ItbiExample['key']; price: number; financed: number | null }[] = [
+    { key: 'cash', price: EXAMPLE_PRICE, financed: null },
+    { key: 'sfh', price: 70_000_000, financed: 40_000_000 },
+  ];
+  if (rules.sfh_property_limit_cents != null) {
+    cases.push({ key: 'above', price: 90_000_000, financed: 50_000_000 });
+  }
+  return cases.flatMap(({ key, price, financed }) => {
+    const result = computeItbi(rules, { priceCents: price, financedCents: financed, sfh: true });
+    return result
+      ? [
+          {
+            key,
+            priceCents: price,
+            financedCents: financed,
+            baseCents: result.baseCents,
+            totalCents: result.totalCents,
+          },
+        ]
+      : [];
+  });
 }

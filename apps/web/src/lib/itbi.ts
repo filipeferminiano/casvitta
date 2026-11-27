@@ -6,6 +6,8 @@ export type ItbiRules = {
   rate_bps: number;
   sfh_rate_bps: number;
   sfh_limit_cents: number | null;
+  /** Above this property value the reduced rate does not apply. */
+  sfh_property_limit_cents?: number | null;
 };
 
 export type ItbiPart = {
@@ -39,7 +41,9 @@ export function computeItbi(
   const base = Math.max(input.priceCents, venal);
   const parts: ItbiPart[] = [];
   let reduced = 0;
-  if (input.sfh && input.financedCents) {
+  const withinLimit =
+    rules.sfh_property_limit_cents == null || base <= rules.sfh_property_limit_cents;
+  if (input.sfh && input.financedCents && withinLimit) {
     reduced = Math.min(input.financedCents, base);
     if (rules.sfh_limit_cents != null) reduced = Math.min(reduced, rules.sfh_limit_cents);
     parts.push({

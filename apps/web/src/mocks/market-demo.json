@@ -62,7 +62,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -116,7 +116,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -131,7 +131,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -148,7 +148,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 96,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -214,7 +214,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -230,7 +230,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -274,7 +274,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -320,7 +320,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -353,7 +353,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -393,7 +393,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -433,7 +433,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -467,7 +467,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -507,7 +507,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -541,7 +541,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -581,7 +581,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -615,7 +615,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -655,7 +655,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -689,7 +689,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -729,7 +729,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -763,7 +763,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -803,7 +803,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -837,7 +837,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -877,7 +877,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -911,7 +911,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -951,7 +951,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1002,7 +1002,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -1018,7 +1018,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1058,7 +1058,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1092,7 +1092,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1132,7 +1132,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1166,7 +1166,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1206,7 +1206,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1240,7 +1240,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1280,7 +1280,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1314,7 +1314,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1354,7 +1354,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1388,7 +1388,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1428,7 +1428,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1462,7 +1462,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1502,7 +1502,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1559,7 +1559,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1599,7 +1599,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1633,7 +1633,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1673,7 +1673,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1707,7 +1707,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1747,7 +1747,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1851,17 +1851,19 @@
     ],
     "rules": {
       "effective_from": "2026-01-01",
+      "exemption_limit_cents": null,
       "rate_bps": 300,
       "registry_high_cents": null,
       "registry_low_cents": null,
       "reviewed": false,
       "sfh_limit_cents": null,
+      "sfh_property_limit_cents": null,
       "sfh_rate_bps": 50
     },
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     }
   },
@@ -1894,7 +1896,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -1934,7 +1936,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -1968,7 +1970,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2008,7 +2010,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2042,7 +2044,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2082,7 +2084,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2116,7 +2118,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2156,7 +2158,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2190,7 +2192,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2230,7 +2232,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2264,7 +2266,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -2304,7 +2306,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2445,7 +2447,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2461,7 +2463,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2478,7 +2480,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2509,7 +2511,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2543,7 +2545,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2595,7 +2597,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2658,7 +2660,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2675,7 +2677,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2704,7 +2706,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2784,7 +2786,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -2813,7 +2815,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -2852,7 +2854,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2913,7 +2915,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -2930,7 +2932,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1253000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 36,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -2974,7 +2976,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3014,7 +3016,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3048,7 +3050,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3088,7 +3090,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3122,7 +3124,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3162,7 +3164,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3196,7 +3198,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3236,7 +3238,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3270,7 +3272,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3310,7 +3312,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3344,7 +3346,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3384,7 +3386,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3418,7 +3420,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3458,7 +3460,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3492,7 +3494,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3532,7 +3534,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3566,7 +3568,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3606,7 +3608,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3679,7 +3681,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -3695,7 +3697,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3735,7 +3737,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3743,15 +3745,15 @@
   "sao-paulo/sitemaps/avaliacao": {
     "entries": [
       {
-        "last_modified": "2026-11-27T11:56:01.198924Z",
+        "last_modified": "2026-11-27T11:59:45.237573Z",
         "path": "/quanto-vale-meu-imovel"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/quanto-vale-meu-imovel/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/quanto-vale-meu-imovel/sao-paulo/vila-mariana"
       }
     ],
@@ -3760,15 +3762,15 @@
   "sao-paulo/sitemaps/bairros": {
     "entries": [
       {
-        "last_modified": "2026-11-27T11:56:01.198924Z",
+        "last_modified": "2026-11-27T11:59:45.237573Z",
         "path": "/preco-m2/sao-paulo"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/preco-m2/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/preco-m2/sao-paulo/vila-mariana"
       }
     ],
@@ -3777,23 +3779,23 @@
   "sao-paulo/sitemaps/condominios": {
     "entries": [
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/condominio/sao-paulo/moema/condominio-moema-exemplo"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/condominio/sao-paulo/vila-mariana/condominio-jardim-exemplo"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/condominio/sao-paulo/vila-mariana/condominio-reserva-demonstrativa"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/condominio/sao-paulo/vila-mariana/edificio-na-avenida-dos-ipes-ficticios-200"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/condominio/sao-paulo/vila-mariana/edificio-torre-exemplo"
       }
     ],
@@ -3802,11 +3804,11 @@
   "sao-paulo/sitemaps/financiamento": {
     "entries": [
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/financiamento/sao-paulo/moema"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/financiamento/sao-paulo/vila-mariana"
       }
     ],
@@ -3823,15 +3825,15 @@
   "sao-paulo/sitemaps/ruas": {
     "entries": [
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/rua/sao-paulo/moema/alameda-das-palmeiras-ficticias"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/rua/sao-paulo/vila-mariana/avenida-dos-ipes-ficticios"
       },
       {
-        "last_modified": "2026-11-27T11:56:01.170324Z",
+        "last_modified": "2026-11-27T11:59:45.210445Z",
         "path": "/rua/sao-paulo/vila-mariana/rua-das-acacias-ficticias"
       }
     ],
@@ -3866,7 +3868,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3906,7 +3908,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -3940,7 +3942,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -3980,7 +3982,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4014,7 +4016,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4054,7 +4056,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4088,7 +4090,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4128,7 +4130,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4179,7 +4181,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -4222,7 +4224,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1270000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 56,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -4238,7 +4240,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4278,7 +4280,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4312,7 +4314,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4352,7 +4354,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4386,7 +4388,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4426,7 +4428,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4460,7 +4462,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4500,7 +4502,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4534,7 +4536,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4574,7 +4576,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4608,7 +4610,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -4648,7 +4650,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -4783,7 +4785,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1253000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 36,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -4821,7 +4823,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -4838,7 +4840,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1270000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 56,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -4869,7 +4871,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -4902,7 +4904,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -4935,7 +4937,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -4968,7 +4970,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5002,7 +5004,7 @@
           "p75_built_area_m2": 86,
           "p75_price_m2_cents": 1267000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 42,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5032,7 +5034,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1271000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5084,7 +5086,7 @@
       "p75_built_area_m2": 75,
       "p75_price_m2_cents": 1237000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5116,7 +5118,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5149,7 +5151,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5190,7 +5192,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5248,7 +5250,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -5265,7 +5267,7 @@
       "p75_built_area_m2": 75,
       "p75_price_m2_cents": 1237000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5294,7 +5296,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5339,7 +5341,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 8,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -5371,7 +5373,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5404,7 +5406,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5445,7 +5447,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5503,7 +5505,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -5520,7 +5522,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 8,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -5549,7 +5551,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5599,7 +5601,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1317000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 26,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5631,7 +5633,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5664,7 +5666,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5705,7 +5707,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5763,7 +5765,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -5780,7 +5782,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1317000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 26,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5809,7 +5811,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -5865,7 +5867,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5898,7 +5900,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -5939,7 +5941,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5972,7 +5974,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -5989,7 +5991,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -6014,7 +6016,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6059,7 +6061,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 6,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -6091,7 +6093,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6124,7 +6126,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6165,7 +6167,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -6223,7 +6225,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -6240,7 +6242,7 @@
       "p75_built_area_m2": null,
       "p75_price_m2_cents": null,
       "priced": false,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 6,
       "sales_change_12m_pct": null,
       "top_financing_type_code": null,
@@ -6269,7 +6271,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6360,7 +6362,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -6389,7 +6391,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1317000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 26,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6422,7 +6424,7 @@
           "p75_built_area_m2": 75,
           "p75_price_m2_cents": 1237000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6461,7 +6463,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6540,7 +6542,7 @@
           "p75_built_area_m2": 90,
           "p75_price_m2_cents": 1271000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 14,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6553,7 +6555,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -6570,7 +6572,7 @@
       "p75_built_area_m2": 86,
       "p75_price_m2_cents": 1267000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 42,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6609,7 +6611,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 8,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -6642,7 +6644,7 @@
           "p75_built_area_m2": null,
           "p75_price_m2_cents": null,
           "priced": false,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 6,
           "sales_change_12m_pct": null,
           "top_financing_type_code": null,
@@ -6681,7 +6683,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6760,7 +6762,7 @@
           "p75_built_area_m2": 86,
           "p75_price_m2_cents": 1267000,
           "priced": true,
-          "refreshed_at": "2026-11-27T11:56:01.170324Z",
+          "refreshed_at": "2026-11-27T11:59:45.210445Z",
           "sales": 42,
           "sales_change_12m_pct": null,
           "top_financing_type_code": 1,
@@ -6773,7 +6775,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": {
@@ -6790,7 +6792,7 @@
       "p75_built_area_m2": 90,
       "p75_price_m2_cents": 1271000,
       "priced": true,
-      "refreshed_at": "2026-11-27T11:56:01.170324Z",
+      "refreshed_at": "2026-11-27T11:59:45.210445Z",
       "sales": 14,
       "sales_change_12m_pct": null,
       "top_financing_type_code": 1,
@@ -6834,7 +6836,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -6874,7 +6876,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -6908,7 +6910,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -6948,7 +6950,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -6982,7 +6984,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -7022,7 +7024,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
@@ -7056,7 +7058,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "stats": null,
@@ -7096,7 +7098,7 @@
     "source": {
       "data_through": "2026-09-01",
       "is_demo": true,
-      "refreshed_at": "2026-11-27T11:56:01.198924Z",
+      "refreshed_at": "2026-11-27T11:59:45.237573Z",
       "window_end": "2026-08-31"
     },
     "term_months": 360
