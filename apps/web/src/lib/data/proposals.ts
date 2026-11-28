@@ -6,6 +6,7 @@ import { now } from '@/mocks/clock';
 import { withScreenState } from './screen-state';
 import { db, mutate } from './store';
 import { byId, leadView, type LeadView } from './views';
+import { track } from '@/lib/analytics';
 
 export type ProposalView = Proposal & {
   lead: LeadView;
@@ -53,6 +54,7 @@ export function listPropertiesWithProposals(): Promise<PropertyProposals[]> {
 
 /** Sends the side-by-side comparison to the owner (WhatsApp/email in Milestone 1). */
 export async function sendComparison(propertyId: string): Promise<void> {
+  track({ name: 'proposal_comparison_sent' });
   mutate((data) => {
     data.comparisonsSent[propertyId] = now().toISOString();
   });

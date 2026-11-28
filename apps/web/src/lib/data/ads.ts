@@ -15,6 +15,7 @@ import { now } from '@/mocks/clock';
 import { withScreenState } from './screen-state';
 import { DEFAULT_AD_DRAFT, db, mutate, newId } from './store';
 import { byId, leadView, type LeadView } from './views';
+import { track } from '@/lib/analytics';
 
 export const MIN_DAILY_BUDGET_CENTS = Number(
   process.env.NEXT_PUBLIC_MIN_DAILY_BUDGET_CENTS ?? 2_000,
@@ -68,6 +69,7 @@ export function getDraftCreative(): Promise<{
 
 /** "Gerar outra versão": the fake generator cycles through the fixture variants. */
 export async function regenerateCreative(): Promise<void> {
+  track({ name: 'ad_regenerated', item_id: db().adDraft.propertyId ?? '' });
   mutate((data) => {
     const count = data.creatives.filter((c) => c.propertyId === data.adDraft.propertyId).length;
     data.adDraft.creativeVariant = (data.adDraft.creativeVariant % Math.max(count, 1)) + 1;

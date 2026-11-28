@@ -1,4 +1,4 @@
-# Analytics (Google Tag Manager → GA4)
+# Analytics (Google Tag Manager → GA4, and PostHog)
 
 The web app loads the GTM container `NEXT_PUBLIC_GTM_ID` (default `GTM-KT3NQN2G`) on every host:
 marketplace, Broker OS (`app.`) and landing pages (`{slug}.`). The code only pushes events to
@@ -48,8 +48,63 @@ marketplace, Broker OS (`app.`) and landing pages (`{slug}.`). The code only pus
 | `bank_alert_click` | "Avise-me de imóveis parecidos" on a Caixa property (the form itself sends `generate_lead`, `lead_type: auction`) | `item_id`, `location` |
 | `open_bank_listings` | "Imóveis da CAIXA" tab in search, or "Ver todos" in the neighborhood module | `location` (`search_tab`/`neighborhood_module`) |
 
+| `property_created` | Broker creates a property (Imóveis) | `property_kind`, `transaction` |
+| `listing_published` | A property goes live on a channel | `channel` |
+| `ad_regenerated` | "Gerar outra versão" on the AI ad | `item_id` |
+| `lead_stage_changed` | Lead moved on the Kanban (drag or menu) | `from_stage`, `to_stage` |
+| `ai_handoff_taken` | Broker takes over a conversation from the AI | — |
+| `ai_handed_back` | Broker hands a conversation back to the AI | — |
+| `message_sent` | Broker sends a message | `from_ai_draft` |
+| `appointment_confirmed` | A visit is confirmed in a free slot | `booked_by_ai` |
+| `proposal_comparison_sent` | Side-by-side proposals sent to the owner | — |
+| `begin_checkout` | Paid plan → Stripe Checkout (before the redirect) | `plan` |
+| `plan_request` | Paid plan requested while billing is off | `plan` |
+| `add_on_request` | Add-on requested while billing is off | `add_on` |
+| `add_on_changed` | Add-on quantity changed on the subscription | `add_on`, `quantity` |
+| `plan_downgrade` | Back to Grátis | — |
+
+Broker OS events are sent from the data functions in `apps/web/src/lib/data/` (one place per
+action), so every screen that performs the action is covered. They are for PostHog: they also
+reach the dataLayer, but GA4 ignores them until they are added to the trigger regex below.
+
 Server components track clicks declaratively: `data-track="event_name"` plus `data-track-*`
 attributes (`data-track-item-id="x"` becomes param `item_id`).
+
+## PostHog
+
+Every `track()` call also goes to PostHog with the same name and params (`page_view` becomes
+PostHog's `$pageview`, with `$current_url`). Code: `apps/web/src/lib/posthog.ts`; nothing else
+calls the SDK.
+
+- **Key:** `NEXT_PUBLIC_POSTHOG_KEY` (public `phc_…`, US Cloud project). Empty disables PostHog;
+  CI, e2e and `make` e2e builds leave it empty. Production: `make deploy-web POSTHOG_KEY=phc_…`.
+- **Ad blockers:** the browser sends to `/ingest/*` on our own host; `next.config.ts` rewrites it to
+  `us.i.posthog.com` (and `/ingest/static/*` to `us-assets.i.posthog.com`). `src/proxy.ts` skips
+  `/ingest/`. Next's trailing-slash redirect is off for that reason (`skipTrailingSlashRedirect`),
+  and `src/proxy.ts` does the 308 for page paths itself (`/comprar/` → `/comprar`).
+- **Loading:** the SDK is imported after first paint (`AnalyticsListener`); earlier events queue.
+- **Never tracked:** the backoffice host (`admin.*`), and staff "Ver como o cliente" sessions (all
+  capture and replay stop as soon as `/v1/me` says `viewing_as`).
+- **One visitor across hosts:** `cross_subdomain_cookie` keeps the anonymous id from
+  `casvitta.com.br` to `app.casvitta.com.br`, so the signup → first ad funnel connects. Brokers'
+  own custom domains are a separate visitor.
+- **People and accounts:** `person_profiles: 'identified_only'`. On the Broker OS
+  (`PostHogIdentify` in the app layout) the user is identified by `user.id` with `creci_status` and
+  `is_demo`, and grouped as `workspace` (`workspace.id`, `plan`, `is_demo`). Never names, emails or
+  phones. Sign-out calls `posthog.reset()`.
+- **Broker OS privacy:** pages show lead names, phones and WhatsApp messages, so on `app.*`
+  autocapture keeps no element text or attributes, session replay masks every text node
+  (`maskTextSelector: '*'`), and `title`/`$el_text` are dropped from every event. All hosts mask
+  form inputs in replay. Every event carries `site`.
+- **Project settings (PostHog UI, once):** billing limit US$ 0 on every product; authorized
+  domains `https://casvitta.com.br`, `https://*.casvitta.com.br`; session replay on; web
+  analytics on. Suggested insights: acquisition funnel (`$pageview` on marketplace →
+  `begin_signup` → `signup_step` → `sign_up` → `publish_ad`), activation per workspace
+  (`property_created` → `publish_ad` → `appointment_confirmed`), weekly active workspaces,
+  buyer funnel (`view_item` → `begin_visit_booking` → `book_visit`), `generate_lead` by
+  `lead_type`, and `begin_checkout`/`plan_request` by `plan`.
+- **LGPD:** PostHog (US) is a processor with international transfer; the privacy policy must say
+  so before the key goes to production.
 
 ## GTM container setup (one time, in tagmanager.google.com)
 

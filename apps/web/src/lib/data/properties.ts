@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tansta
 import { api } from '@/lib/api';
 
 import { CrmError } from './crm';
+import { track } from '@/lib/analytics';
 
 type S = components['schemas'];
 export type PropertyOut = S['PropertyOut'];
@@ -62,7 +63,9 @@ export function useMatchingContacts(id: string) {
 }
 
 export async function createProperty(body: PropertyIn) {
-  return check(await api.POST('/v1/properties', { body }));
+  const created = check(await api.POST('/v1/properties', { body }));
+  track({ name: 'property_created', property_kind: body.kind, transaction: body.transaction });
+  return created;
 }
 
 export async function updateProperty(id: string, body: PropertyPatch) {
@@ -87,11 +90,13 @@ export async function addPhoto(id: string, file: File) {
 }
 
 export async function publish(id: string, channel: ListingChannel) {
-  return check(
+  const listing = check(
     await api.PUT('/v1/properties/{property_id}/listings/{channel}', {
       params: { path: { property_id: id, channel } },
     }),
   );
+  track({ name: 'listing_published', channel });
+  return listing;
 }
 
 export async function unpublish(id: string, channel: ListingChannel) {

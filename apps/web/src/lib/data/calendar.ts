@@ -1,4 +1,5 @@
 import type { Appointment, AvailabilitySlot } from '@/domain/types';
+import { track } from '@/lib/analytics';
 import { now } from '@/mocks/clock';
 
 import { withScreenState } from './screen-state';
@@ -109,6 +110,7 @@ export async function setAiCanBook(enabled: boolean): Promise<void> {
 
 /** A lead picks a free slot: the visit is confirmed and the lead moves to "Visita marcada". */
 export async function bookSlot(slotId: string, leadId: string): Promise<string> {
+  track({ name: 'appointment_confirmed', booked_by_ai: true });
   return mutate((data) => {
     const slot = byId(data.slots, slotId);
     const lead = byId(data.leads, leadId);

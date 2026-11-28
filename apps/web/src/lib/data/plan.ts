@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 
 import { CrmError } from './crm';
+import { track, trackBeforeNavigation } from '@/lib/analytics';
 
 type S = components['schemas'];
 export type PlanUsage = S['PlanUsageOut'];
@@ -56,8 +57,9 @@ export function useCheckout() {
   return useMutation({
     mutationFn: async (plan: PaidPlan) =>
       check(await api.POST('/v1/me/plan/checkout', { body: { plan, source: 'plans_page' } })),
-    onSuccess: async (out) => {
+    onSuccess: async (out, plan) => {
       if (out.result === 'checkout' && out.url) {
+        await trackBeforeNavigation({ name: 'begin_checkout', plan });
         window.location.assign(out.url);
         return;
       }
@@ -81,7 +83,10 @@ export function useRequestPlan() {
           },
         }),
       ),
-    onSuccess: invalidate,
+    onSuccess: async (_out, plan) => {
+      track({ name: 'plan_request', plan });
+      await invalidate();
+    },
   });
 }
 
@@ -104,7 +109,10 @@ export function useSetAddOn() {
   return useMutation({
     mutationFn: async (body: { key: string; quantity: number }) =>
       check(await api.PUT('/v1/me/plan/add-ons', { body })),
-    onSuccess: invalidate,
+    onSuccess: async (_out, body) => {
+      track({ name: 'add_on_changed', add_on: body.key, quantity: body.quantity });
+      await invalidate();
+    },
   });
 }
 
@@ -123,7 +131,10 @@ export function useRequestAddOn() {
           },
         }),
       ),
-    onSuccess: invalidate,
+    onSuccess: async (_out, key) => {
+      track({ name: 'add_on_request', add_on: key });
+      await invalidate();
+    },
   });
 }
 
@@ -132,7 +143,10 @@ export function useDowngrade() {
   const invalidate = useInvalidate();
   return useMutation({
     mutationFn: async () => check(await api.POST('/v1/me/plan/downgrade')),
-    onSuccess: invalidate,
+    onSuccess: async () => {
+      track({ name: 'plan_downgrade' });
+      await invalidate();
+    },
   });
 }
 
