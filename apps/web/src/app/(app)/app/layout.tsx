@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { BottomTabs } from '@/components/app-shell/BottomTabs';
+import { PostHogIdentify } from '@/components/app-shell/PostHogIdentify';
 import { SideNav } from '@/components/app-shell/SideNav';
 import { ViewingAsBanner } from '@/components/app-shell/ViewingAsBanner';
 
@@ -19,6 +20,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       >
         {t('common.skipToContent')}
       </a>
+      <PostHogIdentify />
       <SideNav />
       <div className="flex min-w-0 flex-1 flex-col">
         <ViewingAsBanner />
