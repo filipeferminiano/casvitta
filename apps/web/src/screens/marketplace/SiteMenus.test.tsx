@@ -9,6 +9,9 @@ import { buildMenus, type NavHood } from '@/lib/site-nav';
 
 import { DesktopMenus, MobileMenus } from './SiteMenus';
 
+const pathname = vi.hoisted(() => ({ current: '/' }));
+vi.mock('next/navigation', () => ({ usePathname: () => pathname.current }));
+
 // Radix NavigationMenu.Viewport measures its content; jsdom has no ResizeObserver.
 globalThis.ResizeObserver ??= class {
   observe() {}
@@ -79,5 +82,37 @@ describe('site menus', () => {
       'href',
       '/alugar?onde=Moema',
     );
+  });
+
+  it('shows "Viajar · Novo" as a link between Vender and Ferramentas when travel is on', () => {
+    wrap(<DesktopMenus menus={buildMenus(HOODS, { travel: true })} />);
+    const nav = screen.getByRole('navigation', { name: 'Navegação do site' });
+    const travel = within(nav).getByRole('link', { name: /Viajar/ });
+    expect(travel).toHaveAttribute('href', '/viajar');
+    expect(travel).toHaveTextContent('Novo');
+    expect(travel).not.toHaveAttribute('aria-current');
+    expect(travel.dataset).toMatchObject({
+      track: 'select_content',
+      trackContentType: 'nav',
+      trackItemId: 'viajar',
+      trackLocation: 'header',
+    });
+    const labels = within(nav)
+      .getAllByRole('button')
+      .map((b) => b.textContent);
+    expect(labels).toEqual(['Comprar', 'Alugar', 'Vender', 'Ferramentas', 'Para profissionais']);
+  });
+
+  it('hides "Viajar" until travel is on, and marks it current on travel pages', () => {
+    const off = wrap(<DesktopMenus menus={buildMenus(HOODS)} />);
+    expect(screen.queryByRole('link', { name: /Viajar/ })).toBeNull();
+    off.unmount();
+
+    pathname.current = '/viajar/rs/gramado';
+    wrap(<MobileMenus menus={buildMenus(HOODS, { travel: true })} onNavigate={() => {}} />);
+    const travel = screen.getByRole('link', { name: /Viajar/ });
+    expect(travel).toHaveAttribute('aria-current', 'page');
+    expect(travel.dataset.trackLocation).toBe('mobile_menu');
+    pathname.current = '/';
   });
 });

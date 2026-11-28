@@ -9,6 +9,7 @@ import {
   priceM2Path,
   search,
   TOOL_PATHS,
+  TRAVEL_PATH,
   valuationPath,
   type NavHood,
 } from '@/lib/site-nav';
@@ -17,7 +18,14 @@ type Item = { id: string; href: string; label: string; soon?: boolean };
 type Column = { key: string; id?: string; items: Item[] };
 
 /** /mapa-do-site (docs/mockups/navigation/site-map): every public page, by topic, from the data. */
-export async function SiteMapScreen({ hoods }: { hoods: NavHood[] }) {
+export async function SiteMapScreen({
+  hoods,
+  travel = false,
+}: {
+  hoods: NavHood[];
+  /** Casvitta Viagens, once it is live. */
+  travel?: boolean;
+}) {
   const t = await getTranslations('siteMap');
   const tl = await getTranslations('marketplace.menus.links');
   const tSoon = await getTranslations('marketplace.menus');
@@ -71,6 +79,20 @@ export async function SiteMapScreen({ hoods }: { hoods: NavHood[] }) {
         { key: 'valuationByHood', items: hoodItems((h) => valuationPath(h.slug)) },
       ],
     },
+    ...(travel
+      ? [
+          {
+            key: 'travel',
+            id: 'viajar',
+            columns: [
+              {
+                key: 'travel',
+                items: [{ id: 'travelHome', href: TRAVEL_PATH, label: t('links.travelHome') }],
+              },
+            ],
+          },
+        ]
+      : []),
     {
       key: 'tools',
       id: 'ferramentas',

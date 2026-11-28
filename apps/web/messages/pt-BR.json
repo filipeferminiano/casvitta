@@ -217,6 +217,7 @@
         "buy": "Comprar",
         "rent": "Alugar",
         "sell": "Vender",
+        "travel": "Viajar",
         "tools": "Ferramentas",
         "pros": "Para profissionais"
       },
@@ -277,7 +278,8 @@
           "houses": "Casas à venda {where}"
         },
         "prices": "Preços e limites dos planos"
-      }
+      },
+      "new": "Novo"
     }
   },
   "landing": {
@@ -4166,6 +4168,7 @@
       "buy": "Comprar",
       "rent": "Alugar",
       "sell": "Vender",
+      "travel": "Viajar",
       "tools": "Ferramentas e preços",
       "pros": "Para profissionais e Casvitta"
     },
@@ -4183,7 +4186,8 @@
       "brokers": "Corretores",
       "companies": "Empresas",
       "casvitta": "Casvitta",
-      "legal": "Legal"
+      "legal": "Legal",
+      "travel": "Casvitta Viagens"
     },
     "links": {
       "cityPriceM2": "São Paulo",
@@ -4192,7 +4196,8 @@
       "about": "Sobre",
       "contact": "Fale com a gente",
       "privacy": "Privacidade e LGPD",
-      "terms": "Termos de uso"
+      "terms": "Termos de uso",
+      "travelHome": "Casas, chalés e pousadas de anfitriões verificados"
     },
     "noData": "Os preços por bairro aparecem aqui assim que os dados da Prefeitura forem carregados.",
     "breadcrumbLabel": "Você está em"
@@ -5439,6 +5444,120 @@
       "label": "Quem vende",
       "brokers": "Anúncios de corretores",
       "caixa": "Imóveis da CAIXA"
+    }
+  },
+  "travel": {
+    "meta": {
+      "homeTitle": "Viajar: casas, chalés e pousadas de anfitriões verificados | Casvitta",
+      "homeDescription": "Hospedagens de anfitriões conferidos (documento, titularidade, CRECI ou Cadastur), com o preço inteiro na tela antes de combinar. Destinos, datas fortes e preços por mês."
+    },
+    "crumbs": {
+      "label": "Você está em",
+      "home": "Casvitta",
+      "travel": "Viajar"
+    },
+    "kinds": {
+      "praia": "praia",
+      "serra": "serra",
+      "campo": "campo",
+      "cidade": "cidade"
+    },
+    "regions": {
+      "sudeste": "Sudeste",
+      "sul": "Sul",
+      "nordeste": "Nordeste",
+      "centro_oeste_norte": "Centro-Oeste e Norte"
+    },
+    "search": {
+      "label": "Buscar hospedagem",
+      "tabs": {
+        "stay": "Hospedagem"
+      },
+      "destination": "Destino",
+      "destinationPlaceholder": "Cidade, praia ou região",
+      "checkin": "Entrada",
+      "checkout": "Saída",
+      "guests": "Hóspedes",
+      "guestsOption": "{count, plural, one {# hóspede} other {# hóspedes}}",
+      "submit": "Buscar hospedagem",
+      "shortcuts": "Atalhos:",
+      "shortcut": {
+        "peak": "{name}",
+        "peakYear": "{name} {year}",
+        "pet": "Aceita pet",
+        "beachfront": "Pé na areia"
+      },
+      "dateMissing": "Escolha as duas datas, ou nenhuma para ver tudo.",
+      "dateOrder": "A saída precisa ser depois da entrada. Escolha outra data de saída.",
+      "datePast": "Essa data já passou. Escolha uma entrada a partir de hoje.",
+      "destinationRequired": "Escolha um destino para buscar.",
+      "destinationUnknown": "Ainda não temos “{query}”. Escolha um destino da lista."
+    },
+    "home": {
+      "eyebrow": "Casvitta Viagens",
+      "title": "Viaje com quem é verificado.",
+      "lead": "Casas, chalés e pousadas de anfitriões conferidos. O preço inteiro aparece antes de você combinar, e o pedido vai direto ao anfitrião pelo WhatsApp.",
+      "trending": {
+        "title": "Destinos em alta",
+        "seeAll": "Ver destinos",
+        "place": "{name}, {state}",
+        "stays": "{count, plural, one {# hospedagem} other {# hospedagens}}",
+        "median": "diária mediana {price}",
+        "photo": "Foto"
+      },
+      "everything": {
+        "title": "Tudo para a viagem",
+        "stay": {
+          "title": "Hospedagem",
+          "text": "Anfitriões verificados e pousadas com Cadastur",
+          "cta": "Buscar hospedagem"
+        },
+        "invest": {
+          "title": "Investir em temporada",
+          "text": "Quanto rende um imóvel em cada destino",
+          "cta": "Ver destinos"
+        }
+      },
+      "tripTypes": {
+        "title": "Escolha pelo tipo de viagem",
+        "praia": "Praia",
+        "serra": "Serra e frio",
+        "campo": "Campo e ecoturismo",
+        "cidade": "Cidades",
+        "destinations": "{count, plural, one {# destino} other {# destinos}}"
+      },
+      "peaks": {
+        "title": "Datas fortes",
+        "lead": "Nas datas fortes os pacotes fecham semanas antes.",
+        "caption": "Datas fortes e quando acontecem",
+        "date": "Data",
+        "when": "Quando",
+        "free": "Hospedagens livres",
+        "range": "{start}–{end}"
+      },
+      "trust": {
+        "verified": {
+          "title": "Anfitrião verificado",
+          "text": "Documento, titularidade ou CRECI conferidos. Pousadas e hotéis com CNPJ e Cadastur."
+        },
+        "beforeDeposit": {
+          "title": "Antes de pagar qualquer sinal",
+          "text": "Confira o código CV- do anúncio e combine pelo WhatsApp que aparece aqui. O guia mostra como evitar golpes.",
+          "cta": "Ler o guia"
+        },
+        "fullPrice": {
+          "title": "Preço inteiro antes de combinar",
+          "text": "Diárias, limpeza e taxas na mesma tela. Taxa não informada aparece como “Não informado”."
+        }
+      },
+      "regions": {
+        "title": "Destinos por região"
+      },
+      "hosts": {
+        "title": "Tem casa, chalé ou pousada?",
+        "text": "Anuncie grátis para quem procura viajar com segurança.",
+        "cta": "Anunciar minha hospedagem"
+      }
     }
   }
 }

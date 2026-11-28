@@ -6,7 +6,7 @@ Mockups covered: `docs/mockups/travel/00`–`11` (all boards except `12-english-
 
 ## 0. Decisions needed before TR-A
 
-1. **Branch base.** `research/caixa-data` is ahead of `main` and has 82 uncommitted files (scrape import + migration `0032`). Travel migrations must chain after `0032`. Proposal: you commit/finish the scrape work on `research/caixa-data`, then I branch `feat/travel` from it (migrations `0033…`). Alternative: branch from `main` and renumber later (merge pain).
+1. **Branch base (decided 28/11/2026).** `feat/travel` starts from `release/caixa` (what runs in production) in its own worktree, so the uncommitted scrape work on `research/caixa-data` stays untouched. Travel migrations are numbered from `0040` and descend from `0031`; the scrape branch's `0032` also descends from `0031`, so whichever merges second adds an Alembic merge revision.
 2. **No payments in this milestone (owner, 28/11/2026).** Revenue is affiliate commissions only. Protected booking (TR-F checkout, Minha viagem, payouts, problems, reviews, server-side `purchase`/`refund`) and host featured packages (AF6) are **deferred**. No escrow port, no payment partner. The payment-partner research stays in `docs/research/travel-sources.md` for later.
 3. **Thresholds** (config, §5 below) — accept or change.
 
@@ -22,16 +22,16 @@ Mockups covered: `docs/mockups/travel/00`–`11` (all boards except `12-english-
   - `integrations/osm` — Overpass lookup at publish time, cached.
 - `integrations/whatsapp` stays as is (only the fake exists; no real adapter/inbound webhook yet — templates are sent through `send_template`; "SAIR" handling hooks into the inbound handler when the real adapter lands, tested through the fake).
 
-## 2. Migrations (Alembic, one per phase, after `0032`)
+## 2. Migrations (Alembic, one per phase, from `0040`)
 
 | Rev | Phase | Tables |
 |---|---|---|
-| 0033 | TR-A | `destinations`, `destination_regions`, `destination_events`, `peak_dates` (platform-level) |
-| 0034 | TR-B/C | `hosts` (workspace_id, kind), `host_documents` (kind, status, file ref private, checked_by/at, result JSON), `stays` (workspace_id, code `CV-…`, host_id, property_id NULL, destination/region, capacity…, `tourism_tax_cents` NULL, `booking_mode`, `condo_statement` + `condo_statement_at`, status, `is_demo`), `stay_rate_periods`, `calendar_blocks`, `ical_feeds`, `booking_requests` (+ `lead_id`, `conversation_id`, `hold_until`) |
-| 0035 | TR-D1 | `partners`, `partner_checklist_items`, `placements`, `placement_partners`, `ab_tests`, `ab_variants`, `partner_offer_cache`, `affiliate_clicks`, `staff_approvals` (generic two-person approval), `affiliate_switches` (global kill switch state) |
-| 0036 | TR-D3 | `affiliate_import_runs`, `affiliate_conversions`, `affiliate_manual_matches`, `affiliate_payouts`, `affiliate_month_close` |
-| 0037 | TR-D4 | `affiliate_link_checks`, `affiliate_price_api_metrics`, `affiliate_rule_audits`, `affiliate_page_hides`, `trip_reminders`, `trip_reminder_sends`, `reminder_templates` |
-| 0038 | TR-E | `destination_month_stats`, `destination_region_stats`, `destination_investment_estimates` |
+| 0040 | TR-A | `destinations`, `destination_regions`, `destination_events`, `peak_dates` (platform-level) |
+| 0041 | TR-B/C | `hosts` (workspace_id, kind), `host_documents` (kind, status, file ref private, checked_by/at, result JSON), `stays` (workspace_id, code `CV-…`, host_id, property_id NULL, destination/region, capacity…, `tourism_tax_cents` NULL, `booking_mode`, `condo_statement` + `condo_statement_at`, status, `is_demo`), `stay_rate_periods`, `calendar_blocks`, `ical_feeds`, `booking_requests` (+ `lead_id`, `conversation_id`, `hold_until`) |
+| 0042 | TR-D1 | `partners`, `partner_checklist_items`, `placements`, `placement_partners`, `ab_tests`, `ab_variants`, `partner_offer_cache`, `affiliate_clicks`, `staff_approvals` (generic two-person approval), `affiliate_switches` (global kill switch state) |
+| 0043 | TR-D3 | `affiliate_import_runs`, `affiliate_conversions`, `affiliate_manual_matches`, `affiliate_payouts`, `affiliate_month_close` |
+| 0044 | TR-D4 | `affiliate_link_checks`, `affiliate_price_api_metrics`, `affiliate_rule_audits`, `affiliate_page_hides`, `trip_reminders`, `trip_reminder_sends`, `reminder_templates` |
+| 0045 | TR-E | `destination_month_stats`, `destination_region_stats`, `destination_investment_estimates` |
 
 Tenant tables (`hosts`, `stays`, children, `booking_requests`, `bookings`…) carry `workspace_id` and go through the repository layer with tenant tests. `affiliate_*`, `partners`, `placements`, destinations and aggregates are platform-level (like `bank_listings`). No IP, no personal data in `affiliate_clicks`; GA `client_id` is stored only to send the server-side event.
 
@@ -132,7 +132,8 @@ Two-person approval: generic `staff_approvals` (action, payload, requested_by, a
 
 ## 10. Flags
 
-- `TRAVEL_PUBLIC` (API) + web live area `travel` — launch flag. When off, `/viajar*` shows a capture page (like `/leilao`) and "Viajar" stays out of the nav in production.
+- `TRAVEL_PUBLIC` (API) + web live area `travel` (`NEXT_PUBLIC_LIVE`, build time) — launch flags, switched on together. Without the live area "Viajar" is not in the nav; without `TRAVEL_PUBLIC` the API answers 404 and `/viajar*` is a 404 page (no capture page: there is no board for one). `TRAVEL_INCLUDE_DEMO` shows the demo content (dev/e2e only; refused in production).
+- Reference data (destinations, peak dates): `python -m app.domains.travel.reference`, idempotent, on every deploy.
 - `AFFILIATES_ENABLED` — master switch, separate from the admin kill switch, which is DB state.
 - `GA4_API_SECRET`, `GA4_MEASUREMENT_ID`.
 - Network tokens: `AWIN_API_TOKEN`, `CJ_API_TOKEN`, `IMPACT_*`, `TRAVELPAYOUTS_TOKEN`.

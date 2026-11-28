@@ -35,6 +35,20 @@ describe('site navigation model', () => {
     );
   });
 
+  it('adds "Viajar" (a link, not a dropdown) after Vender only when travel is on', () => {
+    expect(buildMenus(hoods, { travel: true }).map((m) => m.key)).toEqual([
+      'buy',
+      'rent',
+      'sell',
+      'travel',
+      'tools',
+      'pros',
+    ]);
+    const travel = buildMenus(hoods, { travel: true }).find((m) => m.key === 'travel')!;
+    expect(travel).toMatchObject({ href: '/viajar', badge: 'new', sections: [] });
+    expect(buildMenus(hoods, { travel: false }).some((m) => m.key === 'travel')).toBe(false);
+  });
+
   it('keeps the tools but drops neighborhood lists when there is no data', () => {
     const menus = buildMenus([]);
     expect(menus[0]!.sections.map((s) => s.key)).toEqual(['byType', 'beforeBuying']);

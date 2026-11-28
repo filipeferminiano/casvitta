@@ -70,6 +70,12 @@ from app.domains.prospecting.models import (
     ScoreRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
+from app.domains.travel.models import (
+    Destination,
+    DestinationEvent,
+    DestinationRegion,
+    PeakDate,
+)
 
 __all__ = [
     "AccountNote",
@@ -89,6 +95,9 @@ __all__ = [
     "ContactNote",
     "Conversation",
     "CustomDomain",
+    "Destination",
+    "DestinationEvent",
+    "DestinationRegion",
     "EnrichmentRecord",
     "Hypothesis",
     "InterestAssignment",
@@ -122,6 +131,7 @@ __all__ = [
     "PageInstagramPost",
     "PageReport",
     "PageSlugRedirect",
+    "PeakDate",
     "Person",
     "PipelineStage",
     "PlanChangeRequest",

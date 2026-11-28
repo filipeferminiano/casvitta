@@ -1553,6 +1553,27 @@
         }
       }
     },
+    "/v1/public/travel/home": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Home",
+        "operationId": "getTravelHome",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TravelHome"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/public/property-alerts": {
       "post": {
         "tags": [
@@ -13727,6 +13748,74 @@
         ],
         "title": "DeclineIn"
       },
+      "DestinationCard": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DestinationKind"
+          },
+          "macro_region": {
+            "$ref": "#/components/schemas/MacroRegion"
+          },
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "nightly_median_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Median Cents"
+          },
+          "has_content": {
+            "type": "boolean",
+            "title": "Has Content"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "slug",
+          "name",
+          "kind",
+          "macro_region",
+          "stays_count",
+          "nightly_median_cents",
+          "has_content",
+          "is_demo"
+        ],
+        "title": "DestinationCard"
+      },
+      "DestinationKind": {
+        "type": "string",
+        "enum": [
+          "praia",
+          "serra",
+          "campo",
+          "cidade"
+        ],
+        "title": "DestinationKind"
+      },
       "DeveloperCriteria": {
         "properties": {
           "company": {
@@ -16011,6 +16100,17 @@
           "suspended"
         ],
         "title": "ListingStatus"
+      },
+      "MacroRegion": {
+        "type": "string",
+        "enum": [
+          "sudeste",
+          "sul",
+          "nordeste",
+          "centro_oeste_norte"
+        ],
+        "title": "MacroRegion",
+        "description": "The \"Destinos por região\" groups on /viajar (VG2)."
       },
       "ManualFactIn": {
         "properties": {
@@ -18305,6 +18405,53 @@
           "is_test"
         ],
         "title": "PaymentRow"
+      },
+      "PeakDateOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Ends On"
+          },
+          "free_stays_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free Stays Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "name",
+          "year",
+          "starts_on",
+          "ends_on",
+          "free_stays_count"
+        ],
+        "title": "PeakDateOut"
       },
       "Permission": {
         "type": "string",
@@ -23923,6 +24070,44 @@
           "rent"
         ],
         "title": "Transaction"
+      },
+      "TravelHome": {
+        "properties": {
+          "destinations": {
+            "items": {
+              "$ref": "#/components/schemas/DestinationCard"
+            },
+            "type": "array",
+            "title": "Destinations"
+          },
+          "trending": {
+            "items": {
+              "$ref": "#/components/schemas/DestinationCard"
+            },
+            "type": "array",
+            "title": "Trending"
+          },
+          "peak_dates": {
+            "items": {
+              "$ref": "#/components/schemas/PeakDateOut"
+            },
+            "type": "array",
+            "title": "Peak Dates"
+          },
+          "median_min_n": {
+            "type": "integer",
+            "title": "Median Min N"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destinations",
+          "trending",
+          "peak_dates",
+          "median_min_n"
+        ],
+        "title": "TravelHome",
+        "description": "Everything /viajar shows. `destinations` also feeds TripSearch's suggestions."
       },
       "UnpublishReason": {
         "type": "string",

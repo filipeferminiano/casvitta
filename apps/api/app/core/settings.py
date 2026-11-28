@@ -196,6 +196,19 @@ class Settings(BaseSettings):
     caixa_max_count_change_pct: int = 30
     # Public endpoints answer 404 until the terms of use are cleared.
     bank_listings_public: bool = False
+    # Casvitta Viagens (docs/plans/TRAVEL_PLAN.md). Public travel endpoints answer 404 until the
+    # launch: the owner confirms the legal statements (docs/research/travel-sources.md §3) first.
+    travel_public: bool = False
+    # Demo travel content (is_demo) on public pages: dev and e2e only, never production (rule 7).
+    travel_include_demo: bool = False
+    # A nightly median (destination, month or region) needs this many stays behind it.
+    travel_median_min_n: int = Field(default=10, ge=5)
+    # Investment estimates need this many stays; never below 5 (rule 12: fewer than 5
+    # comparables hides an estimate).
+    travel_invest_min_n: int = Field(default=10, ge=5)
+    # Indexing: below these counts the page stays live but is noindex.
+    travel_index_destination_min_stays: int = Field(default=5, ge=1)
+    travel_index_peak_min_stays: int = Field(default=3, ge=1)
     # ITBI is paid weeks after the deed: rolling windows end this many months before the newest
     # complete payment month.
     market_window_lag_months: int = 1
@@ -243,6 +256,8 @@ class Settings(BaseSettings):
             raise ValueError("DEV_OUTBOX_ENABLED is for end-to-end tests, never production")
         if self.app_env == "production" and self.public_listings_include_demo:
             raise ValueError("PUBLIC_LISTINGS_INCLUDE_DEMO never runs in production (rule 7)")
+        if self.app_env == "production" and self.travel_include_demo:
+            raise ValueError("TRAVEL_INCLUDE_DEMO never runs in production (rule 7)")
         if (
             self.app_env == "production"
             and "prospecting" in self.backoffice_modules

@@ -3,6 +3,7 @@
 import { cn, NavigationMenu } from '@casvitta/ui';
 import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -61,6 +62,51 @@ function SectionLinks({
   ));
 }
 
+function NewPill() {
+  const t = useTranslations('marketplace.menus');
+  return (
+    <span className="ml-1.5 rounded-chip bg-attention px-1.5 py-0.5 text-[10px] leading-none font-bold tracking-[0.04em] text-fg uppercase">
+      {t('new')}
+    </span>
+  );
+}
+
+/** A header entry that is a plain link (Viajar): `select_content` with where it was clicked. */
+function MenuLink({
+  menu,
+  location,
+  className,
+  onNavigate,
+}: {
+  menu: NavMenu & { href: string };
+  location: 'header' | 'mobile_menu';
+  className: string;
+  onNavigate?: () => void;
+}) {
+  const t = useTranslations('marketplace.menus');
+  const pathname = usePathname();
+  const current = pathname === menu.href || pathname.startsWith(`${menu.href}/`);
+  return (
+    <NavigationMenu.Link asChild active={current}>
+      <Link
+        href={menu.href}
+        onClick={onNavigate}
+        aria-current={current ? 'page' : undefined}
+        className={cn(className, current && 'bg-action-subtle text-action-hover')}
+        data-track="select_content"
+        data-track-content-type="nav"
+        data-track-item-id={menu.key === 'travel' ? 'viajar' : menu.key}
+        data-track-location={location}
+      >
+        {t(`menus.${menu.key}`)}
+        {menu.badge === 'new' ? <NewPill /> : null}
+      </Link>
+    </NavigationMenu.Link>
+  );
+}
+
+const hasHref = (menu: NavMenu): menu is NavMenu & { href: string } => Boolean(menu.href);
+
 /**
  * Radix opens on hover by default, so hover-then-click closes the menu the pointer just opened.
  * Menus here open on click and keyboard only.
@@ -83,39 +129,51 @@ export function DesktopMenus({ menus }: { menus: NavMenu[] }) {
       delayDuration={150}
     >
       <NavigationMenu.List className="flex gap-1">
-        {menus.map((menu) => (
-          <NavigationMenu.Item key={menu.key} value={menu.key}>
-            <NavigationMenu.Trigger
-              {...clickOnly}
-              className="group flex min-h-11 items-center gap-1 rounded-control px-3 type-body-s font-medium text-fg hover:bg-subtle focus-visible:outline-2 focus-visible:outline-focus data-[state=open]:bg-action-subtle"
-            >
-              {t(`menus.${menu.key}`)}
-              <ChevronDown
-                aria-hidden="true"
-                strokeWidth={1.6}
-                className="size-4 transition-transform group-data-[state=open]:rotate-180"
+        {menus.map((menu) =>
+          hasHref(menu) ? (
+            <NavigationMenu.Item key={menu.key} value={menu.key}>
+              <MenuLink
+                menu={menu}
+                location="header"
+                className="flex min-h-11 items-center rounded-control px-3 type-body-s font-medium text-fg hover:bg-subtle focus-visible:outline-2 focus-visible:outline-focus"
               />
-            </NavigationMenu.Trigger>
-            <NavigationMenu.Content {...clickOnly}>
-              <div className="mx-auto max-w-7xl px-4 md:px-8 xl:px-20">
-                <div className="mt-2 flex max-w-4xl flex-col gap-4 rounded-card border border-line bg-panel px-7 py-6 shadow-[0_8px_24px_rgba(15,30,61,.08)]">
-                  <div
-                    className="grid gap-8"
-                    style={{
-                      gridTemplateColumns: `repeat(${menu.sections.length}, minmax(0, 1fr))`,
-                    }}
-                  >
-                    <SectionLinks
-                      menu={menu}
-                      linkClass="inline-flex min-h-8 items-center type-body-s text-action hover:underline"
-                    />
+            </NavigationMenu.Item>
+          ) : (
+            <NavigationMenu.Item key={menu.key} value={menu.key}>
+              <NavigationMenu.Trigger
+                {...clickOnly}
+                className="group flex min-h-11 items-center gap-1 rounded-control px-3 type-body-s font-medium text-fg hover:bg-subtle focus-visible:outline-2 focus-visible:outline-focus data-[state=open]:bg-action-subtle"
+              >
+                {t(`menus.${menu.key}`)}
+                <ChevronDown
+                  aria-hidden="true"
+                  strokeWidth={1.6}
+                  className="size-4 transition-transform group-data-[state=open]:rotate-180"
+                />
+              </NavigationMenu.Trigger>
+              <NavigationMenu.Content {...clickOnly}>
+                <div className="mx-auto max-w-7xl px-4 md:px-8 xl:px-20">
+                  <div className="mt-2 flex max-w-4xl flex-col gap-4 rounded-card border border-line bg-panel px-7 py-6 shadow-[0_8px_24px_rgba(15,30,61,.08)]">
+                    <div
+                      className="grid gap-8"
+                      style={{
+                        gridTemplateColumns: `repeat(${menu.sections.length}, minmax(0, 1fr))`,
+                      }}
+                    >
+                      <SectionLinks
+                        menu={menu}
+                        linkClass="inline-flex min-h-8 items-center type-body-s text-action hover:underline"
+                      />
+                    </div>
+                    <p className="border-t border-line pt-3 type-caption">
+                      {t(`notes.${menu.key}`)}
+                    </p>
                   </div>
-                  <p className="border-t border-line pt-3 type-caption">{t(`notes.${menu.key}`)}</p>
                 </div>
-              </div>
-            </NavigationMenu.Content>
-          </NavigationMenu.Item>
-        ))}
+              </NavigationMenu.Content>
+            </NavigationMenu.Item>
+          ),
+        )}
       </NavigationMenu.List>
       {/* Outside the List (which Radix wraps in a relative box): drops under the whole header. */}
       <div className="absolute inset-x-0 top-full z-40">
@@ -133,6 +191,18 @@ export function MobileMenus({ menus, onNavigate }: { menus: NavMenu[]; onNavigat
     <NavigationMenu.Root aria-label={t('label')} orientation="vertical">
       <ul className="flex flex-col">
         {menus.map((menu) => {
+          if (hasHref(menu)) {
+            return (
+              <li key={menu.key} className="border-b border-line">
+                <MenuLink
+                  menu={menu}
+                  location="mobile_menu"
+                  onNavigate={onNavigate}
+                  className="flex min-h-12 w-full items-center type-body font-semibold"
+                />
+              </li>
+            );
+          }
           const expanded = open === menu.key;
           const id = `menu-${menu.key}`;
           return (

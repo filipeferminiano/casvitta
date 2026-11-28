@@ -4,6 +4,8 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 import { track } from '@/lib/analytics';
+import { redactUrl } from '@/lib/analytics-privacy';
+import { contentGroupOf } from '@/lib/content-group';
 
 /** "marketplace" | "app" | "landing", from the host (see lib/hosts.ts). */
 function siteOf(host: string): string {
@@ -31,13 +33,16 @@ export function AnalyticsListener() {
     if (isBackoffice()) return; // staff pages are never tracked
     // Query strings can carry search filters but never PII (see lib/search-params.ts).
     const site = siteOf(window.location.hostname);
+    const contentGroup = contentGroupOf(site, window.location.pathname);
     track({
       name: 'page_view',
-      page_path: window.location.pathname + window.location.search,
-      page_location: window.location.href,
+      // Trip dates (?entrada=, ?saida=) never leave the browser: exact dates are personal.
+      page_path: redactUrl(window.location.pathname + window.location.search),
+      page_location: redactUrl(window.location.href),
       // Broker OS titles can name leads (people): never send them.
       page_title: site === 'app' ? '' : document.title,
       site,
+      ...(contentGroup ? { content_group: contentGroup } : {}),
     });
   }, [pathname]);
 

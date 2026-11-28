@@ -71,7 +71,26 @@ export type NavLink = {
   more?: boolean;
 };
 export type NavSection = { key: string; links: NavLink[] };
-export type NavMenu = { key: 'buy' | 'rent' | 'sell' | 'tools' | 'pros'; sections: NavSection[] };
+/**
+ * A header entry: a dropdown of sections, or (with `href`) a plain link such as "Viajar", which
+ * opens its own home. `badge: 'new'` shows the "Novo" pill.
+ */
+export type NavMenu = {
+  key: 'buy' | 'rent' | 'sell' | 'travel' | 'tools' | 'pros';
+  sections: NavSection[];
+  href?: string;
+  badge?: 'new';
+};
+
+export const TRAVEL_PATH = '/viajar';
+
+/** Casvitta Viagens: its own home, between Vender and Ferramentas (docs/mockups/travel/01). */
+const TRAVEL_MENU: NavMenu = { key: 'travel', sections: [], href: TRAVEL_PATH, badge: 'new' };
+
+export type MenuOptions = {
+  /** Travel is shown only once it is live (TRAVEL_PUBLIC on the API, or the demo). */
+  travel?: boolean;
+};
 
 const MENU_HOODS = 6;
 const key = (k: string, values?: Record<string, string>): NavLink['label'] => ({ key: k, values });
@@ -85,7 +104,7 @@ function hoodLinks(hoods: NavHood[], href: (h: NavHood) => string, more: string)
   ];
 }
 
-export function buildMenus(hoods: NavHood[]): NavMenu[] {
+export function buildMenus(hoods: NavHood[], options: MenuOptions = {}): NavMenu[] {
   const byHood = (t: Transaction): NavSection[] =>
     hoods.length
       ? [
@@ -151,6 +170,7 @@ export function buildMenus(hoods: NavHood[]): NavMenu[] {
         },
       ],
     },
+    ...(options.travel ? [TRAVEL_MENU] : []),
     {
       key: 'tools',
       sections: [

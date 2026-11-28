@@ -6,7 +6,8 @@
  */
 import { USE_MOCKS } from '@/mocks/clock';
 
-export type LiveArea = 'interest' | 'accounts' | 'market' | 'listings' | 'crm' | 'social' | 'bank';
+export type LiveArea =
+  'interest' | 'accounts' | 'market' | 'listings' | 'crm' | 'social' | 'bank' | 'travel';
 
 const LIVE = new Set(
   (process.env.NEXT_PUBLIC_LIVE ?? '')

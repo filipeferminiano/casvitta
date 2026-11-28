@@ -154,3 +154,13 @@ export {
 
 export * from './seo-a.ts';
 export * from './seo-b.ts';
+export {
+  matchOption,
+  TripSearch,
+  validateDates,
+  type TripSearchLabels,
+  type TripSearchOption,
+  type TripSearchProps,
+  type TripSearchShortcut,
+  type TripSearchValue,
+} from './components/TripSearch.tsx';

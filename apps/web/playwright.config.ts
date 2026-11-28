@@ -44,6 +44,9 @@ export default defineConfig({
         ADMIN_TOKEN_ENABLED: 'true',
         DEV_OUTBOX_ENABLED: 'true',
         AUTH_RATE_LIMIT_PER_MINUTE: '1000',
+        // Casvitta Viagens with its demo content (travel.spec.ts).
+        TRAVEL_PUBLIC: 'true',
+        TRAVEL_INCLUDE_DEMO: 'true',
       },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,

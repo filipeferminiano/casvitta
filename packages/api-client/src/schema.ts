@@ -515,6 +515,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/travel/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Home */
+        get: operations["getTravelHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/property-alerts": {
         parameters: {
             query?: never;
@@ -4213,6 +4230,30 @@ export interface components {
             /** Reason */
             reason: string;
         };
+        /** DestinationCard */
+        DestinationCard: {
+            /** State */
+            state: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            kind: components["schemas"]["DestinationKind"];
+            macro_region: components["schemas"]["MacroRegion"];
+            /** Stays Count */
+            stays_count: number;
+            /** Nightly Median Cents */
+            nightly_median_cents: number | null;
+            /** Has Content */
+            has_content: boolean;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /**
+         * DestinationKind
+         * @enum {string}
+         */
+        DestinationKind: "praia" | "serra" | "campo" | "cidade";
         /** DeveloperCriteria */
         DeveloperCriteria: {
             /** Company */
@@ -4969,6 +5010,12 @@ export interface components {
          * @enum {string}
          */
         ListingStatus: "draft" | "pending_review" | "published" | "unpublished" | "suspended";
+        /**
+         * MacroRegion
+         * @description The "Destinos por região" groups on /viajar (VG2).
+         * @enum {string}
+         */
+        MacroRegion: "sudeste" | "sul" | "nordeste" | "centro_oeste_norte";
         /** ManualFactIn */
         ManualFactIn: {
             /**
@@ -5714,6 +5761,27 @@ export interface components {
             status: string;
             /** Is Test */
             is_test: boolean;
+        };
+        /** PeakDateOut */
+        PeakDateOut: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+            /** Year */
+            year: number;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+            /** Free Stays Count */
+            free_stays_count: number | null;
         };
         /**
          * Permission
@@ -7438,6 +7506,20 @@ export interface components {
          */
         Transaction: "sale" | "rent";
         /**
+         * TravelHome
+         * @description Everything /viajar shows. `destinations` also feeds TripSearch's suggestions.
+         */
+        TravelHome: {
+            /** Destinations */
+            destinations: components["schemas"]["DestinationCard"][];
+            /** Trending */
+            trending: components["schemas"]["DestinationCard"][];
+            /** Peak Dates */
+            peak_dates: components["schemas"]["PeakDateOut"][];
+            /** Median Min N */
+            median_min_n: number;
+        };
+        /**
          * UnpublishReason
          * @enum {string}
          */
@@ -8555,6 +8637,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getTravelHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TravelHome"];
                 };
             };
         };

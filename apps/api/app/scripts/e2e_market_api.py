@@ -36,6 +36,7 @@ async def prepare(url: str) -> None:
     import app.models  # noqa: F401, PLC0415 - registers every table
     from app.core.db import Base, get_sessionmaker, use_schema  # noqa: PLC0415
     from app.core.settings import get_settings  # noqa: PLC0415
+    from app.domains.travel.demo import seed_travel_demo  # noqa: PLC0415
     from app.scripts.seed_market_demo import seed_demo  # noqa: PLC0415
 
     target = make_url(url)
@@ -61,6 +62,8 @@ async def prepare(url: str) -> None:
     await engine.dispose()
     async with get_sessionmaker()() as session:
         await seed_demo(session)
+        await seed_travel_demo(session)
+        await session.commit()
 
 
 def main() -> int:

@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { getCityIndex } from '@/lib/data/market';
+import { travelEnabled } from '@/lib/data/travel';
 import { buildMenus, NAV_CITY, navHoods } from '@/lib/site-nav';
 import { MarketplaceHeader } from '@/screens/marketplace/MarketplaceNav';
 import { SiteFooter } from '@/screens/marketplace/SiteFooter';
@@ -13,6 +14,7 @@ export default async function MarketplaceLayout({ children }: { children: ReactN
   const t = await getTranslations();
   // Menus list only neighborhoods with published data; without data they still show the tools.
   const hoods = navHoods(await getCityIndex(NAV_CITY).catch(() => null));
+  const travel = travelEnabled();
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteJsonLd />
@@ -22,7 +24,7 @@ export default async function MarketplaceLayout({ children }: { children: ReactN
       >
         {t('common.skipToContent')}
       </a>
-      <MarketplaceHeader menus={buildMenus(hoods)} />
+      <MarketplaceHeader menus={buildMenus(hoods, { travel })} />
       <main id="content" className="flex-1">
         <TooltipProvider>{children}</TooltipProvider>
       </main>
