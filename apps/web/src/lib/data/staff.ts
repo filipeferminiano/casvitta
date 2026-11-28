@@ -638,3 +638,45 @@ export function usePageAction() {
     onSettled: () => invalidateAll(client),
   });
 }
+
+// ------------------------------------------------------------------ bank listings (BO23)
+
+export type StaffBankSummary = components['schemas']['StaffBankSummary'];
+export type StaffBankListing = components['schemas']['StaffBankListing'];
+export type BankMatchLevel = components['schemas']['MatchLevel'];
+export type BankListingFilters = {
+  state?: string;
+  status?: components['schemas']['BankListingStatus'];
+  match_level?: BankMatchLevel;
+  offset?: number;
+};
+export const BANK_LISTINGS_PAGE = 50;
+
+/** Caixa daily job health, counts and match quality. Read-only for every staff role. */
+export function useBankListingsSummary() {
+  return useQuery({
+    queryKey: [ROOT, 'bank-listings', 'summary'] as const,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/bank-listings/summary')),
+  });
+}
+
+export function useBankListings(filters: BankListingFilters) {
+  return useQuery({
+    queryKey: [ROOT, 'bank-listings', 'list', filters] as const,
+    placeholderData: (previous) => previous,
+    queryFn: async () =>
+      unwrap(
+        await staffApi.GET('/v1/staff/bank-listings', {
+          params: {
+            query: {
+              ...(filters.state ? { state: filters.state } : {}),
+              ...(filters.status ? { status: filters.status } : {}),
+              ...(filters.match_level ? { match_level: filters.match_level } : {}),
+              limit: BANK_LISTINGS_PAGE,
+              offset: filters.offset ?? 0,
+            },
+          },
+        }),
+      ),
+  });
+}

@@ -41,6 +41,12 @@ marketplace, Broker OS (`app.`) and landing pages (`{slug}.`). The code only pus
 | `sign_up` | Signup finished, before opening Anúncios | `method` (`phone`), `plan` |
 | `publish_ad` | Broker publishes an ad (Anúncios) | `item_id`, `channels`, `value` (daily budget), `currency` |
 | `module_interest` | "Quero ser avisado" on an upcoming module | `module` |
+| `view_bank_listings` | /leilao list shown, and on every filter change | `search_term` (city slug), `neighborhood`, `modality` (`all` or key), `results_count`, `filters` (keys only), `estimates_available`, `is_demo` |
+| `view_bank_listing` | Caixa property page opened (/leilao/caixa/{id}) | `item_id` (`caixa-{number}`), `item_category`, `modality`, `neighborhood`, `has_estimate`, `price_vs_estimate` (or the no-estimate reason), `listing_status`, `is_demo`, `value` (compared price), `currency` |
+| `select_bank_listing` | Caixa card clicked | `item_id`, `modality`, `location` (`list`/`neighborhood_module`) |
+| `bank_outbound_click` | "Ver na CAIXA" or "Baixar edital" | `item_id`, `modality`, `target` (`caixa_page`/`edital`) |
+| `bank_alert_click` | "Avise-me de imóveis parecidos" on a Caixa property (the form itself sends `generate_lead`, `lead_type: auction`) | `item_id`, `location` |
+| `open_bank_listings` | "Imóveis da CAIXA" tab in search, or "Ver todos" in the neighborhood module | `location` (`search_tab`/`neighborhood_module`) |
 
 Server components track clicks declaratively: `data-track="event_name"` plus `data-track-*`
 attributes (`data-track-item-id="x"` becomes param `item_id`).
@@ -60,9 +66,9 @@ Regenerate the file if events or params change.
 2. **Data Layer Variables** for each param above (`item_id`, `value`, `currency`, `plan`, …).
 3. **One GA4 Event tag**: event name `{{Event}}`, event parameters mapped from those variables.
    Trigger: Custom Event, event name matching the regex
-   `^(page_view|search|view_search_results|save_search|view_item|simulate_financing|ask_question|open_assistant_chat|begin_visit_booking|book_visit|whatsapp_click|generate_lead|begin_signup|select_plan|signup_step|sign_up|publish_ad|module_interest)$`.
-4. In GA4, mark as key events: `generate_lead`, `sign_up`, `book_visit`, `publish_ad`
-   (optionally `whatsapp_click`). Register the params as custom dimensions/metrics
+   `^(page_view|search|view_search_results|save_search|view_item|simulate_financing|ask_question|open_assistant_chat|begin_visit_booking|book_visit|whatsapp_click|generate_lead|begin_signup|select_plan|signup_step|sign_up|publish_ad|module_interest|view_bank_listings|view_bank_listing|select_bank_listing|bank_outbound_click|bank_alert_click|open_bank_listings)$`.
+4. In GA4, mark as key events: `generate_lead`, `sign_up`, `book_visit`, `publish_ad`,
+   `bank_outbound_click` (optionally `whatsapp_click`). Register the params as custom dimensions/metrics
    (`lead_type`, `plan`, `site`, `invest_mode`, `results_count`, …).
 5. Publish the container. Check with GTM Preview on `http://localhost:3000` (dev uses the real
    container) or GA4 DebugView.

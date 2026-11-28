@@ -9,6 +9,7 @@ import {
   type LeadAlertValues,
 } from './LeadAlertForm.tsx';
 import { MonthlySeriesChart, type MonthlyPoint } from './MonthlySeriesChart.tsx';
+import { PriceRangeBar } from './PriceRangeBar.tsx';
 import { Skeleton } from './Skeleton.tsx';
 import { SourceNote } from './SourceNote.tsx';
 import { LoadingState } from './States.tsx';
@@ -147,6 +148,38 @@ export const Source: Story = {
       updated="Atualizado em 05/11/2026"
       items={['Vendas de set/2025 a ago/2026']}
     />
+  ),
+};
+
+/** Bank listings (mockups 62, 65): the bank's price marked against what buyers paid. */
+export const PriceRangeBarStates: Story = {
+  render: () => (
+    <div className="flex max-w-md flex-col gap-6">
+      {[
+        { key: 'below', price: 21_400_000, text: 'Abaixo das vendas registradas na região' },
+        { key: 'within', price: 30_000_000, text: 'Dentro das vendas registradas na região' },
+        { key: 'above', price: 37_000_000, text: 'Acima das vendas registradas na região' },
+      ].map((row) => (
+        <div key={row.key} className="flex flex-col gap-1">
+          <p className="type-body-s font-semibold">{row.text}</p>
+          <PriceRangeBar
+            low={28_500_000}
+            high={34_000_000}
+            price={row.price}
+            markerLabel="Preço CAIXA"
+            label={`Preço da CAIXA ${brl(row.price / 100)}; pagaram de R$ 285.000 a R$ 340.000`}
+          />
+        </div>
+      ))}
+      <PriceRangeBar
+        size="large"
+        low={38_000_000}
+        high={45_000_000}
+        price={36_200_000}
+        markerLabel="Preço do 2º leilão R$ 362 mil"
+        label="Preço do 2º leilão R$ 362 mil; pagaram de R$ 380 mil a R$ 450 mil"
+      />
+    </div>
   ),
 };
 

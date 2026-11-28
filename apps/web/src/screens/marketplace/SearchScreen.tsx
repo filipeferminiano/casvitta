@@ -19,7 +19,7 @@ import { ChevronDown, SearchX, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 import { CreciBadge, DemoBadge, SponsoredBadge } from '@/components/badges';
 import { track } from '@/lib/analytics';
@@ -45,9 +45,12 @@ const compact = <T,>(items: (T | null)[]): T[] => items.filter((i): i is T => i 
 export function SearchScreen({
   filters,
   results,
+  sourceTabs = null,
 }: {
   filters: SearchFilters;
   results: SearchResult[];
+  /** Brokers' listings vs. Imóveis da CAIXA (mockup 69, option B); sale only. */
+  sourceTabs?: ReactNode;
 }) {
   const t = useTranslations('search');
   const tKinds = useTranslations('listing.kinds');
@@ -179,6 +182,8 @@ export function SearchScreen({
           </Link>
         ) : null}
       </nav>
+
+      {filters.transaction === 'sale' ? sourceTabs : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="type-body-s text-fg-strong" aria-live="polite">

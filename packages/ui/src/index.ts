@@ -139,6 +139,11 @@ export {
 } from './components/MonthlySeriesChart.tsx';
 export { SourceNote, type SourceNoteProps } from './components/SourceNote.tsx';
 export {
+  PriceRangeBar,
+  priceRangePositions,
+  type PriceRangeBarProps,
+} from './components/PriceRangeBar.tsx';
+export {
   LeadAlertForm,
   type LeadAlertFormLabels,
   type LeadAlertFormProps,

@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
 import { SITE_URL } from '@/config/site';
+import type { BankListingPage } from '@/lib/data/bank-listings';
 import type { BuildingRow, NeighborhoodPage, StreetRow } from '@/lib/data/market';
 import { formatBRL } from '@/lib/format';
 import {
@@ -18,6 +19,7 @@ import {
   formatPriceM2,
   formatWindowMonth,
 } from '@/lib/market-format';
+import { BankNeighborhoodModule } from '@/screens/bank/BankNeighborhoodModule';
 
 import { AlertForm } from './AlertForm';
 import { JsonLd, breadcrumbList, dataset, place } from './MarketJsonLd';
@@ -34,7 +36,14 @@ import {
 } from './MarketParts';
 
 /** 04 · /preco-m2/{cidade}/{bairro} (docs/mockups/seo/04-neighborhood-price). */
-export async function NeighborhoodScreen({ page }: { page: NeighborhoodPage }) {
+export async function NeighborhoodScreen({
+  page,
+  bank = null,
+}: {
+  page: NeighborhoodPage;
+  /** Imóveis da CAIXA in the neighborhood (mockup 68); null when off or none. */
+  bank?: BankListingPage | null;
+}) {
   const t = await getTranslations('market.neighborhood');
   const tMarket = await getTranslations('market');
   const crumbs = [page.city, page.neighborhood];
@@ -221,6 +230,8 @@ export async function NeighborhoodScreen({ page }: { page: NeighborhoodPage }) {
           </div>
         </>
       )}
+
+      <BankNeighborhoodModule page={bank} name={name} state="SP" city={city} neighborhood={slug} />
 
       {page.neighbors.length ? (
         <section aria-labelledby="neighbors" className="flex flex-col gap-3">

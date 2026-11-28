@@ -17,11 +17,33 @@ import { InterestForm } from './InterestForm';
 
 const full = 'flex w-full [&>*]:flex-1';
 
-/** Mockups 59/60: auction interest with two separate consents (contact vs. marketing). */
-export function AuctionForm() {
+/**
+ * Mockups 59/60: auction interest with two separate consents (contact vs. marketing). The bank
+ * listings page (62/63) reuses it as "Avise-me de imóveis parecidos" in its side column
+ * (`stacked`, its own title and labels, regions prefilled with the city or neighborhood).
+ */
+export function AuctionForm({
+  title,
+  description,
+  consentLabel,
+  submitLabel,
+  initialRegions = '',
+  stacked = false,
+  className,
+}: {
+  title?: string;
+  description?: string;
+  consentLabel?: string;
+  submitLabel?: string;
+  initialRegions?: string;
+  /** One field per row (narrow side column). */
+  stacked?: boolean;
+  className?: string;
+} = {}) {
   const t = useTranslations('auction.form');
   const router = useRouter();
-  const [regions, setRegions] = useState('');
+  const pair = stacked ? 'flex flex-col gap-4' : 'grid gap-4 sm:grid-cols-2';
+  const [regions, setRegions] = useState(initialRegions);
   const [kinds, setKinds] = useState<string[]>([]);
   const [price, setPrice] = useState<AuctionCriteria['price_range']>('up_to_300k');
   const [payment, setPayment] = useState<AuctionCriteria['payment']>('cash');
@@ -33,10 +55,12 @@ export function AuctionForm() {
   return (
     <InterestForm
       kind="auction"
-      title={t('title')}
-      contactConsentLabel={t('consent')}
+      title={title ?? t('title')}
+      description={description}
+      className={className}
+      contactConsentLabel={consentLabel ?? t('consent')}
       marketingConsentLabel={t('marketing')}
-      submitLabel={t('submit')}
+      submitLabel={submitLabel ?? t('submit')}
       onSuccess={(optIn) => {
         if (sent.current) rememberAuctionCriteria(sent.current);
         router.push(
@@ -45,7 +69,7 @@ export function AuctionForm() {
       }}
       arrange={({ name, phone }) => (
         <>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className={pair}>
             {name}
             {phone}
           </div>
@@ -65,7 +89,7 @@ export function AuctionForm() {
             error={errors.kinds}
             options={AUCTION_KINDS.map((k) => ({ value: k, label: t(`kind.${k}`) }))}
           />
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className={pair}>
             <Select
               label={t('price')}
               value={price}

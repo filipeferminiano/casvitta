@@ -1,0 +1,139 @@
+{
+  "backoffice": {
+    "shell": {
+      "items": {
+        "bankListings": "Imóveis de bancos"
+      }
+    },
+    "bankListings": {
+      "title": "Imóveis de bancos",
+      "breadcrumb": "{group} · Imóveis de bancos",
+      "description": "Lista diária da CAIXA: execução, contagens, correspondência com nossos bairros e estimativas.",
+      "subject": "os imóveis de bancos",
+      "subjectTable": "a lista de imóveis",
+      "demo": "Demonstrativo",
+      "health": {
+        "label": "Saúde da leitura diária",
+        "lastRun": "Última execução",
+        "status": {
+          "succeeded": "Sucesso",
+          "failed": "Falhou",
+          "running": "Rodando"
+        },
+        "runWhen": "{date} {time}",
+        "runWhenDuration": "{date} {time} · {minutes} min",
+        "generatedOn": "Lista gerada pela CAIXA",
+        "rows": "Linhas",
+        "newRemoved": "Novos · removidos",
+        "priceChanges": "Mudanças de preço",
+        "sinceYesterday": "desde ontem",
+        "detailsRead": "Páginas de detalhe lidas",
+        "detailsReadCaption": "na última execução",
+        "none": "—",
+        "neverTitle": "Ainda não rodou.",
+        "neverBody": "Os números aparecem aqui depois da primeira leitura da lista da CAIXA.",
+        "failedTitle": "Última execução falhou",
+        "failedWhen": "{date} {time}",
+        "keepsValid": "Nada foi publicado; a lista anterior continua valendo.",
+        "reasons": {
+          "countJump": "Lista encolheu demais (count_jump): {before} → {after} linhas.",
+          "countJumpNoNumbers": "Lista encolheu demais (count_jump).",
+          "emptyList": "A lista veio vazia.",
+          "blocked": "Bloqueado pela CAIXA ({detail}). Não tentamos contornar.",
+          "formatChanged": "Formato mudou: {detail}.",
+          "unknown": "Erro inesperado: {detail}."
+        }
+      },
+      "public": {
+        "label": "Páginas públicas:",
+        "off": "desligadas",
+        "offNote": "ficam fora do ar até a leitura jurídica dos termos da CAIXA.",
+        "offPill": "Desligadas",
+        "on": "ligadas",
+        "onNote": "a busca e as páginas de imóveis de bancos estão no ar.",
+        "onPill": "Ligadas"
+      },
+      "counts": {
+        "title": "Contagens · Brasil",
+        "active": "Ativos",
+        "delisted": "removidos: {count}",
+        "byModality": "Por modalidade",
+        "byState": "Estados com mais imóveis"
+      },
+      "quality": {
+        "title": "Qualidade · cidades com estimativa ({count})",
+        "matchTitle": "Correspondência",
+        "confidenceTitle": "Confiança da estimativa",
+        "empty": "Nenhum imóvel ativo em cidade com dados de preço."
+      },
+      "modality": {
+        "auction_sfi": "Leilão SFI",
+        "open_bid": "Licitação Aberta",
+        "direct_online": "Venda Direta Online",
+        "online": "Venda Online",
+        "other": "Outra modalidade"
+      },
+      "propertyType": {
+        "apartment": "Apartamento",
+        "house": "Casa",
+        "land": "Terreno",
+        "commercial": "Comercial",
+        "rural": "Rural",
+        "other": "Outro"
+      },
+      "matchLevel": {
+        "building": "Prédio",
+        "neighborhood_street": "Bairro + rua",
+        "street_unique": "Rua única",
+        "neighborhood": "Só bairro",
+        "unmatched": "Sem correspondência",
+        "not_covered": "Fora da cobertura"
+      },
+      "confidence": {
+        "alta": "Alta",
+        "media": "Média",
+        "baixa": "Baixa (oculta)"
+      },
+      "confidenceShort": {
+        "alta": "alta",
+        "media": "média",
+        "baixa": "baixa"
+      },
+      "filters": {
+        "label": "Filtros da lista",
+        "state": "Estado",
+        "stateAll": "Todos",
+        "status": "Status",
+        "statusAll": "Todos",
+        "statusActive": "Ativos",
+        "statusDelisted": "Removidos",
+        "match": "Correspondência",
+        "matchAll": "Todas"
+      },
+      "table": {
+        "caption": "Imóveis de bancos lidos da lista da CAIXA",
+        "id": "ID",
+        "modalityType": "Modalidade · tipo",
+        "place": "Cidade / bairro CAIXA → nosso bairro",
+        "price": "Preço",
+        "secondAuction": "2º leilão",
+        "estimate": "Estimativa",
+        "detailRead": "Detalhe lido",
+        "seen": "Visto",
+        "noValue": "—",
+        "estimateValue": "{value} · {confidence}",
+        "estimateLow": "sem (baixa)",
+        "estimateUnmatched": "sem (sem bairro)",
+        "estimateNotCovered": "sem (fora da cobertura)",
+        "estimateNone": "sem estimativa",
+        "areaSuspect": "Área suspeita",
+        "detailNotRead": "não lida",
+        "removedOn": "removido · visto {date}",
+        "empty": "Nenhum imóvel com estes filtros.",
+        "footer": "{shown} de {total} imóveis",
+        "previous": "Anteriores",
+        "next": "Próximos"
+      }
+    }
+  }
+}

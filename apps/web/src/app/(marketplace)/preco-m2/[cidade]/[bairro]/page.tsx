@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
+import { getBankListings } from '@/lib/data/bank-listings';
 import { getNeighborhood, isRedirect } from '@/lib/data/market';
 import { formatBRL } from '@/lib/format';
 import { marketMetadata } from '@/lib/market-metadata';
@@ -50,5 +51,12 @@ export default async function Page({ params }: Props) {
   const page = await getNeighborhood(cidade, bairro);
   if (!page) notFound();
   if (isRedirect(page)) permanentRedirect(page.path);
-  return <NeighborhoodScreen page={page} />;
+  // Price pages cover São Paulo city only (SP). Off or failing: the module is just not shown.
+  const bank = await getBankListings({
+    state: 'SP',
+    city: cidade,
+    neighborhood: bairro,
+    limit: 3,
+  }).catch(() => null);
+  return <NeighborhoodScreen page={page} bank={bank} />;
 }

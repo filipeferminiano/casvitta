@@ -9,10 +9,12 @@ import {
 import { getTranslations } from 'next-intl/server';
 
 import { CreciBadge, SponsoredBadge } from '@/components/badges';
+import type { BankTab } from '@/lib/data/bank-tab';
 import type { NeighborhoodPage, PlaceRef, StreetPage } from '@/lib/data/market';
 import type { PublicListingCard } from '@/lib/data/listings';
 import { formatBRL } from '@/lib/format';
 import { formatPriceM2 } from '@/lib/market-format';
+import { SearchSourceTabs } from '@/screens/bank/SearchSourceTabs';
 
 import { AlertForm } from './AlertForm';
 import { JsonLd, breadcrumbList } from './MarketJsonLd';
@@ -32,11 +34,14 @@ export async function ListingsScreen({
   neighborhood,
   street,
   listings,
+  bankTab = null,
 }: {
   transaction: Transaction;
   neighborhood: NeighborhoodPage;
   street: StreetPage | null;
   listings: PublicListingCard[];
+  /** Imóveis da CAIXA in the neighborhood, as a separate tab (mockup 69, option B); sale only. */
+  bankTab?: BankTab | null;
 }) {
   const t = await getTranslations('market.listings');
   const tMarket = await getTranslations('market');
@@ -105,6 +110,14 @@ export async function ListingsScreen({
           </p>
         ) : null}
       </header>
+
+      {bankTab && !rent ? (
+        <SearchSourceTabs
+          brokersCount={listings.length}
+          caixaCount={bankTab.count}
+          caixaHref={bankTab.href}
+        />
+      ) : null}
 
       <ResultsHeader count={t('resultsCount', { count: listings.length })} />
 

@@ -50,6 +50,28 @@ export type TrackEvent =
   | ({ name: 'publish_ad'; channels: string; item_id: string } & Money)
   | { name: 'module_interest'; module: string }
   | { name: 'whatsapp_click'; location: string }
+  // Imóveis da CAIXA (/leilao): bank-owned properties, docs/analytics.md.
+  | {
+      name: 'view_bank_listings';
+      search_term: string;
+      neighborhood: string;
+      modality: string;
+      results_count: number;
+      filters: string;
+      estimates_available: boolean;
+      is_demo: boolean;
+    }
+  | ({
+      name: 'view_bank_listing';
+      item_id: string;
+      item_category: string;
+      modality: string;
+      neighborhood: string;
+      has_estimate: boolean;
+      price_vs_estimate: string;
+      listing_status: string;
+      is_demo: boolean;
+    } & Money)
   | { name: string; [param: string]: string | number | boolean };
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };

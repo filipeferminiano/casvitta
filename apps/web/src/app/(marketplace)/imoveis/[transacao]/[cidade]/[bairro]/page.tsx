@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
+import { getBankTab } from '@/lib/data/bank-tab';
 import { MIN_LISTINGS_INDEXABLE, getLiveListings } from '@/lib/data/listings';
 import { getNeighborhood, isRedirect } from '@/lib/data/market';
 import { marketMetadata } from '@/lib/market-metadata';
@@ -43,5 +44,6 @@ export default async function Page({ params }: Props) {
   const { transacao, cidade, bairro } = await params;
   const data = await load(transacao, cidade, bairro);
   if (!data) notFound();
-  return <ListingsScreen {...data} street={null} />;
+  const bankTab = transacao === 'venda' ? await getBankTab('SP', cidade, bairro) : null;
+  return <ListingsScreen {...data} street={null} bankTab={bankTab} />;
 }

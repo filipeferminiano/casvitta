@@ -1,0 +1,729 @@
+{
+  "cities": [
+    {
+      "count": 5,
+      "estimates_available": true,
+      "name": "SAO PAULO",
+      "slug": "sao-paulo",
+      "state": "SP"
+    },
+    {
+      "count": 1,
+      "estimates_available": false,
+      "name": "RIBEIRAO PRETO",
+      "slug": "ribeirao-preto",
+      "state": "SP"
+    }
+  ],
+  "details": {
+    "caixa/9000000000001": {
+      "accepts_fgts": true,
+      "address": "AVENIDA DOS IPES FICTICIOS, N. 45, APTO 12",
+      "appraisal_cents": 70000000,
+      "area_land_m2": null,
+      "area_m2": "50.00",
+      "area_private_m2": "50.00",
+      "area_total_m2": "68.00",
+      "bedrooms": 2,
+      "cash_only": false,
+      "city_name": "SAO PAULO",
+      "city_slug": "sao-paulo",
+      "compared_price_cents": 45000000,
+      "condo_debt_rule": "Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação.",
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000001",
+      "edital_url": null,
+      "estimate": {
+        "area_band": "50-80",
+        "center_cents": 79500000,
+        "comparables": 40,
+        "confidence": "alta",
+        "high_cents": 85100000,
+        "low_cents": 71900000,
+        "window_end": "2026-08-31"
+      },
+      "events": [],
+      "external_id": "9000000000001",
+      "financing_accepted": true,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 47000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        },
+        {
+          "after": 45000000,
+          "before": 47000000,
+          "kind": "price_changed",
+          "on": "2026-11-27"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 45000000,
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "direct_online",
+      "neighborhood": {
+        "name": "Vila Mariana",
+        "slug": "vila-mariana"
+      },
+      "neighborhood_raw": "VILA MARIANA",
+      "next_event": null,
+      "no_estimate_reason": null,
+      "occupancy": null,
+      "parking": 1,
+      "photo_count": 2,
+      "price_vs_estimate": "below_range",
+      "property_type": "apartment",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": "Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação."
+    },
+    "caixa/9000000000002": {
+      "accepts_fgts": false,
+      "address": "RUA DAS ACACIAS FICTICIAS, N. 120, APTO 31",
+      "appraisal_cents": 76000000,
+      "area_land_m2": null,
+      "area_m2": "52.00",
+      "area_private_m2": "52.00",
+      "area_total_m2": "70.00",
+      "bedrooms": 2,
+      "cash_only": true,
+      "city_name": "SAO PAULO",
+      "city_slug": "sao-paulo",
+      "compared_price_cents": 61000000,
+      "condo_debt_rule": "Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação.",
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000002",
+      "edital_url": "https://venda-imoveis.caixa.gov.br/editais/EL00000000DEMO.PDF",
+      "estimate": {
+        "area_band": "50-80",
+        "center_cents": 81900000,
+        "comparables": 40,
+        "confidence": "alta",
+        "high_cents": 87200000,
+        "low_cents": 74700000,
+        "window_end": "2026-08-31"
+      },
+      "events": [
+        {
+          "label": "1º Leilão",
+          "starts_at": "2026-12-15T10:00:00-03:00"
+        },
+        {
+          "label": "2º Leilão",
+          "starts_at": "2026-12-22T10:00:00-03:00"
+        }
+      ],
+      "external_id": "9000000000002",
+      "financing_accepted": false,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 82000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 82000000,
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "min_price_1st_cents": 82000000,
+      "min_price_2nd_cents": 61000000,
+      "modality": "auction_sfi",
+      "neighborhood": {
+        "name": "Vila Mariana",
+        "slug": "vila-mariana"
+      },
+      "neighborhood_raw": "VILA MARIANA",
+      "next_event": {
+        "label": "1º Leilão",
+        "starts_at": "2026-12-15T10:00:00-03:00"
+      },
+      "no_estimate_reason": null,
+      "occupancy": null,
+      "parking": 1,
+      "photo_count": 2,
+      "price_vs_estimate": "below_range",
+      "property_type": "apartment",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": "Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação."
+    },
+    "caixa/9000000000003": {
+      "accepts_fgts": false,
+      "address": "ALAMEDA DAS PALMEIRAS FICTICIAS, N. 10, APTO 5",
+      "appraisal_cents": 90000000,
+      "area_land_m2": null,
+      "area_m2": "55.00",
+      "area_private_m2": "55.00",
+      "area_total_m2": "75.00",
+      "bedrooms": 2,
+      "cash_only": true,
+      "city_name": "SAO PAULO",
+      "city_slug": "sao-paulo",
+      "compared_price_cents": 60000000,
+      "condo_debt_rule": "Sob responsabilidade do comprador, até o limite de 10% em relação ao valor de avaliação do imóvel. A CAIXA realizará o pagamento apenas do valor que exceder o limite de 10% do valor de avaliação.",
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000003",
+      "edital_url": "https://venda-imoveis.caixa.gov.br/editais/EL00000001DEMO.PDF",
+      "estimate": {
+        "area_band": "50-80",
+        "center_cents": 85300000,
+        "comparables": 40,
+        "confidence": "alta",
+        "high_cents": 94000000,
+        "low_cents": 77500000,
+        "window_end": "2026-08-31"
+      },
+      "events": [
+        {
+          "label": "Licitação Aberta",
+          "starts_at": "2026-12-10T10:00:00-03:00"
+        }
+      ],
+      "external_id": "9000000000003",
+      "financing_accepted": false,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 60000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 60000000,
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "open_bid",
+      "neighborhood": {
+        "name": "Moema",
+        "slug": "moema"
+      },
+      "neighborhood_raw": "MOEMA",
+      "next_event": {
+        "label": "Licitação Aberta",
+        "starts_at": "2026-12-10T10:00:00-03:00"
+      },
+      "no_estimate_reason": null,
+      "occupancy": null,
+      "parking": null,
+      "photo_count": 2,
+      "price_vs_estimate": "below_range",
+      "property_type": "apartment",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": "Sob responsabilidade do comprador, quando o débito for inferior a 10% do valor de avaliação. A CAIXA paga integralmente quando o débito for superior a 10% do valor de avaliação."
+    },
+    "caixa/9000000000004": {
+      "accepts_fgts": null,
+      "address": "RUA SEM CADASTRO FICTICIA, N. 9",
+      "appraisal_cents": 42000000,
+      "area_land_m2": "150.00",
+      "area_m2": "90.00",
+      "area_private_m2": "90.00",
+      "area_total_m2": "90.00",
+      "bedrooms": 3,
+      "cash_only": null,
+      "city_name": "SAO PAULO",
+      "city_slug": "sao-paulo",
+      "compared_price_cents": 30000000,
+      "condo_debt_rule": null,
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000004",
+      "edital_url": null,
+      "estimate": null,
+      "events": [],
+      "external_id": "9000000000004",
+      "financing_accepted": false,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 30000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        },
+        {
+          "after": "direct_online",
+          "before": "auction_sfi",
+          "kind": "modality_changed",
+          "on": "2026-11-27"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 30000000,
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "direct_online",
+      "neighborhood": null,
+      "neighborhood_raw": "JARDIM INEXISTENTE",
+      "next_event": null,
+      "no_estimate_reason": "unmatched",
+      "occupancy": null,
+      "parking": null,
+      "photo_count": null,
+      "price_vs_estimate": null,
+      "property_type": "house",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": null
+    },
+    "caixa/9000000000005": {
+      "accepts_fgts": null,
+      "address": "RUA DOS CEDROS FICTICIOS, N. S/N, LT 4 QD 2",
+      "appraisal_cents": 40000000,
+      "area_land_m2": "300.00",
+      "area_m2": null,
+      "area_private_m2": null,
+      "area_total_m2": null,
+      "bedrooms": null,
+      "cash_only": null,
+      "city_name": "SAO PAULO",
+      "city_slug": "sao-paulo",
+      "compared_price_cents": 25000000,
+      "condo_debt_rule": null,
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000005",
+      "edital_url": null,
+      "estimate": null,
+      "events": [],
+      "external_id": "9000000000005",
+      "financing_accepted": false,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 25000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 25000000,
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "open_bid",
+      "neighborhood": {
+        "name": "Aclimação",
+        "slug": "aclimacao"
+      },
+      "neighborhood_raw": "ACLIMACAO",
+      "next_event": null,
+      "no_estimate_reason": "kind_not_valued",
+      "occupancy": null,
+      "parking": null,
+      "photo_count": null,
+      "price_vs_estimate": null,
+      "property_type": "land",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": null
+    },
+    "caixa/9000000000006": {
+      "accepts_fgts": null,
+      "address": "RUA EXEMPLO DO INTERIOR, N. 100, APTO 2",
+      "appraisal_cents": 30000000,
+      "area_land_m2": null,
+      "area_m2": "48.00",
+      "area_private_m2": "48.00",
+      "area_total_m2": "60.00",
+      "bedrooms": 2,
+      "cash_only": null,
+      "city_name": "RIBEIRAO PRETO",
+      "city_slug": "ribeirao-preto",
+      "compared_price_cents": 21000000,
+      "condo_debt_rule": null,
+      "delisted_on": null,
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000006",
+      "edital_url": null,
+      "estimate": null,
+      "events": [],
+      "external_id": "9000000000006",
+      "financing_accepted": true,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 21000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-11-27",
+      "list_price_cents": 21000000,
+      "market_source": null,
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "online",
+      "neighborhood": null,
+      "neighborhood_raw": "CENTRO EXEMPLO",
+      "next_event": null,
+      "no_estimate_reason": "not_covered",
+      "occupancy": null,
+      "parking": null,
+      "photo_count": null,
+      "price_vs_estimate": null,
+      "property_type": "apartment",
+      "source": "caixa",
+      "state": "SP",
+      "status": "active",
+      "tax_debt_rule": null
+    },
+    "caixa/9000000000007": {
+      "accepts_fgts": null,
+      "address": "RUA FICTICIA DO RIO, N. 7, APTO 101",
+      "appraisal_cents": 52000000,
+      "area_land_m2": null,
+      "area_m2": "62.00",
+      "area_private_m2": "62.00",
+      "area_total_m2": "80.00",
+      "bedrooms": 3,
+      "cash_only": null,
+      "city_name": "RIO DE JANEIRO",
+      "city_slug": "rio-de-janeiro",
+      "compared_price_cents": 38000000,
+      "condo_debt_rule": null,
+      "delisted_on": "2026-11-27",
+      "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000007",
+      "edital_url": null,
+      "estimate": null,
+      "events": [],
+      "external_id": "9000000000007",
+      "financing_accepted": false,
+      "first_seen_on": "2026-10-14",
+      "history": [
+        {
+          "after": 38000000,
+          "before": null,
+          "kind": "listed",
+          "on": "2026-10-14"
+        },
+        {
+          "after": null,
+          "before": null,
+          "kind": "delisted",
+          "on": "2026-11-27"
+        }
+      ],
+      "is_demo": true,
+      "last_seen_on": "2026-10-14",
+      "list_price_cents": 38000000,
+      "market_source": null,
+      "min_price_1st_cents": null,
+      "min_price_2nd_cents": null,
+      "modality": "direct_online",
+      "neighborhood": null,
+      "neighborhood_raw": "BAIRRO EXEMPLO",
+      "next_event": null,
+      "no_estimate_reason": "not_covered",
+      "occupancy": null,
+      "parking": null,
+      "photo_count": null,
+      "price_vs_estimate": null,
+      "property_type": "apartment",
+      "source": "caixa",
+      "state": "RJ",
+      "status": "delisted",
+      "tax_debt_rule": null
+    }
+  },
+  "lists": {
+    "SP/ribeirao-preto": {
+      "estimates_available": false,
+      "items": [
+        {
+          "address": "RUA EXEMPLO DO INTERIOR, N. 100, APTO 2",
+          "appraisal_cents": 30000000,
+          "area_land_m2": null,
+          "area_m2": "48.00",
+          "bedrooms": 2,
+          "city_name": "RIBEIRAO PRETO",
+          "city_slug": "ribeirao-preto",
+          "compared_price_cents": 21000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000006",
+          "estimate": null,
+          "external_id": "9000000000006",
+          "financing_accepted": true,
+          "is_demo": true,
+          "list_price_cents": 21000000,
+          "min_price_1st_cents": null,
+          "min_price_2nd_cents": null,
+          "modality": "online",
+          "neighborhood": null,
+          "neighborhood_raw": "CENTRO EXEMPLO",
+          "next_event": null,
+          "no_estimate_reason": "not_covered",
+          "parking": null,
+          "price_vs_estimate": null,
+          "property_type": "apartment",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        }
+      ],
+      "list_generated_on": "2026-11-26",
+      "market_source": null,
+      "modality_counts": [
+        {
+          "count": 1,
+          "key": "online"
+        }
+      ],
+      "total": 1
+    },
+    "SP/sao-paulo": {
+      "estimates_available": true,
+      "items": [
+        {
+          "address": "AVENIDA DOS IPES FICTICIOS, N. 45, APTO 12",
+          "appraisal_cents": 70000000,
+          "area_land_m2": null,
+          "area_m2": "50.00",
+          "bedrooms": 2,
+          "city_name": "SAO PAULO",
+          "city_slug": "sao-paulo",
+          "compared_price_cents": 45000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000001",
+          "estimate": {
+            "area_band": "50-80",
+            "center_cents": 79500000,
+            "comparables": 40,
+            "confidence": "alta",
+            "high_cents": 85100000,
+            "low_cents": 71900000,
+            "window_end": "2026-08-31"
+          },
+          "external_id": "9000000000001",
+          "financing_accepted": true,
+          "is_demo": true,
+          "list_price_cents": 45000000,
+          "min_price_1st_cents": null,
+          "min_price_2nd_cents": null,
+          "modality": "direct_online",
+          "neighborhood": {
+            "name": "Vila Mariana",
+            "slug": "vila-mariana"
+          },
+          "neighborhood_raw": "VILA MARIANA",
+          "next_event": null,
+          "no_estimate_reason": null,
+          "parking": 1,
+          "price_vs_estimate": "below_range",
+          "property_type": "apartment",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        },
+        {
+          "address": "RUA DAS ACACIAS FICTICIAS, N. 120, APTO 31",
+          "appraisal_cents": 76000000,
+          "area_land_m2": null,
+          "area_m2": "52.00",
+          "bedrooms": 2,
+          "city_name": "SAO PAULO",
+          "city_slug": "sao-paulo",
+          "compared_price_cents": 61000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000002",
+          "estimate": {
+            "area_band": "50-80",
+            "center_cents": 81900000,
+            "comparables": 40,
+            "confidence": "alta",
+            "high_cents": 87200000,
+            "low_cents": 74700000,
+            "window_end": "2026-08-31"
+          },
+          "external_id": "9000000000002",
+          "financing_accepted": false,
+          "is_demo": true,
+          "list_price_cents": 82000000,
+          "min_price_1st_cents": 82000000,
+          "min_price_2nd_cents": 61000000,
+          "modality": "auction_sfi",
+          "neighborhood": {
+            "name": "Vila Mariana",
+            "slug": "vila-mariana"
+          },
+          "neighborhood_raw": "VILA MARIANA",
+          "next_event": {
+            "label": "1º Leilão",
+            "starts_at": "2026-12-15T10:00:00-03:00"
+          },
+          "no_estimate_reason": null,
+          "parking": 1,
+          "price_vs_estimate": "below_range",
+          "property_type": "apartment",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        },
+        {
+          "address": "ALAMEDA DAS PALMEIRAS FICTICIAS, N. 10, APTO 5",
+          "appraisal_cents": 90000000,
+          "area_land_m2": null,
+          "area_m2": "55.00",
+          "bedrooms": 2,
+          "city_name": "SAO PAULO",
+          "city_slug": "sao-paulo",
+          "compared_price_cents": 60000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000003",
+          "estimate": {
+            "area_band": "50-80",
+            "center_cents": 85300000,
+            "comparables": 40,
+            "confidence": "alta",
+            "high_cents": 94000000,
+            "low_cents": 77500000,
+            "window_end": "2026-08-31"
+          },
+          "external_id": "9000000000003",
+          "financing_accepted": false,
+          "is_demo": true,
+          "list_price_cents": 60000000,
+          "min_price_1st_cents": null,
+          "min_price_2nd_cents": null,
+          "modality": "open_bid",
+          "neighborhood": {
+            "name": "Moema",
+            "slug": "moema"
+          },
+          "neighborhood_raw": "MOEMA",
+          "next_event": {
+            "label": "Licitação Aberta",
+            "starts_at": "2026-12-10T10:00:00-03:00"
+          },
+          "no_estimate_reason": null,
+          "parking": null,
+          "price_vs_estimate": "below_range",
+          "property_type": "apartment",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        },
+        {
+          "address": "RUA SEM CADASTRO FICTICIA, N. 9",
+          "appraisal_cents": 42000000,
+          "area_land_m2": "150.00",
+          "area_m2": "90.00",
+          "bedrooms": 3,
+          "city_name": "SAO PAULO",
+          "city_slug": "sao-paulo",
+          "compared_price_cents": 30000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000004",
+          "estimate": null,
+          "external_id": "9000000000004",
+          "financing_accepted": false,
+          "is_demo": true,
+          "list_price_cents": 30000000,
+          "min_price_1st_cents": null,
+          "min_price_2nd_cents": null,
+          "modality": "direct_online",
+          "neighborhood": null,
+          "neighborhood_raw": "JARDIM INEXISTENTE",
+          "next_event": null,
+          "no_estimate_reason": "unmatched",
+          "parking": null,
+          "price_vs_estimate": null,
+          "property_type": "house",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        },
+        {
+          "address": "RUA DOS CEDROS FICTICIOS, N. S/N, LT 4 QD 2",
+          "appraisal_cents": 40000000,
+          "area_land_m2": "300.00",
+          "area_m2": null,
+          "bedrooms": null,
+          "city_name": "SAO PAULO",
+          "city_slug": "sao-paulo",
+          "compared_price_cents": 25000000,
+          "detail_url": "https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=9000000000005",
+          "estimate": null,
+          "external_id": "9000000000005",
+          "financing_accepted": false,
+          "is_demo": true,
+          "list_price_cents": 25000000,
+          "min_price_1st_cents": null,
+          "min_price_2nd_cents": null,
+          "modality": "open_bid",
+          "neighborhood": {
+            "name": "Aclimação",
+            "slug": "aclimacao"
+          },
+          "neighborhood_raw": "ACLIMACAO",
+          "next_event": null,
+          "no_estimate_reason": "kind_not_valued",
+          "parking": null,
+          "price_vs_estimate": null,
+          "property_type": "land",
+          "source": "caixa",
+          "state": "SP",
+          "status": "active"
+        }
+      ],
+      "list_generated_on": "2026-11-26",
+      "market_source": {
+        "data_through": "2026-09-01",
+        "refreshed_at": "2026-11-28T12:34:07.052859Z",
+        "window_end": "2026-08-31"
+      },
+      "modality_counts": [
+        {
+          "count": 2,
+          "key": "direct_online"
+        },
+        {
+          "count": 2,
+          "key": "open_bid"
+        },
+        {
+          "count": 1,
+          "key": "auction_sfi"
+        }
+      ],
+      "total": 5
+    }
+  }
+}

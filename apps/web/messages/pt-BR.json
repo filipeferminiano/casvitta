@@ -1475,8 +1475,8 @@
       "blocked": "Você já pode montar o anúncio. Ele só é publicado depois que confirmarmos seu CRECI.",
       "open": "Montar meu primeiro anúncio",
       "error": "Não conseguimos abrir os Anúncios. Tente de novo em alguns segundos.",
-      "blockedPage": "Você já pode montar sua página. Ela entra no ar depois que confirmarmos seu CRECI, em até 1 dia útil.",
-      "openPage": "Montar minha página"
+      "openPage": "Montar minha página",
+      "blockedPage": "Você já pode montar sua página. Ela entra no ar depois que confirmarmos seu CRECI, em até 1 dia útil."
     },
     "aside": {
       "plan": "Seu plano",
@@ -4078,6 +4078,7 @@
           "broker_page": "Página com CRECI (seunome.casvitta.com.br)",
           "active_properties": "Imóveis ativos no site Casvitta e na página",
           "unbranded_page": "Página sem a marca Casvitta",
+          "page_collections": "Seleções e “Vi no Instagram” na página",
           "custom_domain": "Domínio próprio",
           "page_per_broker": "Página para cada corretor",
           "users": "Usuários",
@@ -4100,8 +4101,7 @@
           "saved_search_alerts": "Alertas de busca salva",
           "reports": "Relatório de contatos e visitas",
           "included_highlights_month": "Destaques de 7 dias inclusos",
-          "highlights_one_off": "Destaques avulsos ({short} / {long})",
-          "page_collections": "Seleções e “Vi no Instagram” na página"
+          "highlights_one_off": "Destaques avulsos ({short} / {long})"
         },
         "reports": {
           "basic": "básico",
@@ -5195,6 +5195,250 @@
       "confirmText": "São {price} a mais por mês. Hoje é cobrado só o proporcional aos dias que faltam no período. O pacote vale assim que o pagamento passar.",
       "confirm": "Adicionar pacote",
       "pending": "O pagamento do pacote não passou. Atualize o cartão em \"Gerenciar pagamento\" e tente de novo."
+    }
+  },
+  "bankListings": {
+    "meta": {
+      "title": "Imóveis da CAIXA e leilões em {city}",
+      "description": "Imóveis que a CAIXA vende diretamente, atualizados todo dia, com o que pagaram por imóveis parecidos na região e o número de vendas.",
+      "detailTitle": "{type} · {place} · {city} · Imóvel da CAIXA",
+      "detailTitleNoPlace": "{type} · {city} · Imóvel da CAIXA",
+      "detailDescription": "{modality} · {price}. Venda feita pela CAIXA. Veja o que pagaram por imóveis parecidos na região, as condições e o histórico."
+    },
+    "crumbs": {
+      "label": "Você está em",
+      "home": "Casvitta",
+      "buy": "Comprar",
+      "list": "Imóveis da CAIXA"
+    },
+    "notSeller": "A venda é feita pela CAIXA. A Casvitta não realiza leilões nem recebe pagamentos.",
+    "saleByCaixa": "Venda pela CAIXA",
+    "photos": "Fotos na página da CAIXA",
+    "newTab": "(abre o site da CAIXA em outra aba)",
+    "modality": {
+      "direct_online": "Venda Direta Online",
+      "online": "Venda Online",
+      "open_bid": "Licitação Aberta",
+      "auction_sfi": "Leilão SFI",
+      "other": "Outra modalidade"
+    },
+    "type": {
+      "apartment": "Apartamento",
+      "house": "Casa",
+      "land": "Terreno",
+      "commercial": "Comercial",
+      "rural": "Rural",
+      "other": "Imóvel"
+    },
+    "typePlural": {
+      "apartment": "apartamentos",
+      "house": "casas",
+      "land": "terrenos",
+      "commercial": "imóveis comerciais",
+      "rural": "imóveis rurais",
+      "other": "imóveis"
+    },
+    "yesNo": {
+      "yes": "Sim",
+      "no": "Não",
+      "unknown": "Não informado"
+    },
+    "specs": {
+      "bedrooms": "{n, plural, one {# quarto} other {# quartos}}",
+      "parking": "{n, plural, one {# vaga} other {# vagas}}",
+      "privateArea": "{area} de área privativa",
+      "landArea": "{area} de terreno"
+    },
+    "comparison": {
+      "below_range": "Abaixo das vendas registradas na região",
+      "within_range": "Dentro das vendas registradas na região",
+      "above_range": "Acima das vendas registradas na região"
+    },
+    "confidence": {
+      "alta": "alta",
+      "media": "média",
+      "baixa": "baixa"
+    },
+    "noEstimate": {
+      "prefix": "Sem estimativa:",
+      "not_covered": "Ainda não temos vendas registradas para esta cidade",
+      "kind_not_valued": "Estimativa só para apartamentos e casas",
+      "no_area": "Área não informada pela CAIXA",
+      "few_sales": "Poucas vendas registradas nesta região para estimar",
+      "awaiting_detail": "A comparação aparece quando lermos o preço do 2º leilão na página da CAIXA",
+      "unmatched": "Não localizamos este endereço nos nossos dados de vendas",
+      "hint": "Você ainda pode ver os preços pagos no bairro."
+    },
+    "card": {
+      "price": "Preço",
+      "minBid": "Lance mínimo",
+      "first": "1º leilão",
+      "second": "2º leilão",
+      "soon": "Em breve",
+      "anytime": "Proposta a qualquer momento",
+      "atCaixa": "Proposta direto na CAIXA",
+      "bidOn": "Licitação {date} {time}",
+      "stepOn": "{step} {date} {time}",
+      "appraisal": "Avaliação da CAIXA:",
+      "financing": "Financiamento:",
+      "marker": "Preço CAIXA",
+      "paid": "Pagaram {low} – {high} · a partir de {n} vendas · confiança {confidence}",
+      "barLabel": "{marker} {price}; pagaram por parecidos de {low} a {high}"
+    },
+    "estimate": {
+      "title": "Quanto pagaram por aqui",
+      "badge": "Estimativa · não é laudo",
+      "markerCaixa": "Preço da CAIXA {price}",
+      "markerSecond": "Preço do 2º leilão {price}",
+      "paidLabel": "Pagaram por parecidos",
+      "band": {
+        "upTo": "{type} de até {max} m² na região",
+        "between": "{type} de {min} a {max} m² na região",
+        "from": "{type} a partir de {min} m² na região",
+        "none": "{type} parecidos na região"
+      },
+      "salesLabel": "Vendas na base",
+      "salesValue": "a partir de {n}",
+      "salesCaption": "registradas na Prefeitura",
+      "confidenceLabel": "Confiança",
+      "window": "vendas até {month}",
+      "notAdvice": "Não é recomendação. A comparação usa o preço da CAIXA; no leilão SFI, o 1º leilão costuma ser a dívida e fica acima da avaliação.",
+      "notAdviceSfi": "Não é recomendação. A comparação usa o preço do 2º leilão; no leilão SFI, o 1º leilão costuma ser a dívida e fica acima da avaliação.",
+      "source": "Fonte: Prefeitura de São Paulo — guias de ITBI",
+      "updated": "Atualizado em {date}",
+      "neighborhoodLink": "Ver preços em {name}"
+    },
+    "risk": {
+      "title": "Antes de dar um lance",
+      "items": {
+        "0": "O imóvel pode estar ocupado, e a desocupação pode levar tempo",
+        "1": "Dívidas de condomínio e IPTU podem ficar com o comprador, conforme o edital",
+        "2": "Os prazos de pagamento costumam ser curtos",
+        "3": "Nem todo imóvel aceita financiamento ou FGTS"
+      },
+      "lawyer": "Leia o edital e, se puder, consulte um advogado."
+    },
+    "list": {
+      "title": "Imóveis da CAIXA e leilões em {city}",
+      "lead": "Imóveis que a CAIXA vende diretamente, atualizados todo dia. Ao lado do preço, mostramos quanto as pessoas pagaram por imóveis parecidos na região, com o número de vendas.",
+      "count": "<strong>{count, plural, one {# imóvel} other {# imóveis}}</strong> em {city}",
+      "listDate": "lista da CAIXA de {date}",
+      "sortLabel": "Ordenar:",
+      "sort": {
+        "recent": "Mais recentes",
+        "price": "Menor preço",
+        "date": "Data do leilão"
+      },
+      "filters": {
+        "label": "Filtros",
+        "city": "Cidade",
+        "neighborhood": "Bairro",
+        "allNeighborhoods": "Todos",
+        "modality": "Modalidade",
+        "allModalities": "Todas",
+        "type": "Tipo",
+        "allTypes": "Todos",
+        "price": "Valor",
+        "anyPrice": "Qualquer valor",
+        "upTo": "Até {amount}",
+        "submit": "Buscar",
+        "financing": "Aceita financiamento",
+        "fgts": "Aceita FGTS",
+        "belowRange": "Abaixo das vendas registradas",
+        "modalityChips": "Filtrar por modalidade",
+        "all": "Todas"
+      },
+      "howToRead": {
+        "title": "Como ler a barra:",
+        "body": "a faixa é o que pagaram por imóveis parecidos (mesmo tipo e tamanho, na região), segundo as guias de ITBI da Prefeitura. ▼ é o preço da CAIXA; no leilão SFI, o do 2º leilão. Estimativa · não é laudo. Não é recomendação.",
+        "window": "Vendas até {month}"
+      },
+      "noEstimatesCity": "Ainda não temos vendas registradas para esta cidade. Os imóveis aparecem sem a comparação de preços.",
+      "emptyCity": {
+        "title": "A CAIXA não tem imóveis à venda em {city} com esses filtros hoje",
+        "description": "A lista muda todo dia. Crie um aviso e mandamos quando entrar um."
+      },
+      "zero": {
+        "title": "Nenhum imóvel com esses filtros",
+        "financing": "Tente tirar “Aceita financiamento”: só 6% dos imóveis da CAIXA aceitam.",
+        "generic": "Tente tirar um filtro ou escolher outro bairro.",
+        "clear": "Limpar filtros"
+      },
+      "unknownNeighborhood": "Não encontramos esse bairro em {city}. Mostrando a cidade toda.",
+      "createAlert": "Criar aviso",
+      "loading": "Carregando os imóveis da CAIXA…",
+      "pagination": {
+        "label": "Páginas",
+        "previous": "Anterior",
+        "next": "Próxima",
+        "page": "Página {page} de {pages}"
+      }
+    },
+    "alert": {
+      "title": "Avise-me de imóveis parecidos",
+      "description": "Quando entrar um imóvel da CAIXA que combina com você, avisamos pelo WhatsApp.",
+      "consent": "Aceito receber avisos de imóveis pelo WhatsApp. Posso sair a qualquer momento.",
+      "submit": "Criar aviso"
+    },
+    "detail": {
+      "caixaNumber": "Imóvel CAIXA nº {id}",
+      "price": "Preço",
+      "anytime": "Proposta direto na CAIXA, a qualquer momento",
+      "atCaixa": "Proposta direto na CAIXA",
+      "minBid": "Lance mínimo",
+      "bidAt": "Licitação em {date} às {time}",
+      "bidDateSoon": "Data da licitação: confira no edital",
+      "first": "1º leilão",
+      "second": "2º leilão",
+      "next": "Próximo",
+      "later": "Depois",
+      "past": "Data passou",
+      "dateSoon": "Data em breve",
+      "afterFirst": "Após {date}, vale o 2º leilão. Não sabemos se houve lance no 1º; confira na CAIXA.",
+      "secondSoon": "Em breve",
+      "secondSoonHint": "O valor do 2º leilão aparece quando lermos a página do imóvel na CAIXA.",
+      "appraisal": "Avaliação da CAIXA:",
+      "actions": {
+        "label": "Ações",
+        "view": "Ver na CAIXA",
+        "edital": "Baixar edital",
+        "alert": "Avise-me de imóveis parecidos"
+      },
+      "removed": {
+        "title": "Este imóvel saiu da lista da CAIXA em {date}.",
+        "body": "As informações abaixo são de quando ele estava à venda."
+      },
+      "conditions": {
+        "title": "Condições",
+        "financing": "Aceita financiamento",
+        "fgts": "Aceita FGTS",
+        "cashOnly": "Só à vista",
+        "condo": "Condomínio em atraso",
+        "tax": "IPTU em atraso",
+        "occupancy": "Ocupação",
+        "occupancyValue": "Não informado · confira no edital ou com a CAIXA"
+      },
+      "history": {
+        "title": "Histórico",
+        "listed": "Apareceu na lista da CAIXA",
+        "price": "Preço",
+        "change": "{before} → {after} em {date}",
+        "modality": "Modalidade",
+        "delisted": "Saiu da lista da CAIXA",
+        "relisted": "Voltou para a lista da CAIXA",
+        "unchanged": "sem mudança até {date}"
+      }
+    },
+    "neighborhood": {
+      "title": "Imóveis da CAIXA em {name}",
+      "lead": "Vendidos pela CAIXA, comparados com o que pagaram no bairro.",
+      "all": "Ver todos os {count}",
+      "note": "Estimativa · não é laudo. Não é recomendação."
+    },
+    "searchTab": {
+      "label": "Quem vende",
+      "brokers": "Anúncios de corretores",
+      "caixa": "Imóveis da CAIXA"
     }
   }
 }

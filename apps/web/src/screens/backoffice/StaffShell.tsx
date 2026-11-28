@@ -11,6 +11,7 @@ import {
   FileText,
   Globe,
   House,
+  Landmark,
   LayoutGrid,
   Receipt,
   Search,
@@ -36,6 +37,7 @@ export const BO_PATHS = {
   creci: '/creci',
   captures: '/captacoes',
   moderation: '/moderacao',
+  bankListings: '/bancos',
   pages: '/paginas',
   accounts: '/contas',
   revenue: '/receita',
@@ -51,6 +53,7 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   creci: FileText,
   captures: Users,
   moderation: ClipboardList,
+  bankListings: Landmark,
   pages: Globe,
   accounts: LayoutGrid,
   revenue: Receipt,
@@ -63,6 +66,7 @@ const SEGMENT: Record<string, BoModule> = {
   creci: 'creci',
   captacoes: 'captures',
   moderacao: 'moderation',
+  bancos: 'bankListings',
   paginas: 'pages',
   contas: 'accounts',
   receita: 'revenue',
@@ -107,7 +111,7 @@ export function StaffShell({ children }: { children: ReactNode }) {
     {
       key: 'operation',
       label: t('groups.operation'),
-      items: [item('creci'), item('captures'), item('moderation')],
+      items: [item('creci'), item('captures'), item('moderation'), item('bankListings')],
     },
     ...(me?.modules.includes('prospecting') && can(me, 'prospecting.view')
       ? [
