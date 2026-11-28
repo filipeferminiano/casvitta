@@ -8,9 +8,7 @@
       "containerId": "287070416",
       "name": "www.casvitta.com.br",
       "publicId": "GTM-KT3NQN2G",
-      "usageContext": [
-        "WEB"
-      ]
+      "usageContext": ["WEB"]
     },
     "tag": [
       {
@@ -567,9 +565,7 @@
             ]
           }
         ],
-        "firingTriggerId": [
-          "9500"
-        ],
+        "firingTriggerId": ["9500"],
         "tagFiringOption": "ONCE_PER_EVENT"
       },
       {
@@ -606,9 +602,7 @@
             ]
           }
         ],
-        "firingTriggerId": [
-          "2147479573"
-        ],
+        "firingTriggerId": ["2147479573"],
         "tagFiringOption": "ONCE_PER_EVENT"
       }
     ],
