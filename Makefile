@@ -105,7 +105,7 @@ STRIPE_KEY_SECRET ?= stripe_test_secret_key
 STRIPE_WEBHOOK_SECRET_NAME ?= stripe_test_webhook_secret
 BILLING_ALLOWLIST_SECRET ?= casvitta-billing-allowed-emails
 # Imóveis da CAIXA (docs/runbooks/bank-listings.md): public endpoints, and the daily job.
-BANK_LISTINGS_PUBLIC ?= true
+BANK_LISTINGS_PUBLIC ?= false
 secret-exists = $(shell gcloud secrets describe $(1) --project $(GCP_PROJECT) --format='value(name)' >/dev/null 2>&1 && echo $(1))
 deploy-api: ## Build apps/api, run migrations (Cloud Run job) and deploy casvitta-api
 	$(eval TAG := $(shell git rev-parse --short HEAD))
