@@ -82,6 +82,15 @@ How to use them:
 | `59-auction-landing-desktop` | J9 · Leilão (captura) | desktop 1440px |
 | `60-auction-landing-mobile` | J10 · Leilão mobile | mobile 390px |
 | `61-auction-confirmation-mobile` | J11 · Leilão confirmação | mobile 390px |
+| `62-bank-listings-search-desktop` | P1 · Imóveis da CAIXA e leilões (listagem, substitui J9) | desktop 1440px |
+| `62b-bank-listings-map-desktop` | P1 · Imóveis da CAIXA · visão mapa | desktop 1440px |
+| `63-bank-listings-search-mobile` | P1 · Imóveis da CAIXA (substitui J10) | mobile 390px |
+| `64-bank-listings-search-states` | P1 · estados (sem imóveis, filtros sem resultado, cidade sem dados de preço, carregando) + variantes do preço SFI no card | board 1440px |
+| `65-bank-listing-detail-desktop` | P2 · Detalhe do imóvel da CAIXA (Leilão SFI) | desktop 1440px |
+| `66-bank-listing-detail-mobile` | P2 · Detalhe | mobile 390px |
+| `67-bank-listing-detail-states` | P2 · bloco de preço por modalidade, SFI antes da leitura, comparação abaixo/dentro/acima, 5 motivos sem estimativa, removido, histórico, variante B da ação | board 1440px |
+| `68-neighborhood-bank-module` | P3 · Módulo "Imóveis da CAIXA em [bairro]" na página de preço do bairro | desktop 1440px |
+| `69-search-results-bank-chip` | P4 · CAIXA na busca do marketplace: opção A (chip) e B (aba) | board 1440px |
 
 ## Programmatic SEO pages
 

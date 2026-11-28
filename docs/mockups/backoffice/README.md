@@ -30,3 +30,9 @@ Build prompt: `docs/prompts/PROMPT_BACKOFFICE_BUILD.md`.
 | `16-network-tests-adoption` | PS9 · Network message tests, guardrails, adoption of alerts/signs/owner reports | later |
 
 Build prompt for these: `docs/prompts/PROMPT_CRM_BUILD.md`.
+
+## Bank-owned properties (staff) — BO23
+
+| File | Screen | Data today |
+|---|---|---|
+| `23-bank-listings` · `-readonly` · `-states` | BO23 · Imóveis de bancos (CAIXA): saúde da execução, contagens, qualidade em SP, tabela; nunca rodou, falhou (count_jump), bloqueado (403), formato mudou, só leitura | later |
