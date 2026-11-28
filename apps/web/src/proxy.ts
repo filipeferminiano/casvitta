@@ -6,6 +6,7 @@ import {
   isCustomDomainCandidate,
   resolveSite,
   routeRequest,
+  withoutTrailingSlash,
   type Site,
 } from '@/lib/hosts';
 import { isLive } from '@/lib/live';
@@ -17,10 +18,17 @@ const APP_SUBDOMAIN = process.env.APP_SUBDOMAIN ?? 'app';
 export async function proxy(request: NextRequest) {
   const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
   const apex = canonicalHost(host, ROOT_DOMAIN);
+  // Next's own trailing-slash redirect is off (next.config.ts, for PostHog's /ingest): do it here.
+  const trimmed = withoutTrailingSlash(request.nextUrl.pathname);
   if (apex) {
-    // One hop, permanent: https://www.casvitta.com.br/x?y -> https://casvitta.com.br/x?y
-    const target = `https://${apex}${request.nextUrl.pathname}${request.nextUrl.search}`;
-    return NextResponse.redirect(target, 301);
+    // One hop, permanent: https://www.casvitta.com.br/x/?y -> https://casvitta.com.br/x?y
+    const path = trimmed ?? request.nextUrl.pathname;
+    return NextResponse.redirect(`https://${apex}${path}${request.nextUrl.search}`, 301);
+  }
+  if (trimmed) {
+    // On the host the visitor asked for (app., {slug}., custom domains).
+    const url = new URL(trimmed + request.nextUrl.search, `${request.nextUrl.protocol}//${host}`);
+    return NextResponse.redirect(url, 308);
   }
   let site: Site = resolveSite(host, ROOT_DOMAIN, APP_SUBDOMAIN);
   // A broker's own domain serves their page (active domains only; see lib/custom-domains).
@@ -76,6 +84,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals and files with an extension (static assets, icons).
-  matcher: ['/((?!_next/|api/|.*\\..*).*)'],
+  // Skip Next internals, the PostHog rewrite (/ingest) and files with an extension (assets, icons).
+  matcher: ['/((?!_next/|api/|ingest/|.*\\..*).*)'],
 };

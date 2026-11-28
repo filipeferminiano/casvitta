@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { canonicalHost, isCustomDomainCandidate, resolveSite, routeRequest } from './hosts.ts';
+import {
+  canonicalHost,
+  isCustomDomainCandidate,
+  resolveSite,
+  routeRequest,
+  withoutTrailingSlash,
+} from './hosts.ts';
 
 const ROOT = 'casvitta.com.br';
 
@@ -116,5 +122,17 @@ describe('canonicalHost', () => {
     expect(canonicalHost('casvitta.com.br', 'casvitta.com.br')).toBeNull();
     expect(canonicalHost('app.casvitta.com.br', 'casvitta.com.br')).toBeNull();
     expect(canonicalHost('www.marianaimoveis.com.br', 'casvitta.com.br')).toBeNull();
+  });
+});
+
+describe('withoutTrailingSlash', () => {
+  it.each([
+    ['/', null],
+    ['/comprar', null],
+    ['/comprar/', '/comprar'],
+    ['/imovel/apto-vila-mariana//', '/imovel/apto-vila-mariana'],
+    ['//', '/'],
+  ])('%s', (path, expected) => {
+    expect(withoutTrailingSlash(path)).toBe(expected);
   });
 });

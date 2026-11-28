@@ -77,6 +77,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_GTM_ID: '' # no tracking from CI or e2e
+          NEXT_PUBLIC_POSTHOG_KEY: ''
       - run: pnpm build-storybook
 
   e2e:
@@ -96,6 +97,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: '1'
           NEXT_PUBLIC_GTM_ID: '' # no tracking from CI or e2e
+          NEXT_PUBLIC_POSTHOG_KEY: ''
       - run: pnpm --filter @casvitta/web e2e
       - if: failure()
         uses: actions/upload-artifact@v7

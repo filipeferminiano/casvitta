@@ -39,7 +39,7 @@ test:
 check: lint typecheck test ## ruff, mypy, pytest, prettier, eslint, tsc, vitest
 
 e2e: ## Build the web app and run Playwright (needs `pnpm --filter @casvitta/web exec playwright install chromium` once)
-	NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GTM_ID= NEXT_PUBLIC_LIVE=market API_INTERNAL_URL=http://127.0.0.1:8100 pnpm --filter @casvitta/web build
+	NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GTM_ID= NEXT_PUBLIC_POSTHOG_KEY= NEXT_PUBLIC_LIVE=market API_INTERNAL_URL=http://127.0.0.1:8100 pnpm --filter @casvitta/web build
 	pnpm --filter @casvitta/web e2e
 
 storybook: ## Component library on :6006
@@ -79,6 +79,8 @@ ADMIN_TOKEN_ENABLED ?= false
 # Areas the web build reads from the API (apps/web/src/lib/live.ts), '+'-separated.
 WEB_LIVE ?= interest+accounts+market+bank
 GOOGLE_SITE_VERIFICATION ?=
+# PostHog project key (public phc_…, US Cloud); empty deploys the site without PostHog.
+POSTHOG_KEY ?=
 # IndexNow key (public by design, served at /indexnow-key.txt). Read from Secret Manager when it
 # exists; deploys work without it. Create once: openssl rand -hex 16 | gcloud secrets create casvitta-indexnow-key --data-file=-
 INDEXNOW_SECRET ?= casvitta-indexnow-key
@@ -86,7 +88,7 @@ indexnow-key = $(shell gcloud secrets versions access latest --secret=$(INDEXNOW
 deploy-web: ## Build apps/web on Cloud Build and deploy it to Cloud Run (casvitta-web)
 	$(eval TAG := $(shell git rev-parse --short HEAD))
 	$(eval INDEXNOW_KEY := $(indexnow-key))
-	gcloud builds submit --project $(GCP_PROJECT) --region $(GCP_REGION) --config infra/cloudbuild/web.yaml --substitutions=_SITE_URL=$(WEB_URL),_TAG=$(TAG),_LIVE=$(WEB_LIVE),_GOOGLE_SITE_VERIFICATION=$(GOOGLE_SITE_VERIFICATION) .
+	gcloud builds submit --project $(GCP_PROJECT) --region $(GCP_REGION) --config infra/cloudbuild/web.yaml --substitutions=_SITE_URL=$(WEB_URL),_TAG=$(TAG),_LIVE=$(WEB_LIVE),_GOOGLE_SITE_VERIFICATION=$(GOOGLE_SITE_VERIFICATION),_POSTHOG_KEY=$(POSTHOG_KEY) .
 	gcloud run deploy casvitta-web --project $(GCP_PROJECT) --region $(GCP_REGION) --image $(GCP_REGION)-docker.pkg.dev/$(GCP_PROJECT)/casvitta/web:$(TAG) --port 8080 --memory 512Mi --cpu 1 --min-instances 0 --max-instances 3 --allow-unauthenticated --set-env-vars ROOT_DOMAIN=$(subst https://,,$(WEB_URL)),APP_SUBDOMAIN=app,API_INTERNAL_URL=$(API_URL)$(if $(INDEXNOW_KEY),$(comma)INDEXNOW_KEY=$(INDEXNOW_KEY))
 
 indexnow: ## Submit the live sitemap(s) to IndexNow (Bing and others): make indexnow [SITEMAPS="url ..."]

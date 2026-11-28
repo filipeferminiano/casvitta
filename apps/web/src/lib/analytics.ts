@@ -1,11 +1,14 @@
 /**
- * Analytics through Google Tag Manager (GTM container in config). Events are pushed to
- * `window.dataLayer` as `{ event, ...params }`; GA4 tags are configured inside GTM
+ * Analytics through Google Tag Manager (GTM container in config) and PostHog. Events are pushed
+ * to `window.dataLayer` as `{ event, ...params }` (GA4 tags are configured inside GTM) and sent to
+ * PostHog with the same name and params, except `page_view`, which PostHog gets as `$pageview`
  * (see docs/analytics.md). Product decision: tracking is on by default, no consent banner.
  *
  * Never put personal data in params: no names, phones, emails, CEPs or free text typed by
  * people. Ids are slugs or kinds; money is in reais (GA4 `value`) with `currency: 'BRL'`.
  */
+import { capture } from './posthog';
+
 type Money = { value: number; currency: 'BRL' };
 
 export type TrackEvent =
@@ -72,17 +75,50 @@ export type TrackEvent =
       listing_status: string;
       is_demo: boolean;
     } & Money)
+  // Broker OS (app.*): what brokers do in the product.
+  | { name: 'property_created'; property_kind: string; transaction: string }
+  | { name: 'listing_published'; channel: string }
+  | { name: 'ad_regenerated'; item_id: string }
+  | { name: 'lead_stage_changed'; from_stage: string; to_stage: string }
+  | { name: 'ai_handoff_taken' }
+  | { name: 'ai_handed_back' }
+  | { name: 'message_sent'; from_ai_draft: boolean }
+  | { name: 'appointment_confirmed'; booked_by_ai: boolean }
+  | { name: 'proposal_comparison_sent' }
+  | { name: 'begin_checkout'; plan: string }
+  | { name: 'plan_request'; plan: string }
+  | { name: 'add_on_request'; add_on: string }
+  | { name: 'add_on_changed'; add_on: string; quantity: number }
+  | { name: 'plan_downgrade' }
   | { name: string; [param: string]: string | number | boolean };
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
-/** Pushes the event to GTM's dataLayer. Returns false on the server. */
+type Params = Record<string, string | number | boolean>;
+
+/** Same event for PostHog: `page_view` is its built-in `$pageview` (web analytics, paths). */
+function toPostHog(name: string, params: Params, beacon = false): void {
+  const options = beacon ? { transport: 'sendBeacon' as const, send_instantly: true } : undefined;
+  if (name === 'page_view') {
+    const { page_location, page_title, ...rest } = params;
+    capture(
+      '$pageview',
+      { ...rest, $current_url: page_location, ...(page_title ? { title: page_title } : {}) },
+      options,
+    );
+    return;
+  }
+  capture(name, params, options);
+}
+
+/** Pushes the event to GTM's dataLayer and PostHog. Returns false on the server. */
 export function track(event: TrackEvent): boolean {
   if (typeof window === 'undefined') return false;
   const w = window as DataLayerWindow;
   w.dataLayer = w.dataLayer ?? [];
   const { name, ...params } = event;
   w.dataLayer.push({ event: name, ...params });
+  toPostHog(name, params as Params);
   return true;
 }
 
@@ -93,15 +129,17 @@ export function track(event: TrackEvent): boolean {
 export function trackBeforeNavigation(event: TrackEvent, timeoutMs = 1000): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve();
   const w = window as DataLayerWindow & { google_tag_manager?: unknown };
+  const { name, ...params } = event;
+  w.dataLayer = w.dataLayer ?? [];
+  // PostHog: sendBeacon survives the navigation, no need to wait.
+  toPostHog(name, params as Params, true);
   if (!w.google_tag_manager) {
-    track(event);
+    w.dataLayer.push({ event: name, ...params });
     return Promise.resolve();
   }
   return new Promise((resolve) => {
     const timer = window.setTimeout(resolve, timeoutMs);
-    const { name, ...params } = event;
-    w.dataLayer = w.dataLayer ?? [];
-    w.dataLayer.push({
+    w.dataLayer?.push({
       event: name,
       ...params,
       eventCallback: () => {

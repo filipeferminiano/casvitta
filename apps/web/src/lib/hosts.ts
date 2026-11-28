@@ -124,3 +124,13 @@ export function isCustomDomainCandidate(host: string, rootDomain: string): boole
   if (hostname === root || hostname.endsWith(`.${root}`)) return false;
   return !hostname.endsWith('.run.app') && !hostname.endsWith('.localhost');
 }
+
+/**
+ * Page path without its trailing slash, or null when it has none. next.config.ts turns off Next's
+ * own trailing-slash redirect (PostHog's `/ingest/e/` must reach PostHog as is), so src/proxy.ts
+ * redirects pages with this instead and `/comprar/` still lands on `/comprar`.
+ */
+export function withoutTrailingSlash(pathname: string): string | null {
+  if (pathname.length <= 1 || !pathname.endsWith('/')) return null;
+  return pathname.replace(/\/+$/, '') || '/';
+}

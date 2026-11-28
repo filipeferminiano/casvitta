@@ -19,6 +19,13 @@ export const SITE_URL = env(process.env.NEXT_PUBLIC_SITE_URL, 'http://localhost:
 /** Google Tag Manager container; empty string disables tracking (tests). */
 export const GTM_ID = env(process.env.NEXT_PUBLIC_GTM_ID, 'GTM-KT3NQN2G');
 
+/** PostHog project key (public, `phc_…`); empty string disables PostHog (tests, CI). */
+export const POSTHOG_KEY = env(process.env.NEXT_PUBLIC_POSTHOG_KEY, '');
+/** Where the browser sends events: our own rewrite to PostHog (next.config.ts). */
+export const POSTHOG_HOST = env(process.env.NEXT_PUBLIC_POSTHOG_HOST, '/ingest');
+/** PostHog app, for toolbar links (US Cloud). */
+export const POSTHOG_UI_HOST = 'https://us.posthog.com';
+
 /** Search Console HTML-tag verification token; empty omits the tag (DNS verification preferred). */
 export const GOOGLE_SITE_VERIFICATION = env(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION, '');
 
