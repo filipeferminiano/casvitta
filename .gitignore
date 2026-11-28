@@ -33,3 +33,8 @@ __pycache__/
 
 # raw public datasets (large, re-downloadable)
 data/raw/
+
+# research: raw downloads and HTTP cache (never committed)
+research/caixa/raw/
+research/caixa/cache/
+research/caixa/out/
