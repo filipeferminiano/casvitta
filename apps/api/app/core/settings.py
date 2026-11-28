@@ -185,6 +185,17 @@ class Settings(BaseSettings):
     itbi_persist_raw: bool = True
     itbi_http_enabled: bool = False
     itbi_source_urls: Annotated[list[str], NoDecode] = Field(default_factory=list)
+    # Bank-owned properties: Caixa's official sale lists (docs/research/CAIXA_DATA_EVALUATION.md).
+    # Off by default: the fake adapter serves a fictitious fixture flagged is_demo. The real one
+    # obeys robots.txt and waits caixa_request_interval_seconds between requests.
+    caixa_http_enabled: bool = False
+    caixa_request_interval_seconds: float = Field(default=2.0, ge=2.0)
+    # Detail pages read per daily run (new listings and modality changes first).
+    caixa_detail_budget: int = 300
+    # A list whose row count moves more than this (%) from the last run is not applied.
+    caixa_max_count_change_pct: int = 30
+    # Public endpoints answer 404 until the terms of use are cleared.
+    bank_listings_public: bool = False
     # ITBI is paid weeks after the deed: rolling windows end this many months before the newest
     # complete payment month.
     market_window_lag_months: int = 1

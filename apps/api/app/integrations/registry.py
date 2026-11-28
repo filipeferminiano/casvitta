@@ -15,6 +15,9 @@ from app.core.settings import Settings
 from app.integrations.ads.fake import FakeAdPlatform
 from app.integrations.ads.port import AdPlatform, AdPlatformPort
 from app.integrations.base import IntegrationNotConfigured
+from app.integrations.caixa.fake import FakeCaixa
+from app.integrations.caixa.http import HttpCaixa
+from app.integrations.caixa.port import CaixaSource
 from app.integrations.domains.fake import FakeDomains
 from app.integrations.domains.port import DomainsPort
 from app.integrations.llm.fake import FakeLLM
@@ -115,6 +118,16 @@ def build_places(settings: Settings) -> PlacesPort:
     if settings.prospect_places_enabled and settings.google_places_api_key:
         return GooglePlaces(settings.google_places_api_key.get_secret_value())
     return FakePlaces()
+
+
+def build_caixa(settings: Settings) -> CaixaSource:
+    """Caixa's portal only when switched on; the fictitious fixture otherwise (used by jobs).
+    Production never loads the fixture: no demo records there."""
+    if settings.caixa_http_enabled:
+        return HttpCaixa(settings.caixa_request_interval_seconds)
+    if settings.app_env == "production":
+        raise IntegrationNotConfigured("The Caixa job needs CAIXA_HTTP_ENABLED=true in production.")
+    return FakeCaixa()
 
 
 def build_web_pages(settings: Settings) -> WebPagesPort:

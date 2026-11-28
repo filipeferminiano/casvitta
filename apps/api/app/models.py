@@ -13,6 +13,7 @@ from app.domains.accounts.models import (
 from app.domains.activity.models import KeyEvent
 from app.domains.alerts.models import PropertyAlert, PropertyAlertConsent
 from app.domains.appointments.models import Appointment, CalendarBlock, CalendarSettings
+from app.domains.bank_listings.models import BankListing, BankListingEvent, BankListSnapshot
 from app.domains.billing.models import PlanChangeRequest
 from app.domains.contacts.models import Consent, ContactInterest, ContactNote, Person
 from app.domains.conversations.models import Conversation, Message
@@ -75,6 +76,9 @@ __all__ = [
     "Appointment",
     "AuditLog",
     "AuthSession",
+    "BankListSnapshot",
+    "BankListing",
+    "BankListingEvent",
     "BrokerPage",
     "BrokerProfile",
     "CalendarBlock",

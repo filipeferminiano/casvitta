@@ -4,6 +4,7 @@ from app.api.v1 import (
     admin_brokers,
     alerts,
     auth,
+    bank_listings,
     billing,
     crm,
     dev,
@@ -26,6 +27,8 @@ api_router.include_router(auth.router)
 api_router.include_router(me.router)
 api_router.include_router(admin_brokers.router)
 api_router.include_router(market.router)
+api_router.include_router(bank_listings.public_router)
+api_router.include_router(bank_listings.staff_router)
 api_router.include_router(alerts.public_router)
 api_router.include_router(alerts.admin_router)
 api_router.include_router(staff.router)
