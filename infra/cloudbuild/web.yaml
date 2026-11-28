@@ -14,8 +14,8 @@ substitutions:
   # Areas on the real API (lib/live.ts), '+'-separated: interest+accounts
   _LIVE: interest
   _GOOGLE_SITE_VERIFICATION: ''
-  # PostHog project key (public phc_…); empty builds the site without PostHog.
-  _POSTHOG_KEY: ''
+  # PostHog project key (public by design); empty builds the site without PostHog.
+  _POSTHOG_KEY: phc_zfZWcqwvuFuGvwkyZkiPpF9Gi6JBcNSw2ufzvjsWxseN
 steps:
   - name: gcr.io/cloud-builders/docker
     args:

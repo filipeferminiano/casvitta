@@ -77,7 +77,7 @@ PostHog's `$pageview`, with `$current_url`). Code: `apps/web/src/lib/posthog.ts`
 calls the SDK.
 
 - **Key:** `NEXT_PUBLIC_POSTHOG_KEY` (public `phc_…`, US Cloud project). Empty disables PostHog;
-  CI, e2e and `make` e2e builds leave it empty. Production: `make deploy-web POSTHOG_KEY=phc_…`.
+  CI, e2e and `make` e2e builds leave it empty. Production: the default in `Makefile` (`make deploy-web`).
 - **Ad blockers:** the browser sends to `/ingest/*` on our own host; `next.config.ts` rewrites it to
   `us.i.posthog.com` (and `/ingest/static/*` to `us-assets.i.posthog.com`). `src/proxy.ts` skips
   `/ingest/`. Next's trailing-slash redirect is off for that reason (`skipTrailingSlashRedirect`),

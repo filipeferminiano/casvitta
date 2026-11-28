@@ -79,8 +79,8 @@ ADMIN_TOKEN_ENABLED ?= false
 # Areas the web build reads from the API (apps/web/src/lib/live.ts), '+'-separated.
 WEB_LIVE ?= interest+accounts+market+bank
 GOOGLE_SITE_VERIFICATION ?=
-# PostHog project key (public phc_…, US Cloud); empty deploys the site without PostHog.
-POSTHOG_KEY ?=
+# PostHog project key (public by design, US Cloud project); POSTHOG_KEY= deploys without PostHog.
+POSTHOG_KEY ?= phc_zfZWcqwvuFuGvwkyZkiPpF9Gi6JBcNSw2ufzvjsWxseN
 # IndexNow key (public by design, served at /indexnow-key.txt). Read from Secret Manager when it
 # exists; deploys work without it. Create once: openssl rand -hex 16 | gcloud secrets create casvitta-indexnow-key --data-file=-
 INDEXNOW_SECRET ?= casvitta-indexnow-key
