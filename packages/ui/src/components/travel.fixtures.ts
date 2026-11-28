@@ -1,3 +1,4 @@
+import type { AvailabilityCalendarProps } from './StayCards.tsx';
 import type { TripSearchLabels, TripSearchOption } from './TripSearch.tsx';
 
 /** pt-BR copy for stories and tests (the app reads its own from the message catalog). */
@@ -21,3 +22,27 @@ export const tripOptions: TripSearchOption[] = [
   { value: 'sc/florianopolis', label: 'Florianópolis, SC' },
   { value: 'pe/porto-de-galinhas', label: 'Porto de Galinhas, PE' },
 ];
+
+const MONTHS = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+export const calendarLabels: AvailabilityCalendarProps['labels'] = {
+  title: 'Disponibilidade',
+  weekdays: ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'],
+  weekdayNames: ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'],
+  monthName: (m) => `${MONTHS[m.month - 1]} ${m.year}`,
+  taken: 'ocupado',
+  selected: 'suas datas',
+};

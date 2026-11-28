@@ -8,6 +8,9 @@ production (no demo seeds there).
 
 from __future__ import annotations
 
+import uuid
+from dataclasses import dataclass
+from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from typing import Any
 
@@ -15,11 +18,25 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from app.core.tenancy import cross_tenant
+from app.domains.accounts.models import BrokerProfile, User, Workspace
 from app.domains.travel.models import (
+    BlockSource,
+    CancellationPolicy,
+    CheckStatus,
+    CondoStatement,
     Destination,
     DestinationEvent,
     DestinationRegion,
+    Host,
+    HostKind,
     PriceEffect,
+    RateKind,
+    Stay,
+    StayCalendarBlock,
+    StayKind,
+    StayRatePeriod,
+    StayStatus,
 )
 from app.domains.travel.reference import sync_reference
 
@@ -111,7 +128,8 @@ DEMO_CONTENT: dict[tuple[str, str], dict[str, Any]] = {
 
 
 async def seed_travel_demo(session: AsyncSession) -> None:
-    """Reference data plus the demo content. Idempotent: replaces demo regions and events."""
+    """Reference data, demo content, hosts and stays. Idempotent: regions and events are replaced
+    (stays keep their regions by slug), hosts and stays are created once."""
     await sync_reference(session)
     destinations = (
         await session.scalars(
@@ -143,3 +161,685 @@ async def seed_travel_demo(session: AsyncSession) -> None:
             for name, months, effect in events
         ]
     await session.flush()
+    await seed_travel_stays(session)
+
+
+# --- Demo hosts and stays (TR-B) ----------------------------------------------------------------
+
+D = date
+DEMO_VERIFIED_AT = datetime(2026, 10, 1, 12, 0, tzinfo=UTC)
+
+
+@dataclass(frozen=True, slots=True)
+class DemoHost:
+    key: str
+    kind: HostKind
+    name: str
+    whatsapp: str
+    verified: bool = True
+    creci: tuple[str, str] | None = None  # (UF, number)
+
+
+HOSTS = (
+    DemoHost("ana", HostKind.BROKER, "Ana Prado", "+5554900000101", creci=("RS", "99001-F")),
+    DemoHost("renato", HostKind.BROKER, "Renato Lima", "+5512900000102", creci=("SP", "990002-F")),
+    DemoHost("pousada", HostKind.INN_HOTEL, "Pousada Exemplo Ltda.", "+5554900000103"),
+    DemoHost("gestora", HostKind.MANAGER, "Serra Gestão Ltda.", "+5554900000104"),
+    DemoHost("proprietario", HostKind.OWNER, "Carla M.", "+5548900000105"),
+    DemoHost("litoral", HostKind.MANAGER, "Litoral Temporada Ltda.", "+5581900000106"),
+    # VG13: waiting for verification, never in search, requests blocked.
+    DemoHost("pendente", HostKind.OWNER, "Paulo R.", "+5554900000107", verified=False),
+)
+
+
+@dataclass(frozen=True, slots=True)
+class DemoStay:
+    code: str
+    destination: tuple[str, str]
+    host: str
+    region: str
+    kind: StayKind
+    title: str
+    bedrooms: int
+    capacity: int
+    nightly: int  # base rate, cents
+    amenities: tuple[str, ...] = ()
+    pets: int = 0
+    beach_m: int | None = None
+    cleaning: int | None = 20_000
+    deposit: int | None = None
+    tourism_tax: int | None = None
+    blocks: tuple[tuple[date, date], ...] = ()
+    condo: CondoStatement = CondoStatement.NOT_APPLICABLE
+
+
+GRAMADO = ("RS", "gramado")
+UBATUBA = ("SP", "ubatuba")
+FLORIPA = ("SC", "florianopolis")
+PORTO = ("PE", "porto-de-galinhas")
+CH, HO, AP, ST, RO = (
+    StayKind.CHALET,
+    StayKind.HOUSE,
+    StayKind.APARTMENT,
+    StayKind.STUDIO,
+    StayKind.ROOM,
+)
+REVEILLON = (D(2026, 12, 27), D(2027, 1, 2))
+CARNAVAL = (D(2027, 2, 5), D(2027, 2, 10))
+WINTER = (D(2027, 7, 1), D(2027, 8, 1))
+
+STAYS: tuple[DemoStay, ...] = (
+    # Gramado: 12 verified stays (medians show), one pending host.
+    DemoStay(
+        "CV-G101",
+        GRAMADO,
+        "ana",
+        "planalto",
+        CH,
+        "Chalé com lareira e vista",
+        2,
+        5,
+        69_000,
+        ("fireplace", "wifi", "garden"),
+        pets=1,
+        blocks=((D(2027, 7, 16), D(2027, 7, 18)),),
+    ),
+    DemoStay(
+        "CV-G102",
+        GRAMADO,
+        "pousada",
+        "centro",
+        RO,
+        "Pousada Exemplo · quarto família",
+        1,
+        4,
+        52_000,
+        ("breakfast", "wifi"),
+        cleaning=None,
+        tourism_tax=None,
+    ),
+    DemoStay(
+        "CV-G103",
+        GRAMADO,
+        "proprietario",
+        "centro",
+        AP,
+        "Apartamento a 3 quadras da Rua Coberta",
+        1,
+        3,
+        41_000,
+        ("wifi", "kitchen"),
+    ),
+    DemoStay(
+        "CV-G104",
+        GRAMADO,
+        "gestora",
+        "bavaria",
+        HO,
+        "Casa para família com jardim",
+        3,
+        8,
+        115_000,
+        ("fireplace", "garden", "bbq", "wifi"),
+        pets=2,
+        deposit=100_000,
+    ),
+    DemoStay(
+        "CV-G105",
+        GRAMADO,
+        "ana",
+        "lago-negro",
+        CH,
+        "Chalé perto do Lago Negro",
+        1,
+        2,
+        56_000,
+        ("fireplace", "wifi"),
+    ),
+    DemoStay(
+        "CV-G106",
+        GRAMADO,
+        "gestora",
+        "planalto",
+        CH,
+        "Chalé com banheira e lareira",
+        1,
+        2,
+        74_000,
+        ("fireplace", "wifi"),
+        blocks=(WINTER,),
+    ),
+    DemoStay(
+        "CV-G107",
+        GRAMADO,
+        "pousada",
+        "centro",
+        RO,
+        "Pousada Exemplo · quarto casal",
+        1,
+        2,
+        39_000,
+        ("breakfast", "wifi"),
+        cleaning=None,
+    ),
+    DemoStay(
+        "CV-G108",
+        GRAMADO,
+        "gestora",
+        "bavaria",
+        HO,
+        "Casa com lareira para 6",
+        3,
+        6,
+        98_000,
+        ("fireplace", "kitchen", "wifi"),
+        pets=1,
+    ),
+    DemoStay(
+        "CV-G109",
+        GRAMADO,
+        "proprietario",
+        "lago-negro",
+        AP,
+        "Apartamento com sacada",
+        2,
+        4,
+        48_000,
+        ("wifi", "kitchen"),
+    ),
+    DemoStay(
+        "CV-G110",
+        GRAMADO,
+        "ana",
+        "centro",
+        ST,
+        "Studio na Borges de Medeiros",
+        1,
+        2,
+        33_000,
+        ("wifi",),
+    ),
+    DemoStay(
+        "CV-G111",
+        GRAMADO,
+        "gestora",
+        "planalto",
+        CH,
+        "Chalé duplo com vista para o vale",
+        2,
+        4,
+        81_000,
+        ("fireplace", "garden", "wifi"),
+    ),
+    DemoStay(
+        "CV-G112",
+        GRAMADO,
+        "pousada",
+        "bavaria",
+        RO,
+        "Pousada Exemplo · suíte com lareira",
+        1,
+        2,
+        61_000,
+        ("breakfast", "fireplace", "wifi"),
+        cleaning=None,
+    ),
+    DemoStay(
+        "CV-G190",
+        GRAMADO,
+        "pendente",
+        "centro",
+        AP,
+        "Apartamento no centro",
+        1,
+        2,
+        30_000,
+        ("wifi",),
+    ),
+    # Ubatuba: 11 stays; Réveillon shows every state (TP2).
+    DemoStay(
+        "CV-U101",
+        UBATUBA,
+        "renato",
+        "praia-grande",
+        HO,
+        "Casa pé na areia com piscina",
+        4,
+        10,
+        115_000,
+        ("beachfront", "pool", "bbq", "wifi"),
+        beach_m=0,
+        deposit=150_000,
+        condo=CondoStatement.NOT_APPLICABLE,
+    ),
+    DemoStay(
+        "CV-U118",
+        UBATUBA,
+        "renato",
+        "itagua",
+        AP,
+        "Apartamento perto da praia",
+        2,
+        6,
+        42_000,
+        ("wifi", "kitchen"),
+        pets=1,
+        beach_m=200,
+        condo=CondoStatement.ALLOWS,
+    ),
+    DemoStay(
+        "CV-U124",
+        UBATUBA,
+        "renato",
+        "toninhas",
+        HO,
+        "Casa em condomínio com piscina na Toninhas",
+        3,
+        8,
+        52_000,
+        ("pool", "bbq", "wifi"),
+        pets=1,
+        beach_m=300,
+        cleaning=25_000,
+        deposit=100_000,
+        condo=CondoStatement.ALLOWS,
+        blocks=(
+            (D(2026, 12, 12), D(2026, 12, 13)),
+            (D(2026, 12, 19), D(2026, 12, 23)),
+            (D(2027, 1, 3), D(2027, 1, 10)),
+            (D(2027, 1, 16), D(2027, 1, 25)),
+        ),
+    ),
+    DemoStay(
+        "CV-U131",
+        UBATUBA,
+        "renato",
+        "pereque-acu",
+        ST,
+        "Studio no centro",
+        1,
+        3,
+        26_000,
+        ("wifi",),
+        beach_m=600,
+    ),
+    DemoStay(
+        "CV-U140",
+        UBATUBA,
+        "renato",
+        "lazaro",
+        HO,
+        "Casa para grupos",
+        5,
+        12,
+        148_000,
+        ("pool", "bbq", "wifi"),
+        beach_m=150,
+        deposit=200_000,
+        blocks=((D(2026, 12, 24), D(2026, 12, 27)),),
+    ),
+    DemoStay(
+        "CV-U152",
+        UBATUBA,
+        "renato",
+        "praia-grande",
+        AP,
+        "Apartamento com vista",
+        2,
+        5,
+        39_000,
+        ("sea_view", "wifi"),
+        beach_m=100,
+        condo=CondoStatement.ALLOWS,
+        blocks=((D(2026, 12, 26), D(2027, 1, 6)),),
+    ),
+    DemoStay(
+        "CV-U160",
+        UBATUBA,
+        "litoral",
+        "toninhas",
+        HO,
+        "Casa com quintal na Toninhas",
+        3,
+        7,
+        61_000,
+        ("bbq", "garden", "wifi"),
+        pets=2,
+        beach_m=400,
+    ),
+    DemoStay(
+        "CV-U161",
+        UBATUBA,
+        "litoral",
+        "felix",
+        HO,
+        "Casa no meio do verde",
+        2,
+        5,
+        87_000,
+        ("garden", "wifi"),
+        beach_m=500,
+        blocks=(REVEILLON,),
+    ),
+    DemoStay(
+        "CV-U162",
+        UBATUBA,
+        "litoral",
+        "itagua",
+        AP,
+        "Apartamento com piscina",
+        2,
+        4,
+        45_000,
+        ("pool", "wifi"),
+        beach_m=300,
+        condo=CondoStatement.ALLOWS,
+    ),
+    DemoStay(
+        "CV-U163",
+        UBATUBA,
+        "proprietario",
+        "pereque-acu",
+        HO,
+        "Casa simples perto do rio",
+        2,
+        6,
+        30_000,
+        ("bbq",),
+        pets=1,
+        beach_m=800,
+    ),
+    DemoStay(
+        "CV-U164",
+        UBATUBA,
+        "litoral",
+        "praia-grande",
+        AP,
+        "Cobertura pé na areia",
+        3,
+        6,
+        98_000,
+        ("beachfront", "sea_view", "wifi"),
+        beach_m=0,
+        condo=CondoStatement.ALLOWS,
+    ),
+    # Florianópolis and Porto de Galinhas: below the median threshold (blocks hidden).
+    DemoStay(
+        "CV-F101",
+        FLORIPA,
+        "proprietario",
+        "jurere",
+        HO,
+        "Casa em Jurerê com piscina",
+        3,
+        8,
+        120_000,
+        ("pool", "bbq", "wifi"),
+        beach_m=250,
+        condo=CondoStatement.ALLOWS,
+    ),
+    DemoStay(
+        "CV-F102",
+        FLORIPA,
+        "litoral",
+        "lagoa-da-conceicao",
+        AP,
+        "Apartamento na Lagoa",
+        1,
+        3,
+        35_000,
+        ("wifi",),
+    ),
+    DemoStay(
+        "CV-F103",
+        FLORIPA,
+        "litoral",
+        "campeche",
+        HO,
+        "Casa a 100 m da praia do Campeche",
+        2,
+        5,
+        58_000,
+        ("bbq", "wifi"),
+        pets=1,
+        beach_m=100,
+    ),
+    DemoStay(
+        "CV-F104",
+        FLORIPA,
+        "proprietario",
+        "canasvieiras",
+        AP,
+        "Apartamento para família",
+        2,
+        5,
+        40_000,
+        ("pool", "wifi"),
+        beach_m=300,
+        condo=CondoStatement.FORBIDS,
+    ),
+    DemoStay(
+        "CV-P101",
+        PORTO,
+        "litoral",
+        "muro-alto",
+        AP,
+        "Flat em Muro Alto",
+        1,
+        4,
+        52_000,
+        ("pool", "beachfront", "wifi"),
+        beach_m=0,
+        condo=CondoStatement.ALLOWS,
+    ),
+    DemoStay(
+        "CV-P102",
+        PORTO,
+        "litoral",
+        "vila",
+        ST,
+        "Studio na Vila",
+        1,
+        2,
+        31_000,
+        ("wifi",),
+        beach_m=200,
+    ),
+    DemoStay(
+        "CV-P103",
+        PORTO,
+        "litoral",
+        "cupe",
+        HO,
+        "Casa no Cupê",
+        3,
+        8,
+        89_000,
+        ("pool", "bbq", "wifi"),
+        beach_m=150,
+    ),
+)
+
+
+def demo_rates(stay: DemoStay, workspace_id: uuid.UUID) -> list[StayRatePeriod]:
+    """Base, weekend, high season and the two packages, scaled from the base price."""
+    base = stay.nightly
+    high = (D(2026, 12, 15), D(2027, 3, 1)) if stay.destination != GRAMADO else WINTER
+
+    def period(**kwargs: Any) -> StayRatePeriod:
+        return StayRatePeriod(workspace_id=workspace_id, **kwargs)
+
+    out = [
+        period(name="Baixa temporada", kind=RateKind.BASE, nightly_cents=base, min_nights=2),
+        period(
+            name="Fins de semana e feriados",
+            kind=RateKind.WEEKDAYS,
+            weekdays=[5, 6],
+            nightly_cents=round(base * 1.23 / 1000) * 1000,
+            min_nights=2,
+        ),
+        period(
+            name="Alta",
+            kind=RateKind.SEASON,
+            starts_on=high[0],
+            ends_on=high[1],
+            nightly_cents=round(base * 1.5 / 1000) * 1000,
+            min_nights=3,
+        ),
+    ]
+    if stay.destination == GRAMADO:
+        # Natal Luz: the second high season of the serra.
+        out.append(
+            period(
+                name="Natal Luz",
+                kind=RateKind.SEASON,
+                starts_on=D(2026, 12, 1),
+                ends_on=D(2027, 1, 11),
+                nightly_cents=round(base * 1.35 / 1000) * 1000,
+                min_nights=3,
+            )
+        )
+    if stay.destination != GRAMADO:
+        out += [
+            period(
+                name="Réveillon",
+                kind=RateKind.PACKAGE,
+                starts_on=REVEILLON[0],
+                ends_on=REVEILLON[1],
+                package_cents=round(base * 13.3 / 10_000) * 10_000,
+                min_nights=6,
+            ),
+            period(
+                name="Carnaval",
+                kind=RateKind.PACKAGE,
+                starts_on=CARNAVAL[0],
+                ends_on=CARNAVAL[1],
+                package_cents=round(base * 8.5 / 10_000) * 10_000,
+                min_nights=5,
+            ),
+        ]
+    return out
+
+
+async def seed_travel_stays(session: AsyncSession) -> None:
+    """Hosts of every kind and their stays (is_demo). Skips when the demo hosts exist."""
+    with cross_tenant(session):
+        if await session.scalar(select(Host.id).where(Host.is_demo).limit(1)):
+            return
+        destinations = {
+            (d.state, d.slug): d
+            for d in (
+                await session.scalars(
+                    select(Destination).options(selectinload(Destination.regions))
+                )
+            ).all()
+        }
+        hosts: dict[str, Host] = {}
+        for spec in HOSTS:
+            workspace = Workspace(name=spec.name, is_demo=True)
+            session.add(workspace)
+            await session.flush()
+            broker = None
+            if spec.creci:
+                user = User(email=f"{spec.key}@demo.casvitta.invalid", name=spec.name, is_demo=True)
+                session.add(user)
+                await session.flush()
+                broker = BrokerProfile(
+                    workspace_id=workspace.id,
+                    is_demo=True,
+                    user_id=user.id,
+                    display_name=spec.name,
+                    slug=f"demo-viagens-{spec.key}",
+                    creci_state=spec.creci[0],
+                    creci_number=spec.creci[1],
+                    creci_verified_at=DEMO_VERIFIED_AT,
+                )
+                session.add(broker)
+                await session.flush()
+            valid = CheckStatus.VALID if spec.verified else CheckStatus.IN_REVIEW
+            company = spec.kind in (HostKind.INN_HOTEL, HostKind.MANAGER)
+            host = Host(
+                workspace_id=workspace.id,
+                kind=spec.kind,
+                display_name=spec.name,
+                whatsapp_e164=spec.whatsapp,
+                identity_status=valid,
+                ownership_status=valid if spec.kind == HostKind.OWNER else CheckStatus.NOT_INFORMED,
+                cnpj="00000000000191" if company else None,
+                cnpj_status=CheckStatus.VALID if company else CheckStatus.NOT_INFORMED,
+                cadastur_number="DEMO-0001" if spec.kind == HostKind.INN_HOTEL else None,
+                cadastur_expires_on=D(2028, 6, 30) if spec.kind == HostKind.INN_HOTEL else None,
+                cadastur_status=(
+                    CheckStatus.VALID
+                    if spec.kind == HostKind.INN_HOTEL
+                    else CheckStatus.NOT_INFORMED
+                ),
+                broker_profile_id=broker.id if broker else None,
+                is_demo=True,
+            )
+            session.add(host)
+            hosts[spec.key] = host
+        await session.flush()
+
+        for index, stay_spec in enumerate(STAYS):
+            host = hosts[stay_spec.host]
+            destination = destinations[stay_spec.destination]
+            region = next(r for r in destination.regions if r.slug == stay_spec.region)
+            lat = (destination.latitude or Decimal(0)) + Decimal(index % 5 - 2) / 200
+            lng = (destination.longitude or Decimal(0)) + Decimal(index % 3 - 1) / 200
+            stay = Stay(
+                workspace_id=host.workspace_id,
+                code=stay_spec.code,
+                host_id=host.id,
+                destination_id=destination.id,
+                region_id=region.id,
+                status=StayStatus.PUBLISHED,
+                published_at=DEMO_VERIFIED_AT,
+                kind=stay_spec.kind,
+                title=stay_spec.title,
+                description=_description(stay_spec, region.name),
+                capacity=stay_spec.capacity,
+                bedrooms=stay_spec.bedrooms,
+                bathrooms=max(1, stay_spec.bedrooms - 1),
+                parking=1 if stay_spec.kind in (StayKind.HOUSE, StayKind.CHALET) else 0,
+                beach_distance_m=stay_spec.beach_m,
+                amenities=list(stay_spec.amenities),
+                max_pets=stay_spec.pets,
+                quiet_from=time(22),
+                quiet_to=time(8),
+                cleaning_fee_cents=stay_spec.cleaning,
+                deposit_cents=stay_spec.deposit,
+                deposit_return_days=3 if stay_spec.deposit else None,
+                tourism_tax_cents=stay_spec.tourism_tax,
+                cancellation_policy=CancellationPolicy.MODERATE,
+                condo_statement=stay_spec.condo,
+                condo_statement_on=D(2025, 3, 1)
+                if stay_spec.condo == CondoStatement.ALLOWS
+                else None,
+                latitude=lat.quantize(Decimal("0.000001")),
+                longitude=lng.quantize(Decimal("0.000001")),
+                is_demo=True,
+            )
+            stay.rate_periods = demo_rates(stay_spec, host.workspace_id)
+            session.add(stay)
+            await session.flush()
+            for start, end in stay_spec.blocks:
+                session.add(
+                    StayCalendarBlock(
+                        workspace_id=host.workspace_id,
+                        stay_id=stay.id,
+                        starts_on=start,
+                        ends_on=end,
+                        source=BlockSource.ICAL,
+                        platform="airbnb",
+                    )
+                )
+        await session.flush()
+
+
+def _description(spec: DemoStay, region: str) -> str:
+    rooms = f"{spec.bedrooms} quarto" + ("s" if spec.bedrooms > 1 else "")
+    return (
+        f"{spec.title} em {region}, com {rooms} para até {spec.capacity} hóspedes. "
+        "Roupa de cama e banho inclusas. Anúncio demonstrativo."
+    )

@@ -1574,6 +1574,521 @@
         }
       }
     },
+    "/v1/public/travel/destinations/{state}/{slug}": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Destination",
+        "operationId": "getTravelDestination",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "State"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DestinationPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/destinations/{state}/{slug}/stays": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Stays",
+        "operationId": "searchTravelStays",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "State"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "checkin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Checkin"
+            }
+          },
+          {
+            "name": "checkout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Checkout"
+            }
+          },
+          {
+            "name": "guests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 16,
+              "minimum": 1,
+              "default": 2,
+              "title": "Guests"
+            }
+          },
+          {
+            "name": "max_total_cents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Total Cents"
+            }
+          },
+          {
+            "name": "house_or_chalet",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "House Or Chalet"
+            }
+          },
+          {
+            "name": "pets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Pets"
+            }
+          },
+          {
+            "name": "amenity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Amenity"
+            }
+          },
+          {
+            "name": "host_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HostKind"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Host Kind"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StayResults"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/destinations/{state}/{slug}/peak/{key}": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Peak Date",
+        "operationId": "getTravelPeakDate",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "State"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key"
+            }
+          },
+          {
+            "name": "guests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 16,
+              "minimum": 1,
+              "default": 2,
+              "title": "Guests"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PeakDatePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/stays/{code}": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Stay",
+        "operationId": "getTravelStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "checkin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Checkin"
+            }
+          },
+          {
+            "name": "checkout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Checkout"
+            }
+          },
+          {
+            "name": "guests",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 16,
+              "minimum": 1,
+              "default": 2,
+              "title": "Guests"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StayDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/stays/{code}/requests": {
+      "post": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Request Stay",
+        "operationId": "requestTravelStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StayRequestIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StayRequestOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/requests/{code}": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Request",
+        "operationId": "getTravelRequest",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/sitemap": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Travel Sitemap",
+        "operationId": "getTravelSitemap",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TravelSitemap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/public/property-alerts": {
       "post": {
         "tags": [
@@ -8996,6 +9511,34 @@
         ],
         "title": "AcceptOut"
       },
+      "AccessOut": {
+        "properties": {
+          "airports": {
+            "items": {
+              "$ref": "#/components/schemas/AirportOut"
+            },
+            "type": "array",
+            "title": "Airports"
+          },
+          "bus": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "airports",
+          "bus"
+        ],
+        "title": "AccessOut"
+      },
       "Account360": {
         "properties": {
           "id": {
@@ -9900,6 +10443,29 @@
         ],
         "title": "AiMode"
       },
+      "AirportOut": {
+        "properties": {
+          "iata": {
+            "type": "string",
+            "title": "Iata"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "distance_km": {
+            "type": "integer",
+            "title": "Distance Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "iata",
+          "name",
+          "distance_km"
+        ],
+        "title": "AirportOut"
+      },
       "AlertGroup": {
         "properties": {
           "scope": {
@@ -9967,6 +10533,31 @@
           "cancelled"
         ],
         "title": "AlertStatus"
+      },
+      "AlternativeDates": {
+        "properties": {
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "available_count": {
+            "type": "integer",
+            "title": "Available Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checkin",
+          "checkout",
+          "available_count"
+        ],
+        "title": "AlternativeDates"
       },
       "AppointmentStatus": {
         "type": "string",
@@ -11187,6 +11778,26 @@
         ],
         "title": "BlockSource"
       },
+      "BlockedRange": {
+        "properties": {
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Ends On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "starts_on",
+          "ends_on"
+        ],
+        "title": "BlockedRange"
+      },
       "Blocker": {
         "type": "string",
         "enum": [
@@ -11370,6 +11981,14 @@
           "agent"
         ],
         "title": "BookedBy"
+      },
+      "BookingMode": {
+        "type": "string",
+        "enum": [
+          "whatsapp_request",
+          "protected"
+        ],
+        "title": "BookingMode"
       },
       "BrokerCandidate": {
         "properties": {
@@ -11792,6 +12411,15 @@
           "stats"
         ],
         "title": "BuildingRow"
+      },
+      "CancellationPolicy": {
+        "type": "string",
+        "enum": [
+          "flexible",
+          "moderate",
+          "strict"
+        ],
+        "title": "CancellationPolicy"
       },
       "CaptureItem": {
         "properties": {
@@ -12483,6 +13111,17 @@
           "median_price_m2_cents"
         ],
         "title": "ComparableGroupOut"
+      },
+      "CondoStatement": {
+        "type": "string",
+        "enum": [
+          "allows",
+          "forbids",
+          "not_applicable",
+          "not_informed"
+        ],
+        "title": "CondoStatement",
+        "description": "The host's declaration about the condominium and short-term rental (TP3)."
       },
       "ConsentBasis": {
         "type": "string",
@@ -13816,6 +14455,153 @@
         ],
         "title": "DestinationKind"
       },
+      "DestinationPage": {
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "macro_region": {
+            "$ref": "#/components/schemas/MacroRegion"
+          },
+          "access": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccessOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "nightly_median_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Median Cents"
+          },
+          "median_n": {
+            "type": "integer",
+            "title": "Median N"
+          },
+          "busiest_months": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Busiest Months"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/RegionOut"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "months": {
+            "items": {
+              "$ref": "#/components/schemas/MonthMedian"
+            },
+            "type": "array",
+            "title": "Months"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventOut"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "stays": {
+            "items": {
+              "$ref": "#/components/schemas/StayCard"
+            },
+            "type": "array",
+            "title": "Stays"
+          },
+          "peak_dates": {
+            "items": {
+              "$ref": "#/components/schemas/PeakDateOut"
+            },
+            "type": "array",
+            "title": "Peak Dates"
+          },
+          "nearby": {
+            "items": {
+              "$ref": "#/components/schemas/DestinationRef"
+            },
+            "type": "array",
+            "title": "Nearby"
+          },
+          "median_min_n": {
+            "type": "integer",
+            "title": "Median Min N"
+          },
+          "indexable": {
+            "type": "boolean",
+            "title": "Indexable"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination",
+          "macro_region",
+          "access",
+          "stays_count",
+          "nightly_median_cents",
+          "median_n",
+          "busiest_months",
+          "regions",
+          "months",
+          "events",
+          "stays",
+          "peak_dates",
+          "nearby",
+          "median_min_n",
+          "indexable",
+          "is_demo"
+        ],
+        "title": "DestinationPage"
+      },
+      "DestinationRef": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DestinationKind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "slug",
+          "name",
+          "kind"
+        ],
+        "title": "DestinationRef"
+      },
       "DeveloperCriteria": {
         "properties": {
           "company": {
@@ -14460,6 +15246,36 @@
         ],
         "title": "EventIn"
       },
+      "EventOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "months": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Months"
+          },
+          "price_effect": {
+            "$ref": "#/components/schemas/PriceEffect"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "months",
+          "price_effect",
+          "is_demo"
+        ],
+        "title": "EventOut"
+      },
       "FailedCharge": {
         "properties": {
           "workspace_id": {
@@ -14901,6 +15717,62 @@
           "today"
         ],
         "title": "HomeOut"
+      },
+      "HostKind": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "inn_hotel",
+          "manager",
+          "broker"
+        ],
+        "title": "HostKind"
+      },
+      "HostOut": {
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "verified_host",
+              "inn_cadastur",
+              "owner",
+              "manager",
+              "partner"
+            ],
+            "title": "Source Kind"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "creci": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creci"
+          }
+        },
+        "type": "object",
+        "required": [
+          "display_name",
+          "kind",
+          "source_kind",
+          "verified",
+          "creci"
+        ],
+        "title": "HostOut"
       },
       "ImportJobOut": {
         "properties": {
@@ -16525,6 +17397,36 @@
           "items"
         ],
         "title": "ModerationQueueOut"
+      },
+      "MonthMedian": {
+        "properties": {
+          "month": {
+            "type": "integer",
+            "title": "Month"
+          },
+          "nightly_median_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Median Cents"
+          },
+          "n": {
+            "type": "integer",
+            "title": "N"
+          }
+        },
+        "type": "object",
+        "required": [
+          "month",
+          "nightly_median_cents",
+          "n"
+        ],
+        "title": "MonthMedian"
       },
       "MonthTotal": {
         "properties": {
@@ -18453,6 +19355,100 @@
         ],
         "title": "PeakDateOut"
       },
+      "PeakDatePage": {
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "peak": {
+            "$ref": "#/components/schemas/PeakDateOut"
+          },
+          "available_count": {
+            "type": "integer",
+            "title": "Available Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PeakStayItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "indexable": {
+            "type": "boolean",
+            "title": "Indexable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination",
+          "peak",
+          "available_count",
+          "items",
+          "indexable"
+        ],
+        "title": "PeakDatePage"
+      },
+      "PeakStayItem": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/StayCard"
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "available",
+              "last_dates",
+              "free_from",
+              "unavailable"
+            ],
+            "title": "Availability"
+          },
+          "free_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free From"
+          },
+          "package_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Cents"
+          },
+          "package_nights": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Nights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "availability",
+          "free_from",
+          "package_cents",
+          "package_nights"
+        ],
+        "title": "PeakStayItem"
+      },
       "Permission": {
         "type": "string",
         "enum": [
@@ -18769,6 +19765,14 @@
         ],
         "title": "PriceComparison",
         "description": "R$/m² (IPTU) over all history; each side only when it passes the price group."
+      },
+      "PriceEffect": {
+        "type": "string",
+        "enum": [
+          "alto",
+          "medio"
+        ],
+        "title": "PriceEffect"
       },
       "ProofSource": {
         "type": "string",
@@ -21401,6 +22405,303 @@
         ],
         "title": "QueueOut"
       },
+      "QuoteLineOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "nightly",
+              "package"
+            ],
+            "title": "Kind"
+          },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
+          },
+          "unit_cents": {
+            "type": "integer",
+            "title": "Unit Cents"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "title": "Amount Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "nights",
+          "unit_cents",
+          "amount_cents"
+        ],
+        "title": "QuoteLineOut"
+      },
+      "QuoteOut": {
+        "properties": {
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
+          },
+          "guests": {
+            "type": "integer",
+            "title": "Guests"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteLineOut"
+            },
+            "type": "array",
+            "title": "Lines"
+          },
+          "lodging_cents": {
+            "type": "integer",
+            "title": "Lodging Cents"
+          },
+          "cleaning_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cleaning Cents"
+          },
+          "tourism_tax_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tourism Tax Cents"
+          },
+          "total_cents": {
+            "type": "integer",
+            "title": "Total Cents"
+          },
+          "deposit_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Cents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checkin",
+          "checkout",
+          "nights",
+          "guests",
+          "lines",
+          "lodging_cents",
+          "cleaning_cents",
+          "tourism_tax_cents",
+          "total_cents",
+          "deposit_cents"
+        ],
+        "title": "QuoteOut"
+      },
+      "QuoteProblem": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_dates",
+              "too_many_guests",
+              "no_rate",
+              "package_partial",
+              "min_nights",
+              "dates_taken"
+            ],
+            "title": "Code"
+          },
+          "min_nights": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Nights"
+          },
+          "package": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package"
+          },
+          "package_starts_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Starts On"
+          },
+          "package_ends_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Ends On"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "QuoteProblem",
+        "description": "Why the dates cannot be quoted (the web turns it into a sentence)."
+      },
+      "RateKind": {
+        "type": "string",
+        "enum": [
+          "base",
+          "weekdays",
+          "season",
+          "package"
+        ],
+        "title": "RateKind"
+      },
+      "RatePeriodOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RateKind"
+          },
+          "nightly_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Cents"
+          },
+          "package_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Cents"
+          },
+          "starts_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends On"
+          },
+          "weekdays": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekdays"
+          },
+          "min_nights": {
+            "type": "integer",
+            "title": "Min Nights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "nightly_cents",
+          "package_cents",
+          "starts_on",
+          "ends_on",
+          "weekdays",
+          "min_nights"
+        ],
+        "title": "RatePeriodOut"
+      },
       "ReachOnlyIn": {
         "properties": {
           "reason": {
@@ -21552,6 +22853,51 @@
           "path"
         ],
         "title": "Redirect"
+      },
+      "RegionOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "profile": {
+            "type": "string",
+            "title": "Profile"
+          },
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "nightly_median_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Median Cents"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name",
+          "profile",
+          "stays_count",
+          "nightly_median_cents",
+          "is_demo"
+        ],
+        "title": "RegionOut"
       },
       "RegionRow": {
         "properties": {
@@ -21794,6 +23140,67 @@
           "actioned"
         ],
         "title": "ReportStatus"
+      },
+      "RequestStatus": {
+        "type": "string",
+        "enum": [
+          "new",
+          "contract_sent",
+          "deposit_registered",
+          "declined",
+          "conflict",
+          "expired"
+        ],
+        "title": "RequestStatus"
+      },
+      "RequestSummary": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "stay": {
+            "$ref": "#/components/schemas/StayCard"
+          },
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "guests": {
+            "type": "integer",
+            "title": "Guests"
+          },
+          "total_cents": {
+            "type": "integer",
+            "title": "Total Cents"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequestStatus"
+          },
+          "whatsapp_url": {
+            "type": "string",
+            "title": "Whatsapp Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "stay",
+          "checkin",
+          "checkout",
+          "guests",
+          "total_cents",
+          "status",
+          "whatsapp_url"
+        ],
+        "title": "RequestSummary",
+        "description": "The \"pedido enviado\" page: no guest data, only the stay and the dates."
       },
       "RevealIn": {
         "properties": {
@@ -22606,6 +24013,32 @@
           "entries"
         ],
         "title": "Sitemap"
+      },
+      "SitemapDestination": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "peaks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Peaks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "slug",
+          "peaks"
+        ],
+        "title": "SitemapDestination"
       },
       "SitemapEntry": {
         "properties": {
@@ -23538,6 +24971,560 @@
         "title": "StagesUpdate",
         "description": "Full ordered list. Existing ids keep their leads; missing ids are archived (if empty)."
       },
+      "StayCard": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StayKind"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TravelPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bedrooms": {
+            "type": "integer",
+            "title": "Bedrooms"
+          },
+          "capacity": {
+            "type": "integer",
+            "title": "Capacity"
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Amenities"
+          },
+          "accepts_pets": {
+            "type": "boolean",
+            "title": "Accepts Pets"
+          },
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          },
+          "booking_mode": {
+            "$ref": "#/components/schemas/BookingMode"
+          },
+          "from_nightly_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Nightly Cents"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuoteOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sponsored": {
+            "type": "boolean",
+            "title": "Sponsored"
+          },
+          "availability": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "available",
+                  "last_dates",
+                  "free_from",
+                  "unavailable"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Availability"
+          },
+          "free_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Free From"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "kind",
+          "destination",
+          "region",
+          "bedrooms",
+          "capacity",
+          "amenities",
+          "accepts_pets",
+          "host",
+          "booking_mode",
+          "from_nightly_cents",
+          "quote",
+          "sponsored",
+          "availability",
+          "free_from",
+          "latitude",
+          "longitude",
+          "is_demo"
+        ],
+        "title": "StayCard"
+      },
+      "StayDetail": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/StayCard"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "bathrooms": {
+            "type": "integer",
+            "title": "Bathrooms"
+          },
+          "parking": {
+            "type": "integer",
+            "title": "Parking"
+          },
+          "beach_distance_m": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beach Distance M"
+          },
+          "checkin_time": {
+            "type": "string",
+            "title": "Checkin Time"
+          },
+          "checkout_time": {
+            "type": "string",
+            "title": "Checkout Time"
+          },
+          "max_pets": {
+            "type": "integer",
+            "title": "Max Pets"
+          },
+          "parties_allowed": {
+            "type": "boolean",
+            "title": "Parties Allowed"
+          },
+          "quiet_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet From"
+          },
+          "quiet_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet To"
+          },
+          "cleaning_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cleaning Fee Cents"
+          },
+          "deposit_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Cents"
+          },
+          "deposit_return_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Return Days"
+          },
+          "tourism_tax_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tourism Tax Cents"
+          },
+          "cancellation_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CancellationPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "condo_statement": {
+            "$ref": "#/components/schemas/CondoStatement"
+          },
+          "condo_statement_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condo Statement On"
+          },
+          "rate_periods": {
+            "items": {
+              "$ref": "#/components/schemas/RatePeriodOut"
+            },
+            "type": "array",
+            "title": "Rate Periods"
+          },
+          "blocked": {
+            "items": {
+              "$ref": "#/components/schemas/BlockedRange"
+            },
+            "type": "array",
+            "title": "Blocked"
+          },
+          "quote_problem": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuoteProblem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requests_open": {
+            "type": "boolean",
+            "title": "Requests Open"
+          },
+          "indexable": {
+            "type": "boolean",
+            "title": "Indexable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "description",
+          "bathrooms",
+          "parking",
+          "beach_distance_m",
+          "checkin_time",
+          "checkout_time",
+          "max_pets",
+          "parties_allowed",
+          "quiet_from",
+          "quiet_to",
+          "cleaning_fee_cents",
+          "deposit_cents",
+          "deposit_return_days",
+          "tourism_tax_cents",
+          "cancellation_policy",
+          "condo_statement",
+          "condo_statement_on",
+          "rate_periods",
+          "blocked",
+          "quote_problem",
+          "requests_open",
+          "indexable"
+        ],
+        "title": "StayDetail"
+      },
+      "StayKind": {
+        "type": "string",
+        "enum": [
+          "house",
+          "chalet",
+          "apartment",
+          "studio",
+          "room"
+        ],
+        "title": "StayKind"
+      },
+      "StayRequestIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "adults": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Adults"
+          },
+          "children": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Children",
+            "default": 0
+          },
+          "consent_whatsapp": {
+            "type": "boolean",
+            "title": "Consent Whatsapp"
+          },
+          "consent_text": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 10,
+            "title": "Consent Text"
+          },
+          "page_url": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Page Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "phone",
+          "checkin",
+          "checkout",
+          "adults",
+          "consent_whatsapp",
+          "consent_text",
+          "page_url"
+        ],
+        "title": "StayRequestIn"
+      },
+      "StayRequestOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "stay_code": {
+            "type": "string",
+            "title": "Stay Code"
+          },
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "guests": {
+            "type": "integer",
+            "title": "Guests"
+          },
+          "total_cents": {
+            "type": "integer",
+            "title": "Total Cents"
+          },
+          "whatsapp_url": {
+            "type": "string",
+            "title": "Whatsapp Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "stay_code",
+          "checkin",
+          "checkout",
+          "guests",
+          "total_cents",
+          "whatsapp_url"
+        ],
+        "title": "StayRequestOut"
+      },
+      "StayResults": {
+        "properties": {
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "checkin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkin"
+          },
+          "checkout": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkout"
+          },
+          "guests": {
+            "type": "integer",
+            "title": "Guests"
+          },
+          "filters": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Filters"
+          },
+          "results_count": {
+            "type": "integer",
+            "title": "Results Count"
+          },
+          "verified_count": {
+            "type": "integer",
+            "title": "Verified Count"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StayCard"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/AlternativeDates"
+            },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "indexable": {
+            "type": "boolean",
+            "title": "Indexable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination",
+          "checkin",
+          "checkout",
+          "guests",
+          "filters",
+          "results_count",
+          "verified_count",
+          "items",
+          "alternatives",
+          "indexable"
+        ],
+        "title": "StayResults"
+      },
       "Step": {
         "properties": {
           "key": {
@@ -24108,6 +26095,49 @@
         ],
         "title": "TravelHome",
         "description": "Everything /viajar shows. `destinations` also feeds TripSearch's suggestions."
+      },
+      "TravelPlaceRef": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "title": "TravelPlaceRef"
+      },
+      "TravelSitemap": {
+        "properties": {
+          "destinations": {
+            "items": {
+              "$ref": "#/components/schemas/SitemapDestination"
+            },
+            "type": "array",
+            "title": "Destinations"
+          },
+          "stays": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stays"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destinations",
+          "stays"
+        ],
+        "title": "TravelSitemap",
+        "description": "What the travel sitemaps list: indexable pages only (TRAVEL_PLAN.md §5)."
       },
       "UnpublishReason": {
         "type": "string",

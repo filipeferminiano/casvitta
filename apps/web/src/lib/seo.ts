@@ -28,6 +28,8 @@ const DISALLOW = [
   '/leilao/confirmado',
   '/favoritos',
   '/minhas-visitas',
+  // Casvitta Viagens: a request page is private to whoever has the code.
+  '/viajar/pedido/',
   '/api/',
   '/dev/',
   '/app/',

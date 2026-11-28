@@ -65,7 +65,13 @@ export function AnalyticsListener() {
         track({ name: tagged.dataset.track ?? 'click', ...params });
       }
       const link = target?.closest<HTMLAnchorElement>('a[href*="wa.me/"]');
-      if (link) track({ name: 'whatsapp_click', location: window.location.pathname });
+      // data-whatsapp-location names the place (stay_request, host_contact); else the path.
+      if (link) {
+        track({
+          name: 'whatsapp_click',
+          location: link.dataset.whatsappLocation ?? window.location.pathname,
+        });
+      }
     };
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });

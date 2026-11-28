@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.settings import Settings
+from app.core.time import utcnow
+from app.domains.travel import stays
 from app.domains.travel.models import Destination, PeakDate
 from app.domains.travel.schemas import DestinationCard, PeakDateOut, TravelHome
 
@@ -43,13 +45,27 @@ async def upcoming_peak_dates(
 
 
 async def home(
-    session: AsyncSession, settings: Settings, today: date, *, include_demo: bool
+    session: AsyncSession,
+    settings: Settings,
+    today: date,
+    *,
+    include_demo: bool,
+    now: datetime | None = None,
 ) -> TravelHome:
     """The /viajar payload. Demo content is left out unless include_demo (dev, e2e)."""
+    now = now or utcnow()
     stmt = select(Destination).order_by(Destination.position)
     destinations = (await session.scalars(stmt)).all()
+    loaded = await stays.overview(session, today=today, now=now, include_demo=include_demo)
+    counts = stays.destination_counts(loaded, today, settings.travel_median_min_n)
     cards = [
-        _card(d, include_demo=include_demo, stays_count=0, median_cents=None) for d in destinations
+        _card(
+            d,
+            include_demo=include_demo,
+            stays_count=counts.get(d.id, (0, None))[0],
+            median_cents=counts.get(d.id, (0, None))[1],
+        )
+        for d in destinations
     ]
     with_content = [c for c in cards if c.has_content]
     # Most stays first; ties keep the reference order (sorted is stable).
@@ -65,7 +81,7 @@ async def home(
                 year=p.year,
                 starts_on=p.starts_on,
                 ends_on=p.ends_on,
-                free_stays_count=None,
+                free_stays_count=stays.free_for_window(loaded, (p.starts_on, p.ends_on)) or None,
             )
             for p in peaks
         ],

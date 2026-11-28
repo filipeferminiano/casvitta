@@ -164,3 +164,15 @@ export {
   type TripSearchShortcut,
   type TripSearchValue,
 } from './components/TripSearch.tsx';
+export {
+  AvailabilityCalendar,
+  SourceBadge,
+  StayCard,
+  StayPriceBox,
+  type AvailabilityCalendarProps,
+  type CalendarMonth,
+  type PriceRow,
+  type SourceKind,
+  type StayCardProps,
+  type StayPriceBoxProps,
+} from './components/StayCards.tsx';

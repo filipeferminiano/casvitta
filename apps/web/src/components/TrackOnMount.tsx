@@ -4,13 +4,17 @@ import { useEffect, useRef } from 'react';
 
 import { track, type TrackEvent } from '@/lib/analytics';
 
-/** Sends one event when a (server-rendered) screen mounts, e.g. `view_item`. */
-export function TrackOnMount({ event }: { event: TrackEvent }) {
-  const sent = useRef(false);
+/**
+ * Sends one analytics event when a server-rendered page shows (view_search_results, view_item…).
+ * `eventKey` changes when the page's content changes without a remount (new search).
+ */
+export function TrackOnMount({ event, eventKey }: { event: TrackEvent; eventKey?: string }) {
+  const sent = useRef<string | null>(null);
+  const key = eventKey ?? JSON.stringify(event);
   useEffect(() => {
-    if (sent.current) return;
-    sent.current = true;
+    if (sent.current === key) return;
+    sent.current = key;
     track(event);
-  }, [event]);
+  }, [event, key]);
   return null;
 }

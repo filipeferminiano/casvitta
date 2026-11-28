@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
-import { tripLabels, tripOptions } from './travel.fixtures.ts';
+import { AvailabilityCalendar, SourceBadge, StayCard, StayPriceBox } from './StayCards.tsx';
+import { calendarLabels, tripLabels, tripOptions } from './travel.fixtures.ts';
 import { matchOption, TripSearch, validateDates } from './TripSearch.tsx';
 
 const TODAY = '2026-11-28';
@@ -95,5 +96,74 @@ describe('TripSearch', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Buscar hospedagem' }));
     expect(screen.getByLabelText('Destino')).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByText('Escolha um destino da lista.')).toBeInTheDocument();
+  });
+});
+
+describe('stay components', () => {
+  it('SourceBadge tints partners apart from verified hosts', () => {
+    render(
+      <>
+        <SourceBadge kind="verified_host">Anfitrião verificado</SourceBadge>
+        <SourceBadge kind="partner">Parceiro externo</SourceBadge>
+      </>,
+    );
+    expect(screen.getByText('Parceiro externo').className).toContain('bg-attention-subtle');
+    expect(screen.getByText('Anfitrião verificado').className).not.toContain('attention');
+  });
+
+  it('StayCard is one link named by the title, with analytics attributes', () => {
+    render(
+      <StayCard
+        href="/viajar/hospedagem/CV-G101"
+        title="Chalé com lareira e vista"
+        place="Planalto · Gramado"
+        specs="2 quartos · até 5 hóspedes"
+        source={<SourceBadge kind="verified_host">Anfitrião verificado</SourceBadge>}
+        price="R$ 690"
+        priceUnit="/ noite"
+        host="Ana Prado"
+        photoLabel="Foto da hospedagem"
+        linkProps={{ 'data-track': 'select_item' }}
+      />,
+    );
+    const link = screen.getByRole('link');
+    expect(link).toHaveAccessibleName('Chalé com lareira e vista');
+    expect(link).toHaveAttribute('data-track', 'select_item');
+    expect(screen.getByText('/ noite')).toBeInTheDocument(); // prices always show their period
+  });
+
+  it('StayPriceBox keeps the deposit out of the total', () => {
+    render(
+      <StayPriceBox
+        amount="R$ 6.900"
+        caption="pacote Réveillon · 6 noites"
+        rows={[{ key: 'p', label: 'Pacote Réveillon', value: 'R$ 6.900' }]}
+        total={{ key: 't', label: 'Total', value: 'R$ 7.150' }}
+        after={[{ key: 'd', label: 'Caução (devolvida)', value: 'R$ 1.000' }]}
+      />,
+    );
+    const terms = screen.getAllByRole('term').map((el) => el.textContent);
+    expect(terms).toEqual(['Pacote Réveillon', 'Total', 'Caução (devolvida)']);
+  });
+
+  it('AvailabilityCalendar never shows states by color alone', () => {
+    const { container } = render(
+      <AvailabilityCalendar
+        months={[{ year: 2026, month: 12 }]}
+        blocked={[{ starts_on: '2026-12-12', ends_on: '2026-12-13' }]}
+        selected={{ checkin: '2026-12-27', checkout: '2027-01-02' }}
+        today="2026-11-28"
+        labels={calendarLabels}
+      />,
+    );
+    const day = (iso: string) => container.querySelector(`[data-day="${iso}"]`)!;
+    expect(day('2026-12-12')).toHaveAttribute('data-state', 'taken');
+    expect(day('2026-12-12')).toHaveTextContent('12, ocupado');
+    expect(day('2026-12-27')).toHaveTextContent('27, suas datas');
+    expect(day('2026-12-31')).toHaveAttribute('data-state', 'selected');
+    expect(day('2026-12-26')).toHaveAttribute('data-state', 'free');
+    // December 2026 starts on a Tuesday: two empty cells first.
+    const firstRow = screen.getAllByRole('row')[1]!;
+    expect(firstRow.querySelectorAll('td')[2]).toHaveAttribute('data-day', '2026-12-01');
   });
 });

@@ -5454,7 +5454,11 @@
     "crumbs": {
       "label": "Você está em",
       "home": "Casvitta",
-      "travel": "Viajar"
+      "travel": "Viajar",
+      "results": "Hospedagens",
+      "stay": "{code}",
+      "safety": "Segurança",
+      "request": "Pedido"
     },
     "kinds": {
       "praia": "praia",
@@ -5558,6 +5562,423 @@
         "text": "Anuncie grátis para quem procura viajar com segurança.",
         "cta": "Anunciar minha hospedagem"
       }
+    },
+    "common": {
+      "notInformed": "Não informado",
+      "nights": "{count, plural, one {# noite} other {# noites}}",
+      "guests": "{count, plural, one {# hóspede} other {# hóspedes}}",
+      "place": "{region} · {destination}",
+      "photo": "Foto da hospedagem",
+      "specs": "{bedrooms, plural, one {# quarto} other {# quartos}} · até {capacity} hóspedes",
+      "perNight": "/ noite",
+      "fromNight": "a partir de",
+      "totalFor": "total · {nights, plural, one {# noite} other {# noites}}",
+      "package": "/ pacote {nights} noites",
+      "whatsappMode": "Pedido pelo WhatsApp",
+      "sponsored": "Patrocinado",
+      "range": "{start} a {end}",
+      "source": {
+        "verified_host": "Anfitrião verificado",
+        "inn_cadastur": "Pousada · Cadastur",
+        "owner": "Proprietário verificado",
+        "manager": "Gestora · CNPJ",
+        "partner": "Parceiro externo"
+      },
+      "availability": {
+        "available": "Disponível",
+        "last_dates": "Últimas datas",
+        "free_from": "Livre a partir de {date}",
+        "unavailable": "Sem datas livres"
+      },
+      "months": {
+        "1": "jan",
+        "2": "fev",
+        "3": "mar",
+        "4": "abr",
+        "5": "mai",
+        "6": "jun",
+        "7": "jul",
+        "8": "ago",
+        "9": "set",
+        "10": "out",
+        "11": "nov",
+        "12": "dez"
+      },
+      "monthsLong": {
+        "1": "janeiro",
+        "2": "fevereiro",
+        "3": "março",
+        "4": "abril",
+        "5": "maio",
+        "6": "junho",
+        "7": "julho",
+        "8": "agosto",
+        "9": "setembro",
+        "10": "outubro",
+        "11": "novembro",
+        "12": "dezembro"
+      },
+      "weekdays": {
+        "1": "D",
+        "2": "S",
+        "3": "T",
+        "4": "Q",
+        "5": "Q",
+        "6": "S",
+        "7": "S"
+      },
+      "weekdayNames": {
+        "1": "domingo",
+        "2": "segunda",
+        "3": "terça",
+        "4": "quarta",
+        "5": "quinta",
+        "6": "sexta",
+        "7": "sábado"
+      },
+      "effect": {
+        "alto": "alto",
+        "medio": "médio"
+      },
+      "amenities": {
+        "fireplace": "Lareira",
+        "pool": "Piscina",
+        "breakfast": "Café incluso",
+        "beachfront": "Pé na areia",
+        "sea_view": "Vista mar",
+        "wifi": "Wi-Fi",
+        "bbq": "Churrasqueira",
+        "air_conditioning": "Ar-condicionado",
+        "kitchen": "Cozinha",
+        "garden": "Jardim"
+      }
+    },
+    "destination": {
+      "metaTitle": "Onde ficar em {name}: bairros, preços e melhor época | Casvitta",
+      "metaTitleBeach": "Onde ficar em {name}: praias, preços e melhor época | Casvitta",
+      "metaDescription": "Regiões de {name}, diária mediana mês a mês, eventos que mudam o preço e como chegar. Hospedagens de anfitriões verificados.",
+      "eyebrow": "Guia de hospedagem",
+      "title": "Onde ficar em {name}: bairros, preços e melhor época",
+      "titleBeach": "Onde ficar em {name}: praias, preços e melhor época",
+      "lead": "Compare as regiões pelo seu tipo de viagem e veja quanto custa a diária em cada mês, com os preços que os anfitriões publicaram.",
+      "figures": {
+        "label": "Números de {name}",
+        "stays": "Hospedagens",
+        "staysCaption": "de anfitriões verificados",
+        "median": "Diária mediana",
+        "medianCaption": "próximos 12 meses, 2 hóspedes",
+        "busiest": "Diária mais alta",
+        "busiestValue": "{first} e {second}",
+        "access": "De {name}",
+        "accessValue": "{km} km",
+        "accessCaption": "aeroporto mais próximo"
+      },
+      "belowThreshold": "Mostramos a diária mediana quando há pelo menos {min} hospedagens com preço. Aqui há {count}.",
+      "regions": "Regiões",
+      "regionsBeach": "Praias",
+      "regionStays": "{count, plural, =0 {nenhuma hospedagem ainda} one {# hospedagem} other {# hospedagens}}",
+      "regionMedian": "diária mediana",
+      "months": {
+        "title": "Preço da diária mês a mês",
+        "description": "Diária mediana para 2 hóspedes, a partir dos preços publicados na Casvitta para os próximos 12 meses. Meses com menos de {min} hospedagens ficam sem valor.",
+        "value": "Diária mediana",
+        "count": "Hospedagens com preço",
+        "month": "Mês",
+        "summary": "Mais barato: {cheap}. Mais caro: {expensive}."
+      },
+      "stays": "Hospedagens em {name}",
+      "seeAll": "Ver as {count, plural, one {# hospedagem} other {# hospedagens}}",
+      "noStays": "Ainda não há hospedagens verificadas em {name}. Veja as datas fortes e os destinos perto daqui.",
+      "events": {
+        "title": "Eventos que mudam o preço",
+        "caption": "Eventos e o efeito no preço",
+        "event": "Evento",
+        "when": "Quando",
+        "effect": "Efeito no preço"
+      },
+      "access": {
+        "title": "Como chegar",
+        "airport": "{name} ({iata})",
+        "distance": "{km} km",
+        "bus": "Ônibus",
+        "rodoviaria_center": "rodoviária no centro"
+      },
+      "more": {
+        "title": "Continue pesquisando",
+        "peaks": "Datas fortes",
+        "peak": "{peak} em {name}",
+        "nearby": "Perto daqui",
+        "nearbyItem": "Onde ficar em {name}",
+        "invest": "Investir",
+        "investItem": "Quanto rende temporada em {name}"
+      }
+    },
+    "results": {
+      "metaTitle": "Hospedagens em {name} | Casvitta Viagens",
+      "metaDescription": "Casas, chalés, apartamentos e pousadas em {name} de anfitriões verificados, com o preço total para as suas datas.",
+      "title": "Hospedagens em {name}",
+      "count": "{count, plural, =0 {Nenhuma hospedagem} one {# hospedagem} other {# hospedagens}}",
+      "free": "livres de {start} a {end} · {nights, plural, one {# noite} other {# noites}}",
+      "noDates": "de anfitriões verificados · escolha as datas para ver o preço total",
+      "relevance": "Ordem por relevância: datas livres e preço total. Anúncios pagos aparecem marcados como Patrocinado.",
+      "filters": {
+        "label": "Filtros",
+        "maxTotal": "Preço total até {price}",
+        "houseChalet": "Casa ou chalé",
+        "fireplace": "Lareira",
+        "pet": "Aceita pet",
+        "breakfast": "Café incluso",
+        "beachfront": "Pé na areia",
+        "hostKind": "Anunciante",
+        "allHosts": "Todos os anunciantes",
+        "hostKinds": {
+          "broker": "Corretores",
+          "inn_hotel": "Pousadas e hotéis",
+          "owner": "Proprietários",
+          "manager": "Gestoras"
+        },
+        "clear": "Limpar filtros",
+        "maxTotalNeedsDates": "Escolha as datas para filtrar pelo preço total."
+      },
+      "zero": {
+        "title": "Nenhuma hospedagem verificada livre nessas datas",
+        "text": "Mude as datas ou veja datas próximas com vagas.",
+        "alternatives": "Datas próximas com vagas",
+        "alternative": "{start} a {end} · {count, plural, one {# livre} other {# livres}}",
+        "filters": "Nenhuma hospedagem com esses filtros. Tire um filtro para ver mais."
+      },
+      "map": "Mapa das hospedagens (sem endereço exato)",
+      "mapCaption": "Os pontos mostram a região, não o endereço."
+    },
+    "peak": {
+      "metaTitle": "{peak} {year} em {name}: hospedagens livres | Casvitta",
+      "metaDescription": "Hospedagens em {name} livres de {start} a {end}, de anfitriões verificados, com preço de pacote e reserva combinada pelo WhatsApp.",
+      "eyebrow": "{peak} {year}",
+      "title": "{peak} em {name}: hospedagens livres",
+      "lead": "{count, plural, =0 {Nenhuma hospedagem tem} one {# hospedagem tem} other {# hospedagens têm}} as datas de {start} a {end} livres, de anfitriões verificados. Você combina a reserva direto pelo WhatsApp.",
+      "note": "Nas datas fortes os preços costumam ser de pacote fechado. O valor final, a taxa de limpeza e a caução aparecem na página de cada hospedagem.",
+      "empty": "Nenhuma hospedagem livre para todo o período em {name}. Veja as datas perto daqui na busca.",
+      "search": "Ver todas as hospedagens em {name}"
+    },
+    "stay": {
+      "metaTitle": "{title} · {code} | Casvitta Viagens",
+      "metaDescription": "{title} em {place}: até {capacity} hóspedes, preços por período, taxas e regras. Pedido de reserva pelo WhatsApp com o anfitrião verificado.",
+      "photoMain": "Foto principal",
+      "photo": "Foto",
+      "specs": {
+        "bedrooms": "{count, plural, one {quarto} other {quartos}}",
+        "guests": "{count, plural, one {hóspede} other {hóspedes}}",
+        "bathrooms": "{count, plural, one {banheiro} other {banheiros}}",
+        "parking": "{count, plural, one {vaga} other {vagas}}",
+        "beach": "da praia",
+        "beachValue": "{m} m",
+        "beachfront": "pé na areia"
+      },
+      "condo": {
+        "allows": "Condomínio autoriza temporada.",
+        "forbids": "O condomínio não autoriza temporada, segundo o anfitrião.",
+        "not_informed": "O anfitrião não informou se o condomínio autoriza temporada.",
+        "declaredOn": "Declarado pelo anfitrião com a convenção ({date}).",
+        "declared": "Declarado pelo anfitrião.",
+        "whatMeans": "O que isso significa"
+      },
+      "calendar": {
+        "title": "Disponibilidade",
+        "taken": "ocupado",
+        "selected": "suas datas",
+        "month": "{month} {year}"
+      },
+      "rates": {
+        "title": "Preços por período",
+        "caption": "Preços por período",
+        "period": "Período",
+        "value": "Valor",
+        "min": "Mínimo",
+        "nightly": "{price} / noite",
+        "package": "{price} pacote",
+        "season": "{name} ({start} a {end})"
+      },
+      "rules": {
+        "title": "Taxas e regras",
+        "cleaning": "Taxa de limpeza",
+        "cleaningValue": "{price} por estadia",
+        "deposit": "Caução",
+        "depositValue": "{price} · devolvida até {days} dias após a saída",
+        "depositNoDays": "{price} · devolvida após a saída",
+        "tourismTax": "Taxa de turismo",
+        "times": "Entrada · saída",
+        "timesValue": "{checkin} · {checkout}",
+        "pets": "Pets",
+        "petsValue": "{count, plural, =0 {não aceita} one {aceita 1} other {aceita até #}}",
+        "parties": "Festas e eventos",
+        "partiesYes": "permitidas",
+        "partiesNo": "não permitidas",
+        "quiet": "Silêncio",
+        "quietValue": "{from} às {to}",
+        "cancellation": "Cancelamento",
+        "policies": {
+          "flexible": "flexível",
+          "moderate": "moderado",
+          "strict": "rígido"
+        }
+      },
+      "beforeDeposit": {
+        "title": "Antes de pagar qualquer sinal",
+        "creci": "Confira o CRECI de {name} na consulta pública do CRECI do estado",
+        "code": "Confira se o código {code} e o selo de verificação estão nesta página",
+        "contract": "Peça o contrato de temporada com o endereço completo",
+        "pay": "Pague para a conta em nome de quem assina o contrato",
+        "guide": "Como alugar temporada sem cair em golpe"
+      },
+      "price": {
+        "fromCaption": "por noite, a partir de",
+        "packageCaption": "pacote {name} · {nights} noites",
+        "totalCaption": "total · {nights, plural, one {# noite} other {# noites}}",
+        "checkin": "Entrada",
+        "checkout": "Saída",
+        "guests": "Hóspedes",
+        "see": "Ver preço",
+        "nightlyLine": "{name} · {nights, plural, one {# noite} other {# noites}}",
+        "packageLine": "Pacote {name}",
+        "cleaning": "Taxa de limpeza",
+        "tourismTax": "Taxa de turismo",
+        "total": "Total",
+        "deposit": "Caução (devolvida)",
+        "chooseDates": "Escolha as datas para ver o preço total, com limpeza e taxas."
+      },
+      "problems": {
+        "package_partial": "O pacote {package} é vendido fechado, de {start} a {end}. Escolha essas datas ou datas fora do pacote.",
+        "min_nights": "Nessas datas o mínimo é de {count} noites.",
+        "dates_taken": "Essas datas não estão livres. Escolha outras no calendário.",
+        "too_many_guests": "Esta hospedagem recebe até {count} hóspedes.",
+        "no_rate": "O anfitrião ainda não publicou preço para essas datas.",
+        "invalid_dates": "A saída precisa ser depois da entrada."
+      },
+      "request": {
+        "cta": "Pedir reserva no WhatsApp",
+        "note": "A mensagem já vai com o código {code}, as datas e o número de hóspedes. {host} confirma a disponibilidade e envia o contrato de temporada.",
+        "needsDates": "Escolha as datas acima para pedir a reserva.",
+        "title": "Seus dados para o pedido",
+        "name": "Seu nome",
+        "phone": "Seu WhatsApp",
+        "phoneHelp": "Com DDD, por exemplo (11) 92740-8912.",
+        "adults": "Adultos",
+        "children": "Crianças",
+        "consent": "Aceito que o anfitrião e a Casvitta me chamem no WhatsApp sobre este pedido.",
+        "submit": "Enviar pedido",
+        "sending": "Enviando…",
+        "cancel": "Voltar",
+        "errors": {
+          "name": "Escreva seu nome, com pelo menos 2 letras.",
+          "phone": "Confira o WhatsApp: use o DDD e o número, como (11) 92740-8912.",
+          "consent": "Marque a autorização para o anfitrião poder responder no WhatsApp.",
+          "dates_taken": "Essas datas acabaram de ser reservadas. Escolha outras datas.",
+          "unverified": "Este anúncio está aguardando a verificação do anfitrião.",
+          "generic": "Não conseguimos enviar o pedido. Tente de novo em instantes."
+        }
+      },
+      "host": {
+        "creci": "CRECI conferido pela Casvitta",
+        "owner": "Documento e titularidade conferidos",
+        "inn_hotel": "CNPJ e Cadastur conferidos",
+        "manager": "CNPJ conferido"
+      },
+      "unverified": {
+        "title": "Anúncio aguardando verificação",
+        "text": "Não aparece em buscas até a verificação. Pedidos pelo WhatsApp também ficam bloqueados.",
+        "status": "Em análise · até 2 dias úteis"
+      }
+    },
+    "request": {
+      "metaTitle": "Pedido enviado | Casvitta Viagens",
+      "eyebrow": "Pedido {code}",
+      "title": "Pedido enviado ao anfitrião",
+      "lead": "{host} recebeu o pedido no WhatsApp. Para falar agora, abra a conversa: a mensagem já vai com o código, as datas e o número de hóspedes.",
+      "cta": "Abrir conversa no WhatsApp",
+      "summary": "Resumo do pedido",
+      "stay": "Hospedagem",
+      "dates": "Datas",
+      "guests": "Hóspedes",
+      "total": "Total informado",
+      "next": "O que acontece agora",
+      "steps": {
+        "1": "O anfitrião confirma se as datas estão livres.",
+        "2": "Ele envia o contrato de temporada com o endereço completo.",
+        "3": "Você paga o sinal para a conta de quem assina o contrato.",
+        "4": "A Casvitta não recebe pagamentos de hospedagem."
+      },
+      "back": "Voltar para a hospedagem"
+    },
+    "safety": {
+      "metaTitle": "Como alugar temporada sem cair em golpe | Casvitta Viagens",
+      "metaDescription": "Sinais de alerta do golpe do sinal no Pix, o que a Casvitta confere em cada anfitrião e quatro passos para reservar com segurança.",
+      "eyebrow": "Segurança",
+      "title": "Como alugar temporada sem cair em golpe",
+      "lead": "O golpe mais comum é o anúncio falso que pede sinal no Pix. Cinco sinais de alerta e quatro passos para reservar com segurança.",
+      "signs": {
+        "title": "Sinais de alerta",
+        "items": {
+          "1": "Preço muito abaixo dos vizinhos na mesma data",
+          "2": "Pede sinal por Pix para uma pessoa diferente da que assina o contrato",
+          "3": "Não manda contrato nem endereço completo antes do pagamento",
+          "4": "Pressa: “tenho outro interessado, só seguro hoje”",
+          "5": "Perfil novo, sem verificação, ou com CRECI ou CNPJ que não confere"
+        }
+      },
+      "checks": {
+        "title": "O que a Casvitta confere",
+        "items": {
+          "1": "Corretores: CRECI ativo",
+          "2": "Pousadas e hotéis: CNPJ e Cadastur válidos",
+          "3": "Gestoras: CNPJ",
+          "4": "Proprietários: documento e titularidade do imóvel"
+        },
+        "note": "A reserva e o pagamento são combinados com o anfitrião. A Casvitta não recebe pagamentos de hospedagem."
+      },
+      "steps": {
+        "title": "Quatro passos para reservar",
+        "items": {
+          "1": {
+            "title": "Confira quem anuncia",
+            "text": "Na Casvitta, todo anúncio mostra o selo de verificação e, de corretores, o CRECI conferido. Fora daqui, consulte o CRECI do estado ou o Cadastur."
+          },
+          "2": {
+            "title": "Peça o contrato",
+            "text": "Contrato de temporada com endereço, datas, valor, caução e regras."
+          },
+          "3": {
+            "title": "Pague a quem assina",
+            "text": "Sinal só para a conta do anfitrião, da pousada ou da empresa que está no contrato."
+          },
+          "4": {
+            "title": "Guarde tudo",
+            "text": "Conversa, contrato e comprovante. Na chegada, faça fotos do imóvel."
+          }
+        }
+      },
+      "faq": {
+        "title": "Perguntas frequentes",
+        "advance": {
+          "q": "Posso pagar tudo adiantado?",
+          "a": "{statement} Faça isso só com contrato assinado e para quem assina o contrato."
+        },
+        "deposit": {
+          "q": "O que é caução?",
+          "a": "Um valor de garantia devolvido depois da saída, se não houver dano. O prazo de devolução deve estar no contrato."
+        },
+        "condo": {
+          "q": "O condomínio pode proibir aluguel por temporada?",
+          "a": "{statement} Por isso pedimos ao anfitrião que declare o que diz a convenção, com a data."
+        },
+        "scam": {
+          "q": "Caí num golpe. E agora?",
+          "a": "Registre boletim de ocorrência, avise seu banco para tentar a devolução do Pix pelo MED e denuncie o anúncio na plataforma."
+        }
+      }
+    },
+    "legal": {
+      "temporada_advance_rent": "Na locação por temporada, a lei permite receber o aluguel e os encargos adiantados, de uma só vez.",
+      "condo_short_term": "Depende. Para o STJ, aluguel por temporada frequente, por plataformas, pode mudar a destinação residencial e precisar da aprovação de 2/3 dos condôminos. O tema ainda está em julgamento no STJ (Tema 1.443)."
     }
   }
 }

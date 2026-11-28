@@ -34,12 +34,12 @@ const dataLayer = (page: Page) =>
 const events = async (page: Page, name: string) =>
   (await dataLayer(page)).filter((e) => e.event === name);
 
-/** Waits until React hydrated the search form (its submit handler is attached). */
-const hydrated = (page: Page) =>
-  page.waitForFunction(() => {
-    const form = document.querySelector('form[role="search"]');
-    return Boolean(form && Object.keys(form).some((key) => key.startsWith('__reactProps')));
-  });
+/** Waits until React hydrated an element (by default the search form): its handlers are attached. */
+const hydrated = (page: Page, selector = 'form[role="search"]') =>
+  page.waitForFunction((sel) => {
+    const element = document.querySelector(sel);
+    return Boolean(element && Object.keys(element).some((key) => key.startsWith('__reactProps')));
+  }, selector);
 
 /** No email, phone, CPF/CNPJ, document number or exact date in any param. */
 async function expectNoPersonalData(page: Page) {
@@ -149,5 +149,142 @@ test.describe('travel home', () => {
     });
     expect(sent.days_ahead).toBeGreaterThan(0);
     await expectNoPersonalData(page);
+  });
+});
+
+const lastPageView = async (page: Page) => (await events(page, 'page_view')).at(-1);
+const robots = (page: Page) =>
+  page.evaluate(
+    () => document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? null,
+  );
+
+test.describe('destination, results, peak dates and stays', () => {
+  test('destination page: figures, price by month with a table, stays', async ({ page }) => {
+    await page.goto(market('/viajar/rs/gramado'));
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Onde ficar em Gramado');
+    await expect(page.getByText('de anfitriões verificados')).toBeVisible();
+    // The chart has a table alternative.
+    await expect(page.getByRole('table', { name: /Preço da diária mês a mês/ })).toBeAttached();
+    const stays = page.getByRole('region', { name: 'Hospedagens em Gramado' });
+    await expect(stays.getByRole('listitem')).toHaveCount(3);
+    expect(await lastPageView(page)).toMatchObject({ content_group: 'travel_destination' });
+    expect(await robots(page)).toBeNull(); // 12 verified stays: indexable
+
+    // Below the threshold: no medians, noindex, still useful.
+    await page.goto(market('/viajar/sc/florianopolis'));
+    await expect(
+      page.getByText(/Mostramos a diária mediana quando há pelo menos 10/),
+    ).toBeVisible();
+    expect(await robots(page)).toContain('noindex');
+  });
+
+  test('results → stay → request → WhatsApp, with the events', async ({ page }) => {
+    await page.goto(
+      market('/viajar/sp/ubatuba/hospedagens?entrada=2027-03-08&saida=2027-03-12&hospedes=3'),
+    );
+    await hydrated(page);
+    expect(await robots(page)).toContain('noindex'); // dates: canonical to the destination
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/viajar\/sp\/ubatuba$/,
+    );
+    const results = (await events(page, 'view_search_results')).at(-1)!;
+    expect(results).toMatchObject({
+      transaction: 'stay',
+      search_term: 'ubatuba',
+      partner_count: 0,
+    });
+    expect(results.verified_count).toBeGreaterThan(0);
+    expect(await lastPageView(page)).toMatchObject({
+      content_group: 'travel_results',
+      page_path: '/viajar/sp/ubatuba/hospedagens?hospedes=3',
+    });
+
+    // The card's title link (the map has a pin link with the same name).
+    await page.locator('article').getByRole('link', { name: 'Apartamento perto da praia' }).click();
+    await expect(page).toHaveURL(/\/viajar\/hospedagem\/CV-U118\?entrada=2027-03-08/);
+    expect((await events(page, 'select_item')).at(-1)).toMatchObject({
+      item_id: 'CV-U118',
+      item_list_name: 'results',
+      source_kind: 'verified_host',
+      sponsored: 'false',
+    });
+    await expect(page.getByText('CRECI-SP 990.002-F').first()).toBeVisible();
+    const viewItem = (await events(page, 'view_item')).at(-1)!;
+    expect(viewItem).toMatchObject({
+      item_id: 'CV-U118',
+      item_category: 'stay',
+      booking_mode: 'whatsapp_request',
+      currency: 'BRL',
+    });
+    expect(viewItem.value).toBeGreaterThan(0);
+
+    await hydrated(page, 'aside button');
+    await page.getByRole('button', { name: 'Pedir reserva no WhatsApp' }).click();
+    await page.getByLabel('Seu nome').fill('Júlia P.');
+    await page.getByLabel('Seu WhatsApp').fill('(11) 92740-8912');
+    await page.getByRole('checkbox').click();
+    await page.getByRole('button', { name: 'Enviar pedido' }).click();
+    await expect(page).toHaveURL(/\/viajar\/pedido\/VP-/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pedido enviado ao anfitrião');
+    expect(await robots(page)).toContain('noindex');
+    expect((await events(page, 'generate_lead')).at(-1)).toMatchObject({
+      lead_type: 'stay_request',
+      booking_mode: 'whatsapp_request',
+      nights: 4,
+      guests: 3,
+      marketing_consent: false,
+    });
+    const wa = page.getByRole('link', { name: 'Abrir conversa no WhatsApp' });
+    await expect(wa).toHaveAttribute('href', /wa\.me\/5512900000102\?text=.*CV-U118/);
+    await page.evaluate(() => {
+      const link = document.querySelector<HTMLAnchorElement>('a[href*="wa.me/"]')!;
+      link.addEventListener('click', (e) => e.preventDefault());
+      link.click();
+    });
+    expect((await events(page, 'whatsapp_click')).at(-1)).toMatchObject({
+      location: 'stay_request',
+    });
+    expect(await lastPageView(page)).toMatchObject({ content_group: 'trip' });
+    await expectNoPersonalData(page);
+  });
+
+  test('peak dates: states, package prices and the peak_date param', async ({ page }) => {
+    await page.goto(market('/viajar/sp/ubatuba/reveillon'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Réveillon em Ubatuba: hospedagens livres',
+    );
+    await expect(page.getByText('Últimas datas').first()).toBeVisible();
+    await expect(page.getByText('Livre a partir de 06/01')).toBeVisible();
+    await expect(page.getByText('/ pacote 6 noites').first()).toBeVisible();
+    expect((await events(page, 'view_search_results')).at(-1)).toMatchObject({
+      peak_date: 'reveillon',
+    });
+    expect(await lastPageView(page)).toMatchObject({ content_group: 'travel_peak_dates' });
+  });
+
+  test('an unverified host: not in search, requests blocked, noindex', async ({ page }) => {
+    await page.goto(market('/viajar/rs/gramado/hospedagens'));
+    await expect(page.getByRole('link', { name: 'Apartamento no centro' })).toHaveCount(0);
+    await page.goto(market('/viajar/hospedagem/CV-G190?entrada=2027-03-08&saida=2027-03-12'));
+    await expect(page.getByText('Anúncio aguardando verificação')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Pedir reserva no WhatsApp' })).toHaveCount(0);
+    expect(await robots(page)).toContain('noindex');
+  });
+
+  test('safety guide and the travel sitemap', async ({ page, request }) => {
+    await page.goto(market('/viajar/seguranca'));
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Como alugar temporada sem cair em golpe',
+    );
+    await expect(
+      page.getByText('O tema ainda está em julgamento no STJ (Tema 1.443).'),
+    ).toBeVisible();
+    expect(await lastPageView(page)).toMatchObject({ content_group: 'travel_guide' });
+    const xml = await (await request.get(market('/sitemaps/viajar.xml'))).text();
+    expect(xml).toContain('/viajar/rs/gramado</loc>');
+    expect(xml).toContain('/viajar/sp/ubatuba/reveillon</loc>');
+    expect(xml).not.toContain('CV-G190');
+    expect(xml).not.toContain('/viajar/sc/florianopolis</loc>'); // below the content threshold
   });
 });

@@ -134,6 +134,7 @@ Two-person approval: generic `staff_approvals` (action, payload, requested_by, a
 
 - `TRAVEL_PUBLIC` (API) + web live area `travel` (`NEXT_PUBLIC_LIVE`, build time) — launch flags, switched on together. Without the live area "Viajar" is not in the nav; without `TRAVEL_PUBLIC` the API answers 404 and `/viajar*` is a 404 page (no capture page: there is no board for one). `TRAVEL_INCLUDE_DEMO` shows the demo content (dev/e2e only; refused in production).
 - Reference data (destinations, peak dates): `python -m app.domains.travel.reference`, idempotent, on every deploy.
+- Local development reads the API (no demo JSON): run it with `TRAVEL_PUBLIC=true TRAVEL_INCLUDE_DEMO=true` after `uv run python -m app.scripts.seed_travel_demo`. Production builds without the `travel` live area stay OFF.
 - `AFFILIATES_ENABLED` — master switch, separate from the admin kill switch, which is DB state.
 - `GA4_API_SECRET`, `GA4_MEASUREMENT_ID`.
 - Network tokens: `AWIN_API_TOKEN`, `CJ_API_TOKEN`, `IMPACT_*`, `TRAVELPAYOUTS_TOKEN`.

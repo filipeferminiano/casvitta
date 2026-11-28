@@ -25,6 +25,7 @@ export function TravelSearch({
   shortcuts,
   defaultValue,
   footer,
+  className,
 }: {
   destinations: TravelDestinationOption[];
   today: string;
@@ -32,6 +33,7 @@ export function TravelSearch({
   shortcuts?: TripSearchShortcut[];
   defaultValue?: { query?: string; checkin?: string; checkout?: string; guests?: number };
   footer?: ReactNode;
+  className?: string;
 }) {
   const t = useTranslations('travel.search');
   const router = useRouter();
@@ -84,6 +86,7 @@ export function TravelSearch({
       defaultValue={defaultValue}
       onSubmit={onSubmit}
       footer={footer}
+      className={className}
     />
   );
 }

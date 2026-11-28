@@ -8,16 +8,28 @@ Destination content (how to get there, regions, events) is curated; demo content
 from __future__ import annotations
 
 import uuid
-from datetime import date
+from datetime import date, datetime, time
 from decimal import Decimal
 from enum import StrEnum
 from typing import Any
 
-from sqlalchemy import Date, ForeignKey, Index, Numeric, SmallInteger, String, UniqueConstraint
+from sqlalchemy import (
+    Date,
+    DateTime,
+    ForeignKey,
+    Index,
+    Integer,
+    Numeric,
+    SmallInteger,
+    String,
+    Text,
+    Time,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.db import Base
-from app.core.models import DemoFlag, Timestamps, UUIDPrimaryKey, str_enum
+from app.core.models import DemoFlag, Timestamps, UUIDPrimaryKey, WorkspaceScoped, str_enum
 from app.domains.market_data.models import JSONType
 
 
@@ -129,3 +141,246 @@ class PeakDate(UUIDPrimaryKey, Timestamps, Base):
     ends_on: Mapped[date] = mapped_column(Date)
     # Shown in the "Datas fortes" table on /viajar (the long weekends only get their pages).
     featured: Mapped[bool] = mapped_column(default=False)
+
+
+# --- Hosts and stays (TR-B) ----------------------------------------------------------------------
+
+
+class HostKind(StrEnum):
+    OWNER = "owner"  # individual owner
+    INN_HOTEL = "inn_hotel"  # pousada or hotel: needs CNPJ and a valid Cadastur
+    MANAGER = "manager"  # vacation-rental management company (CNPJ)
+    BROKER = "broker"  # broker or agency (CRECI, rule 1)
+
+
+class CheckStatus(StrEnum):
+    """Verification status of one document or check. Guests only ever see the badges."""
+
+    PENDING = "pending"
+    IN_REVIEW = "in_review"
+    VALID = "valid"
+    INVALID = "invalid"
+    NOT_INFORMED = "not_informed"
+
+
+class Host(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base):
+    """Who lists stays: one per account or company. Verification is per document; the documents
+    themselves are private files (TR-C) and never reach a public page."""
+
+    __tablename__ = "hosts"
+    __table_args__ = (UniqueConstraint("workspace_id", name="uq_hosts_workspace"),)
+
+    kind: Mapped[HostKind] = mapped_column(str_enum(HostKind, 16))
+    # Shown on cards: the person's or the company's public name.
+    display_name: Mapped[str] = mapped_column(String(160))
+    # Booking requests go here (E.164), through Casvitta's WhatsApp and the conversations inbox.
+    whatsapp_e164: Mapped[str | None] = mapped_column(String(20))
+    identity_status: Mapped[CheckStatus] = mapped_column(
+        str_enum(CheckStatus, 16, name="host_identity_status"), default=CheckStatus.PENDING
+    )
+    ownership_status: Mapped[CheckStatus] = mapped_column(
+        str_enum(CheckStatus, 16, name="host_ownership_status"), default=CheckStatus.NOT_INFORMED
+    )
+    cnpj: Mapped[str | None] = mapped_column(String(14))  # digits only
+    cnpj_status: Mapped[CheckStatus] = mapped_column(
+        str_enum(CheckStatus, 16, name="host_cnpj_status"), default=CheckStatus.NOT_INFORMED
+    )
+    cadastur_number: Mapped[str | None] = mapped_column(String(40))
+    cadastur_expires_on: Mapped[date | None] = mapped_column(Date)
+    cadastur_status: Mapped[CheckStatus] = mapped_column(
+        str_enum(CheckStatus, 16, name="host_cadastur_status"), default=CheckStatus.NOT_INFORMED
+    )
+    # Brokers: the CRECI check is the existing one (broker_profiles.creci_verified_at).
+    broker_profile_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("broker_profiles.id", ondelete="SET NULL")
+    )
+
+
+class BookingMode(StrEnum):
+    WHATSAPP_REQUEST = "whatsapp_request"
+    PROTECTED = "protected"  # payments are deferred: never set in this milestone
+
+
+class StayKind(StrEnum):
+    HOUSE = "house"
+    CHALET = "chalet"
+    APARTMENT = "apartment"
+    STUDIO = "studio"
+    ROOM = "room"  # a room in a pousada or hotel
+
+
+class StayStatus(StrEnum):
+    DRAFT = "draft"
+    PUBLISHED = "published"
+    PAUSED = "paused"
+
+
+class CondoStatement(StrEnum):
+    """The host's declaration about the condominium and short-term rental (TP3)."""
+
+    ALLOWS = "allows"
+    FORBIDS = "forbids"
+    NOT_APPLICABLE = "not_applicable"  # not in a condominium
+    NOT_INFORMED = "not_informed"
+
+
+class CancellationPolicy(StrEnum):
+    FLEXIBLE = "flexible"
+    MODERATE = "moderate"
+    STRICT = "strict"
+
+
+class Stay(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base):
+    __tablename__ = "stays"
+    __table_args__ = (
+        UniqueConstraint("code", name="uq_stays_code"),
+        Index("ix_stays_destination_status", "destination_id", "status"),
+    )
+
+    code: Mapped[str] = mapped_column(String(16))  # "CV-U124": opaque, public
+    host_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("hosts.id", ondelete="CASCADE"))
+    # A broker's existing property can get a Temporada mode (TB1).
+    property_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("properties.id", ondelete="SET NULL")
+    )
+    destination_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("destinations.id"))
+    region_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("destination_regions.id", ondelete="SET NULL")
+    )
+    status: Mapped[StayStatus] = mapped_column(str_enum(StayStatus, 16), default=StayStatus.DRAFT)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    kind: Mapped[StayKind] = mapped_column(str_enum(StayKind, 16))
+    title: Mapped[str] = mapped_column(String(160))
+    description: Mapped[str] = mapped_column(Text, default="")
+    capacity: Mapped[int] = mapped_column(SmallInteger)
+    bedrooms: Mapped[int] = mapped_column(SmallInteger)
+    bathrooms: Mapped[int] = mapped_column(SmallInteger)
+    parking: Mapped[int] = mapped_column(SmallInteger, default=0)
+    beach_distance_m: Mapped[int | None] = mapped_column(Integer)
+    # Keys from AMENITIES (schemas): fireplace, pool, breakfast, beachfront, wifi, bbq, sea_view…
+    amenities: Mapped[list[str]] = mapped_column(JSONType, default=list)
+    checkin_time: Mapped[time] = mapped_column(Time, default=time(14))
+    checkout_time: Mapped[time] = mapped_column(Time, default=time(11))
+    max_pets: Mapped[int] = mapped_column(SmallInteger, default=0)  # 0 = no pets
+    parties_allowed: Mapped[bool] = mapped_column(default=False)
+    quiet_from: Mapped[time | None] = mapped_column(Time)
+    quiet_to: Mapped[time | None] = mapped_column(Time)
+    cleaning_fee_cents: Mapped[int | None] = mapped_column(Integer)
+    deposit_cents: Mapped[int | None] = mapped_column(Integer)
+    deposit_return_days: Mapped[int | None] = mapped_column(SmallInteger)
+    # Null means "Não informado" on the page; never assumed to be zero.
+    tourism_tax_cents: Mapped[int | None] = mapped_column(Integer)
+    cancellation_policy: Mapped[CancellationPolicy | None] = mapped_column(
+        str_enum(CancellationPolicy, 16)
+    )
+    booking_mode: Mapped[BookingMode] = mapped_column(
+        str_enum(BookingMode, 24), default=BookingMode.WHATSAPP_REQUEST
+    )
+    condo_statement: Mapped[CondoStatement] = mapped_column(
+        str_enum(CondoStatement, 16), default=CondoStatement.NOT_INFORMED
+    )
+    # Month of the assembly or convention the host declared (TP3: "assembleia de 03/2025").
+    condo_statement_on: Mapped[date | None] = mapped_column(Date)
+    # Approximate point for the map ("sem endereço exato"): never the exact address.
+    latitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
+    longitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
+
+    host: Mapped[Host] = relationship()
+    destination: Mapped[Destination] = relationship()
+    region: Mapped[DestinationRegion | None] = relationship()
+    rate_periods: Mapped[list[StayRatePeriod]] = relationship(
+        back_populates="stay", cascade="all, delete-orphan"
+    )
+
+
+class RateKind(StrEnum):
+    BASE = "base"  # every night not covered by another period
+    WEEKDAYS = "weekdays"  # e.g. Friday and Saturday nights
+    SEASON = "season"  # a date range, nightly price
+    PACKAGE = "package"  # a date range sold whole for one price (Réveillon)
+
+
+class StayRatePeriod(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
+    __tablename__ = "stay_rate_periods"
+
+    stay_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("stays.id", ondelete="CASCADE"), index=True
+    )
+    name: Mapped[str] = mapped_column(String(80))
+    kind: Mapped[RateKind] = mapped_column(str_enum(RateKind, 16))
+    # Night dates (the check-out day is not a night). SEASON and PACKAGE: starts_on..ends_on is
+    # the range of check-in nights plus the check-out day (ends_on exclusive).
+    starts_on: Mapped[date | None] = mapped_column(Date)
+    ends_on: Mapped[date | None] = mapped_column(Date)
+    # WEEKDAYS: ISO weekdays of the nights (5 = Friday, 6 = Saturday).
+    weekdays: Mapped[list[int] | None] = mapped_column(JSONType)
+    nightly_cents: Mapped[int | None] = mapped_column(Integer)
+    package_cents: Mapped[int | None] = mapped_column(Integer)
+    min_nights: Mapped[int] = mapped_column(SmallInteger, default=1)
+
+    stay: Mapped[Stay] = relationship(back_populates="rate_periods")
+
+
+class BlockSource(StrEnum):
+    CASVITTA = "casvitta"  # an accepted request held or confirmed here
+    ICAL = "ical"  # imported from another platform's calendar (TB3)
+    OWNER = "owner"  # blocked by hand
+
+
+class StayCalendarBlock(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
+    """Nights a stay is not free: starts_on is the first night, ends_on the check-out day."""
+
+    __tablename__ = "stay_calendar_blocks"
+    __table_args__ = (Index("ix_stay_calendar_blocks_stay_dates", "stay_id", "starts_on"),)
+
+    stay_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("stays.id", ondelete="CASCADE"))
+    starts_on: Mapped[date] = mapped_column(Date)
+    ends_on: Mapped[date] = mapped_column(Date)
+    source: Mapped[BlockSource] = mapped_column(str_enum(BlockSource, 16))
+    # "airbnb", "booking"… for iCal blocks.
+    platform: Mapped[str | None] = mapped_column(String(40))
+    external_uid: Mapped[str | None] = mapped_column(String(255))
+    # A 24 h hold after the host accepts a request (TB2); null when confirmed.
+    hold_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    booking_request_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("booking_requests.id", ondelete="CASCADE")
+    )
+
+
+class RequestStatus(StrEnum):
+    NEW = "new"
+    CONTRACT_SENT = "contract_sent"
+    DEPOSIT_REGISTERED = "deposit_registered"
+    DECLINED = "declined"
+    CONFLICT = "conflict"
+    EXPIRED = "expired"
+
+
+class BookingRequest(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base):
+    """A guest's request in WhatsApp-request mode. The guest and the host agree on the contract and
+    the deposit between them; Casvitta takes no payment."""
+
+    __tablename__ = "booking_requests"
+    __table_args__ = (UniqueConstraint("code", name="uq_booking_requests_code"),)
+
+    code: Mapped[str] = mapped_column(String(16))  # "VP-7K2M": opaque, public
+    stay_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("stays.id", ondelete="CASCADE"), index=True
+    )
+    person_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("people.id", ondelete="CASCADE"))
+    lead_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("leads.id", ondelete="SET NULL"))
+    conversation_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("conversations.id", ondelete="SET NULL")
+    )
+    checkin: Mapped[date] = mapped_column(Date)
+    checkout: Mapped[date] = mapped_column(Date)
+    adults: Mapped[int] = mapped_column(SmallInteger)
+    children: Mapped[int] = mapped_column(SmallInteger, default=0)
+    total_cents: Mapped[int] = mapped_column(Integer)
+    deposit_cents: Mapped[int | None] = mapped_column(Integer)
+    status: Mapped[RequestStatus] = mapped_column(
+        str_enum(RequestStatus, 24), default=RequestStatus.NEW
+    )
+    # Where the request came from (page path, never personal data).
+    origin: Mapped[str | None] = mapped_column(String(200))
+    responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

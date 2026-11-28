@@ -56,6 +56,8 @@ describe('sitemap index', () => {
       '/sitemaps/sao-paulo/avaliacao.xml',
       '/sitemaps/sao-paulo/itbi.xml',
       '/sitemaps/sao-paulo/imoveis.xml',
+      // Casvitta Viagens: development and test builds have travel on.
+      '/sitemaps/viajar.xml',
     ]);
     const xml = sitemapIndex(ORIGIN);
     expect(xml).toContain('<sitemapindex');

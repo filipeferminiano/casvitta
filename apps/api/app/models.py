@@ -71,10 +71,15 @@ from app.domains.prospecting.models import (
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
 from app.domains.travel.models import (
+    BookingRequest,
     Destination,
     DestinationEvent,
     DestinationRegion,
+    Host,
     PeakDate,
+    Stay,
+    StayCalendarBlock,
+    StayRatePeriod,
 )
 
 __all__ = [
@@ -85,6 +90,7 @@ __all__ = [
     "BankListSnapshot",
     "BankListing",
     "BankListingEvent",
+    "BookingRequest",
     "BrokerPage",
     "BrokerProfile",
     "CalendarBlock",
@@ -99,6 +105,7 @@ __all__ = [
     "DestinationEvent",
     "DestinationRegion",
     "EnrichmentRecord",
+    "Host",
     "Hypothesis",
     "InterestAssignment",
     "InterestSignup",
@@ -154,6 +161,9 @@ __all__ = [
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",
+    "Stay",
+    "StayCalendarBlock",
+    "StayRatePeriod",
     "Task",
     "User",
     "Workspace",

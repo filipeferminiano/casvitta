@@ -2,6 +2,7 @@
 import type { MetadataRoute } from 'next';
 
 import { MARKET_CITIES, SITEMAP_TEMPLATES, type Sitemap } from '@/lib/data/market';
+import { travelEnabled } from '@/lib/data/travel';
 
 const escape = (text: string) =>
   text
@@ -31,6 +32,8 @@ export function sitemapPaths(): string[] {
   return [
     '/sitemaps/paginas.xml',
     ...MARKET_CITIES.flatMap((city) => SITEMAP_TEMPLATES.map((t) => `/sitemaps/${city}/${t}.xml`)),
+    // Casvitta Viagens, once it is live.
+    ...(travelEnabled() ? ['/sitemaps/viajar.xml'] : []),
   ];
 }
 

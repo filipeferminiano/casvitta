@@ -68,7 +68,7 @@ Other pages send none yet.
 | `view_item` (stay) | Stay page | `item_id` (stay code), `item_category`/`transaction` (`stay`), `neighborhood` (region slug), `booking_mode`, `source_kind`, `is_demo`, `value` (total for the dates, 0 without), `currency` |
 | `select_item` | Stay card clicked | `item_id`, `item_list_name`, `index`, `source_kind`, `sponsored` |
 | `generate_lead` | also `lead_type` `stay_request` (+ `booking_mode`, `nights`, `guests`, `value`), `host_interest`, `travel_alert` | |
-| `whatsapp_click` | `location` also `stay_request`, `host_contact` | |
+| `whatsapp_click` | `location` also `stay_request`, `host_contact` (set with `data-whatsapp-location` on the wa.me link; else the path) | |
 | `view_promotion` | Partner module ≥ 50 % visible, once per page view | `promotion_id`, `creative_slot`, `partner`, `product`, `placement`, `content_group` |
 | `select_promotion` | Partner offer clicked | same + `position`, `price_bucket` |
 | `affiliate_click` | `/ir/[click_id]`, before the redirect | `partner`, `product`, `placement`, `click_id`, `content_group` |
@@ -84,6 +84,9 @@ Other pages send none yet.
 Server-side (Measurement Protocol, not in GTM): `purchase_affiliate` when a network approves a
 commission. Payments are out of this milestone, so `begin_checkout`, `add_payment_info`,
 `purchase`, `refund`, `report_stay_problem`, `submit_review` and `buy_featured_package` are not sent.
+
+Server-rendered pages send their view events (`view_search_results`, `view_item`) through
+`components/TrackOnMount.tsx`.
 
 Server components track clicks declaratively: `data-track="event_name"` plus `data-track-*`
 attributes (`data-track-item-id="x"` becomes param `item_id`).

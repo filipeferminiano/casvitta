@@ -65,9 +65,10 @@ async def test_home_hides_demo_content_unless_asked(session: AsyncSession) -> No
     settings = get_settings()
 
     with_demo = await service.home(session, settings, TODAY, include_demo=True)
+    # Most stays first (Gramado 12, Ubatuba 11, Florianópolis 4, Porto de Galinhas 3).
     assert [c.slug for c in with_demo.trending] == [
-        "ubatuba",
         "gramado",
+        "ubatuba",
         "florianopolis",
         "porto-de-galinhas",
     ]
@@ -78,7 +79,7 @@ async def test_home_hides_demo_content_unless_asked(session: AsyncSession) -> No
     assert without.trending == []  # no curated real content yet
     assert len(without.destinations) == len(DESTINATIONS)  # geography always shows
     assert not any(c.is_demo or c.has_content for c in without.destinations)
-    # Stays arrive with hosts (TR-B): no count, no median below the N threshold.
+    # Demo stays never count without the demo.
     assert all(c.stays_count == 0 and c.nightly_median_cents is None for c in without.destinations)
 
 
@@ -110,5 +111,5 @@ async def test_public_endpoint_is_off_until_launch(
         assert response.status_code == 200
         body = response.json()
         assert body["median_min_n"] == on.travel_median_min_n
-        assert body["trending"][0]["slug"] == "ubatuba"
-        assert body["trending"][0]["state"] == "SP"
+        assert body["trending"][0]["slug"] == "gramado"
+        assert body["trending"][0]["state"] == "RS"

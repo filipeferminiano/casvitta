@@ -171,5 +171,10 @@
   "prospecting.event_in_future": "A data do evento não pode ser no futuro.",
   "prospecting.channel_required": "Escolha o canal que será suprimido.",
   "prospecting.creci_already_set": "Este corretor já tem outro CRECI confirmado. Corrija o CRECI na ficha antes de confirmar este.",
-  "prospecting.creci_taken": "Este CRECI já está em outra ficha da base. Abra a outra ficha e una as duas."
+  "prospecting.creci_taken": "Este CRECI já está em outra ficha da base. Abra a outra ficha e una as duas.",
+  "travel.host_unverified": "Este anúncio está aguardando a verificação do anfitrião. Pedidos ficam bloqueados até lá.",
+  "travel.host_unreachable": "O anfitrião ainda não cadastrou o WhatsApp. Tente de novo mais tarde.",
+  "travel.dates_taken": "Essas datas acabaram de ser reservadas. Escolha outras datas.",
+  "travel.dates_invalid": "Não dá para pedir essas datas neste anúncio. Confira o mínimo de noites e os pacotes.",
+  "travel.request.whatsapp_text": "Olá! Quero reservar o {stay} de {checkin} a {checkout} para {guests} hóspedes. Pedido {code} pela Casvitta."
 }

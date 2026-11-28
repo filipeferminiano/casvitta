@@ -532,6 +532,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/travel/destinations/{state}/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Destination */
+        get: operations["getTravelDestination"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/destinations/{state}/{slug}/stays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Stays */
+        get: operations["searchTravelStays"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/destinations/{state}/{slug}/peak/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Peak Date */
+        get: operations["getTravelPeakDate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/stays/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Stay */
+        get: operations["getTravelStay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/stays/{code}/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Request Stay */
+        post: operations["requestTravelStay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/requests/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Request */
+        get: operations["getTravelRequest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/sitemap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Travel Sitemap */
+        get: operations["getTravelSitemap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/property-alerts": {
         parameters: {
             query?: never;
@@ -2765,6 +2884,13 @@ export interface components {
              */
             status: "accepted" | "expired";
         };
+        /** AccessOut */
+        AccessOut: {
+            /** Airports */
+            airports: components["schemas"]["AirportOut"][];
+            /** Bus */
+            bus: string | null;
+        };
         /** Account360 */
         Account360: {
             /**
@@ -3051,6 +3177,15 @@ export interface components {
          * @enum {string}
          */
         AiMode: "active" | "paused" | "handed_off";
+        /** AirportOut */
+        AirportOut: {
+            /** Iata */
+            iata: string;
+            /** Name */
+            name: string;
+            /** Distance Km */
+            distance_km: number;
+        };
         /** AlertGroup */
         AlertGroup: {
             scope: components["schemas"]["AlertScope"];
@@ -3082,6 +3217,21 @@ export interface components {
          * @enum {string}
          */
         AlertStatus: "active" | "cancelled";
+        /** AlternativeDates */
+        AlternativeDates: {
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Available Count */
+            available_count: number;
+        };
         /**
          * AppointmentStatus
          * @enum {string}
@@ -3437,6 +3587,19 @@ export interface components {
          * @enum {string}
          */
         BlockSource: "manual" | "google";
+        /** BlockedRange */
+        BlockedRange: {
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+        };
         /**
          * Blocker
          * @enum {string}
@@ -3516,6 +3679,11 @@ export interface components {
          * @enum {string}
          */
         BookedBy: "broker" | "contact" | "agent";
+        /**
+         * BookingMode
+         * @enum {string}
+         */
+        BookingMode: "whatsapp_request" | "protected";
         /** BrokerCandidate */
         BrokerCandidate: {
             /**
@@ -3626,6 +3794,11 @@ export interface components {
             construction_year?: number | null;
             stats: components["schemas"]["PublicStats"] | null;
         };
+        /**
+         * CancellationPolicy
+         * @enum {string}
+         */
+        CancellationPolicy: "flexible" | "moderate" | "strict";
         /** CaptureItem */
         CaptureItem: {
             /**
@@ -3851,6 +4024,12 @@ export interface components {
             /** Median Price M2 Cents */
             median_price_m2_cents: number | null;
         };
+        /**
+         * CondoStatement
+         * @description The host's declaration about the condominium and short-term rental (TP3).
+         * @enum {string}
+         */
+        CondoStatement: "allows" | "forbids" | "not_applicable" | "not_informed";
         /**
          * ConsentBasis
          * @enum {string}
@@ -4254,6 +4433,48 @@ export interface components {
          * @enum {string}
          */
         DestinationKind: "praia" | "serra" | "campo" | "cidade";
+        /** DestinationPage */
+        DestinationPage: {
+            destination: components["schemas"]["DestinationRef"];
+            macro_region: components["schemas"]["MacroRegion"];
+            access: components["schemas"]["AccessOut"] | null;
+            /** Stays Count */
+            stays_count: number;
+            /** Nightly Median Cents */
+            nightly_median_cents: number | null;
+            /** Median N */
+            median_n: number;
+            /** Busiest Months */
+            busiest_months: number[];
+            /** Regions */
+            regions: components["schemas"]["RegionOut"][];
+            /** Months */
+            months: components["schemas"]["MonthMedian"][];
+            /** Events */
+            events: components["schemas"]["EventOut"][];
+            /** Stays */
+            stays: components["schemas"]["StayCard"][];
+            /** Peak Dates */
+            peak_dates: components["schemas"]["PeakDateOut"][];
+            /** Nearby */
+            nearby: components["schemas"]["DestinationRef"][];
+            /** Median Min N */
+            median_min_n: number;
+            /** Indexable */
+            indexable: boolean;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** DestinationRef */
+        DestinationRef: {
+            /** State */
+            state: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            kind: components["schemas"]["DestinationKind"];
+        };
         /** DeveloperCriteria */
         DeveloperCriteria: {
             /** Company */
@@ -4479,6 +4700,16 @@ export interface components {
             /** At */
             at?: string | null;
         };
+        /** EventOut */
+        EventOut: {
+            /** Name */
+            name: string;
+            /** Months */
+            months: number[];
+            price_effect: components["schemas"]["PriceEffect"];
+            /** Is Demo */
+            is_demo: boolean;
+        };
         /** FailedCharge */
         FailedCharge: {
             /**
@@ -4621,6 +4852,26 @@ export interface components {
             /** Next Step */
             next_step: ("creci" | "first_property" | "first_publication" | "profile" | "first_contact" | "first_reply") | null;
             today: components["schemas"]["TodayOut"];
+        };
+        /**
+         * HostKind
+         * @enum {string}
+         */
+        HostKind: "owner" | "inn_hotel" | "manager" | "broker";
+        /** HostOut */
+        HostOut: {
+            /** Display Name */
+            display_name: string;
+            kind: components["schemas"]["HostKind"];
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+            /** Verified */
+            verified: boolean;
+            /** Creci */
+            creci: string | null;
         };
         /** ImportJobOut */
         ImportJobOut: {
@@ -5176,6 +5427,15 @@ export interface components {
             enabled: boolean;
             /** Items */
             items: components["schemas"]["app__domains__backoffice__moderation__QueueItem"][];
+        };
+        /** MonthMedian */
+        MonthMedian: {
+            /** Month */
+            month: number;
+            /** Nightly Median Cents */
+            nightly_median_cents: number | null;
+            /** N */
+            n: number;
         };
         /** MonthTotal */
         MonthTotal: {
@@ -5783,6 +6043,32 @@ export interface components {
             /** Free Stays Count */
             free_stays_count: number | null;
         };
+        /** PeakDatePage */
+        PeakDatePage: {
+            destination: components["schemas"]["DestinationRef"];
+            peak: components["schemas"]["PeakDateOut"];
+            /** Available Count */
+            available_count: number;
+            /** Items */
+            items: components["schemas"]["PeakStayItem"][];
+            /** Indexable */
+            indexable: boolean;
+        };
+        /** PeakStayItem */
+        PeakStayItem: {
+            card: components["schemas"]["StayCard"];
+            /**
+             * Availability
+             * @enum {string}
+             */
+            availability: "available" | "last_dates" | "free_from" | "unavailable";
+            /** Free From */
+            free_from: string | null;
+            /** Package Cents */
+            package_cents: number | null;
+            /** Package Nights */
+            package_nights: number | null;
+        };
         /**
          * Permission
          * @enum {string}
@@ -5878,6 +6164,11 @@ export interface components {
             /** Vs Neighborhood Pct */
             vs_neighborhood_pct: string | null;
         };
+        /**
+         * PriceEffect
+         * @enum {string}
+         */
+        PriceEffect: "alto" | "medio";
         /**
          * ProofSource
          * @enum {string}
@@ -6585,6 +6876,95 @@ export interface components {
             /** Items */
             items: components["schemas"]["ProspectQueueItem"][];
         };
+        /** QuoteLineOut */
+        QuoteLineOut: {
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "nightly" | "package";
+            /** Nights */
+            nights: number;
+            /** Unit Cents */
+            unit_cents: number;
+            /** Amount Cents */
+            amount_cents: number;
+        };
+        /** QuoteOut */
+        QuoteOut: {
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Nights */
+            nights: number;
+            /** Guests */
+            guests: number;
+            /** Lines */
+            lines: components["schemas"]["QuoteLineOut"][];
+            /** Lodging Cents */
+            lodging_cents: number;
+            /** Cleaning Cents */
+            cleaning_cents: number | null;
+            /** Tourism Tax Cents */
+            tourism_tax_cents: number | null;
+            /** Total Cents */
+            total_cents: number;
+            /** Deposit Cents */
+            deposit_cents: number | null;
+        };
+        /**
+         * QuoteProblem
+         * @description Why the dates cannot be quoted (the web turns it into a sentence).
+         */
+        QuoteProblem: {
+            /**
+             * Code
+             * @enum {string}
+             */
+            code: "invalid_dates" | "too_many_guests" | "no_rate" | "package_partial" | "min_nights" | "dates_taken";
+            /** Min Nights */
+            min_nights?: number | null;
+            /** Package */
+            package?: string | null;
+            /** Package Starts On */
+            package_starts_on?: string | null;
+            /** Package Ends On */
+            package_ends_on?: string | null;
+            /** Capacity */
+            capacity?: number | null;
+        };
+        /**
+         * RateKind
+         * @enum {string}
+         */
+        RateKind: "base" | "weekdays" | "season" | "package";
+        /** RatePeriodOut */
+        RatePeriodOut: {
+            /** Name */
+            name: string;
+            kind: components["schemas"]["RateKind"];
+            /** Nightly Cents */
+            nightly_cents: number | null;
+            /** Package Cents */
+            package_cents: number | null;
+            /** Starts On */
+            starts_on: string | null;
+            /** Ends On */
+            ends_on: string | null;
+            /** Weekdays */
+            weekdays: number[] | null;
+            /** Min Nights */
+            min_nights: number;
+        };
         /** ReachOnlyIn */
         ReachOnlyIn: {
             /** Reason */
@@ -6639,6 +7019,21 @@ export interface components {
             kind: "redirect";
             /** Path */
             path: string;
+        };
+        /** RegionOut */
+        RegionOut: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Profile */
+            profile: string;
+            /** Stays Count */
+            stays_count: number;
+            /** Nightly Median Cents */
+            nightly_median_cents: number | null;
+            /** Is Demo */
+            is_demo: boolean;
         };
         /** RegionRow */
         RegionRow: {
@@ -6715,6 +7110,37 @@ export interface components {
          * @enum {string}
          */
         ReportStatus: "open" | "dismissed" | "actioned";
+        /**
+         * RequestStatus
+         * @enum {string}
+         */
+        RequestStatus: "new" | "contract_sent" | "deposit_registered" | "declined" | "conflict" | "expired";
+        /**
+         * RequestSummary
+         * @description The "pedido enviado" page: no guest data, only the stay and the dates.
+         */
+        RequestSummary: {
+            /** Code */
+            code: string;
+            stay: components["schemas"]["StayCard"];
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Guests */
+            guests: number;
+            /** Total Cents */
+            total_cents: number;
+            status: components["schemas"]["RequestStatus"];
+            /** Whatsapp Url */
+            whatsapp_url: string;
+        };
         /** RevealIn */
         RevealIn: {
             /**
@@ -7022,6 +7448,15 @@ export interface components {
             /** Entries */
             entries: components["schemas"]["SitemapEntry"][];
         };
+        /** SitemapDestination */
+        SitemapDestination: {
+            /** State */
+            state: string;
+            /** Slug */
+            slug: string;
+            /** Peaks */
+            peaks: string[];
+        };
         /** SitemapEntry */
         SitemapEntry: {
             /** Path */
@@ -7326,6 +7761,166 @@ export interface components {
             /** Stages */
             stages: components["schemas"]["StageUpdateItem"][];
         };
+        /** StayCard */
+        StayCard: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            kind: components["schemas"]["StayKind"];
+            destination: components["schemas"]["DestinationRef"];
+            region: components["schemas"]["TravelPlaceRef"] | null;
+            /** Bedrooms */
+            bedrooms: number;
+            /** Capacity */
+            capacity: number;
+            /** Amenities */
+            amenities: string[];
+            /** Accepts Pets */
+            accepts_pets: boolean;
+            host: components["schemas"]["HostOut"];
+            booking_mode: components["schemas"]["BookingMode"];
+            /** From Nightly Cents */
+            from_nightly_cents: number | null;
+            quote: components["schemas"]["QuoteOut"] | null;
+            /** Sponsored */
+            sponsored: boolean;
+            /** Availability */
+            availability: ("available" | "last_dates" | "free_from" | "unavailable") | null;
+            /** Free From */
+            free_from: string | null;
+            /** Latitude */
+            latitude: number | null;
+            /** Longitude */
+            longitude: number | null;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** StayDetail */
+        StayDetail: {
+            card: components["schemas"]["StayCard"];
+            /** Description */
+            description: string;
+            /** Bathrooms */
+            bathrooms: number;
+            /** Parking */
+            parking: number;
+            /** Beach Distance M */
+            beach_distance_m: number | null;
+            /** Checkin Time */
+            checkin_time: string;
+            /** Checkout Time */
+            checkout_time: string;
+            /** Max Pets */
+            max_pets: number;
+            /** Parties Allowed */
+            parties_allowed: boolean;
+            /** Quiet From */
+            quiet_from: string | null;
+            /** Quiet To */
+            quiet_to: string | null;
+            /** Cleaning Fee Cents */
+            cleaning_fee_cents: number | null;
+            /** Deposit Cents */
+            deposit_cents: number | null;
+            /** Deposit Return Days */
+            deposit_return_days: number | null;
+            /** Tourism Tax Cents */
+            tourism_tax_cents: number | null;
+            cancellation_policy: components["schemas"]["CancellationPolicy"] | null;
+            condo_statement: components["schemas"]["CondoStatement"];
+            /** Condo Statement On */
+            condo_statement_on: string | null;
+            /** Rate Periods */
+            rate_periods: components["schemas"]["RatePeriodOut"][];
+            /** Blocked */
+            blocked: components["schemas"]["BlockedRange"][];
+            quote_problem: components["schemas"]["QuoteProblem"] | null;
+            /** Requests Open */
+            requests_open: boolean;
+            /** Indexable */
+            indexable: boolean;
+        };
+        /**
+         * StayKind
+         * @enum {string}
+         */
+        StayKind: "house" | "chalet" | "apartment" | "studio" | "room";
+        /** StayRequestIn */
+        StayRequestIn: {
+            /** Name */
+            name: string;
+            /** Phone */
+            phone: string;
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Adults */
+            adults: number;
+            /**
+             * Children
+             * @default 0
+             */
+            children: number;
+            /** Consent Whatsapp */
+            consent_whatsapp: boolean;
+            /** Consent Text */
+            consent_text: string;
+            /** Page Url */
+            page_url: string;
+        };
+        /** StayRequestOut */
+        StayRequestOut: {
+            /** Code */
+            code: string;
+            /** Stay Code */
+            stay_code: string;
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Guests */
+            guests: number;
+            /** Total Cents */
+            total_cents: number;
+            /** Whatsapp Url */
+            whatsapp_url: string;
+        };
+        /** StayResults */
+        StayResults: {
+            destination: components["schemas"]["DestinationRef"];
+            /** Checkin */
+            checkin: string | null;
+            /** Checkout */
+            checkout: string | null;
+            /** Guests */
+            guests: number;
+            /** Filters */
+            filters: string[];
+            /** Results Count */
+            results_count: number;
+            /** Verified Count */
+            verified_count: number;
+            /** Items */
+            items: components["schemas"]["StayCard"][];
+            /** Alternatives */
+            alternatives: components["schemas"]["AlternativeDates"][];
+            /** Indexable */
+            indexable: boolean;
+        };
         /** Step */
         Step: {
             /**
@@ -7518,6 +8113,23 @@ export interface components {
             peak_dates: components["schemas"]["PeakDateOut"][];
             /** Median Min N */
             median_min_n: number;
+        };
+        /** TravelPlaceRef */
+        TravelPlaceRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
+        /**
+         * TravelSitemap
+         * @description What the travel sitemaps list: indexable pages only (TRAVEL_PLAN.md §5).
+         */
+        TravelSitemap: {
+            /** Destinations */
+            destinations: components["schemas"]["SitemapDestination"][];
+            /** Stays */
+            stays: string[];
         };
         /**
          * UnpublishReason
@@ -8657,6 +9269,236 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TravelHome"];
+                };
+            };
+        };
+    };
+    getTravelDestination: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                state: string;
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DestinationPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    searchTravelStays: {
+        parameters: {
+            query?: {
+                checkin?: string | null;
+                checkout?: string | null;
+                guests?: number;
+                max_total_cents?: number | null;
+                house_or_chalet?: boolean;
+                pets?: boolean;
+                amenity?: string[] | null;
+                host_kind?: components["schemas"]["HostKind"][] | null;
+                region?: string | null;
+            };
+            header?: never;
+            path: {
+                state: string;
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StayResults"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getTravelPeakDate: {
+        parameters: {
+            query?: {
+                guests?: number;
+            };
+            header?: never;
+            path: {
+                state: string;
+                slug: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PeakDatePage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getTravelStay: {
+        parameters: {
+            query?: {
+                checkin?: string | null;
+                checkout?: string | null;
+                guests?: number;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StayDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    requestTravelStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StayRequestIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StayRequestOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getTravelRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getTravelSitemap: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TravelSitemap"];
                 };
             };
         };
