@@ -1119,6 +1119,440 @@
         }
       }
     },
+    "/v1/public/bank-listings": {
+      "get": {
+        "tags": [
+          "bank-listings"
+        ],
+        "summary": "List Bank Listings",
+        "operationId": "listBankListings",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "title": "State"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80,
+              "title": "City"
+            }
+          },
+          {
+            "name": "neighborhood",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Neighborhood"
+            }
+          },
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SaleModality"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "property_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/BankPropertyType"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Property Type"
+            }
+          },
+          {
+            "name": "max_price_cents",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Price Cents"
+            }
+          },
+          {
+            "name": "financing",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Financing"
+            }
+          },
+          {
+            "name": "fgts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Fgts"
+            }
+          },
+          {
+            "name": "below_range",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Below Range"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "recent",
+                "price",
+                "date"
+              ],
+              "type": "string",
+              "default": "recent",
+              "title": "Sort"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 60,
+              "minimum": 1,
+              "default": 24,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankListingPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/bank-listings/cities": {
+      "get": {
+        "tags": [
+          "bank-listings"
+        ],
+        "summary": "List Cities",
+        "operationId": "listBankListingCities",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/BankCity"
+                  },
+                  "type": "array",
+                  "title": "Response Listbanklistingcities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/bank-listings/{source}/{external_id}": {
+      "get": {
+        "tags": [
+          "bank-listings"
+        ],
+        "summary": "Get Bank Listing",
+        "operationId": "getBankListing",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/BankSource"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "External Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BankListingDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/bank-listings/summary": {
+      "get": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Staff Summary",
+        "operationId": "getStaffBankSummary",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffBankSummary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/bank-listings": {
+      "get": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Staff List",
+        "operationId": "listStaffBankListings",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/BankListingStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "match_level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/MatchLevel"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Match Level"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffBankListingPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/public/property-alerts": {
       "post": {
         "tags": [
@@ -9881,6 +10315,799 @@
         ],
         "title": "AutomationsIn"
       },
+      "BankCity": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "estimates_available": {
+            "type": "boolean",
+            "title": "Estimates Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "slug",
+          "name",
+          "count",
+          "estimates_available"
+        ],
+        "title": "BankCity"
+      },
+      "BankListingCard": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/BankSource"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BankListingStatus"
+          },
+          "modality": {
+            "$ref": "#/components/schemas/SaleModality"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/BankPropertyType"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "city_slug": {
+            "type": "string",
+            "title": "City Slug"
+          },
+          "neighborhood": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BankPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "neighborhood_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neighborhood Raw"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "list_price_cents": {
+            "type": "integer",
+            "title": "List Price Cents"
+          },
+          "min_price_1st_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price 1St Cents"
+          },
+          "min_price_2nd_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price 2Nd Cents"
+          },
+          "appraisal_cents": {
+            "type": "integer",
+            "title": "Appraisal Cents"
+          },
+          "area_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area M2"
+          },
+          "area_land_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Land M2"
+          },
+          "bedrooms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedrooms"
+          },
+          "parking": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parking"
+          },
+          "financing_accepted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Financing Accepted"
+          },
+          "next_event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SaleEventOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "compared_price_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compared Price Cents"
+          },
+          "price_vs_estimate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "below_range",
+                  "within_range",
+                  "above_range"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Vs Estimate"
+          },
+          "no_estimate_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_covered",
+                  "kind_not_valued",
+                  "no_area",
+                  "few_sales",
+                  "awaiting_detail",
+                  "unmatched"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Estimate Reason"
+          },
+          "detail_url": {
+            "type": "string",
+            "title": "Detail Url"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "external_id",
+          "status",
+          "modality",
+          "property_type",
+          "state",
+          "city_name",
+          "city_slug",
+          "neighborhood",
+          "neighborhood_raw",
+          "address",
+          "list_price_cents",
+          "min_price_1st_cents",
+          "min_price_2nd_cents",
+          "appraisal_cents",
+          "area_m2",
+          "area_land_m2",
+          "bedrooms",
+          "parking",
+          "financing_accepted",
+          "next_event",
+          "estimate",
+          "compared_price_cents",
+          "price_vs_estimate",
+          "no_estimate_reason",
+          "detail_url",
+          "is_demo"
+        ],
+        "title": "BankListingCard"
+      },
+      "BankListingDetail": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/BankSource"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BankListingStatus"
+          },
+          "modality": {
+            "$ref": "#/components/schemas/SaleModality"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/BankPropertyType"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "city_slug": {
+            "type": "string",
+            "title": "City Slug"
+          },
+          "neighborhood": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BankPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "neighborhood_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neighborhood Raw"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "list_price_cents": {
+            "type": "integer",
+            "title": "List Price Cents"
+          },
+          "min_price_1st_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price 1St Cents"
+          },
+          "min_price_2nd_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price 2Nd Cents"
+          },
+          "appraisal_cents": {
+            "type": "integer",
+            "title": "Appraisal Cents"
+          },
+          "area_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area M2"
+          },
+          "area_land_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Land M2"
+          },
+          "bedrooms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bedrooms"
+          },
+          "parking": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parking"
+          },
+          "financing_accepted": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Financing Accepted"
+          },
+          "next_event": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SaleEventOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "compared_price_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Compared Price Cents"
+          },
+          "price_vs_estimate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "below_range",
+                  "within_range",
+                  "above_range"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Vs Estimate"
+          },
+          "no_estimate_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "not_covered",
+                  "kind_not_valued",
+                  "no_area",
+                  "few_sales",
+                  "awaiting_detail",
+                  "unmatched"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Estimate Reason"
+          },
+          "detail_url": {
+            "type": "string",
+            "title": "Detail Url"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          },
+          "area_total_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Total M2"
+          },
+          "area_private_m2": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Private M2"
+          },
+          "accepts_fgts": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepts Fgts"
+          },
+          "cash_only": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cash Only"
+          },
+          "occupancy": {
+            "type": "null",
+            "title": "Occupancy"
+          },
+          "condo_debt_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condo Debt Rule"
+          },
+          "tax_debt_rule": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tax Debt Rule"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/SaleEventOut"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "edital_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edital Url"
+          },
+          "photo_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Count"
+          },
+          "first_seen_on": {
+            "type": "string",
+            "format": "date",
+            "title": "First Seen On"
+          },
+          "last_seen_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Seen On"
+          },
+          "delisted_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delisted On"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/HistoryItem"
+            },
+            "type": "array",
+            "title": "History"
+          },
+          "market_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketSourceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "external_id",
+          "status",
+          "modality",
+          "property_type",
+          "state",
+          "city_name",
+          "city_slug",
+          "neighborhood",
+          "neighborhood_raw",
+          "address",
+          "list_price_cents",
+          "min_price_1st_cents",
+          "min_price_2nd_cents",
+          "appraisal_cents",
+          "area_m2",
+          "area_land_m2",
+          "bedrooms",
+          "parking",
+          "financing_accepted",
+          "next_event",
+          "estimate",
+          "compared_price_cents",
+          "price_vs_estimate",
+          "no_estimate_reason",
+          "detail_url",
+          "is_demo",
+          "area_total_m2",
+          "area_private_m2",
+          "accepts_fgts",
+          "cash_only",
+          "condo_debt_rule",
+          "tax_debt_rule",
+          "events",
+          "edital_url",
+          "photo_count",
+          "first_seen_on",
+          "last_seen_on",
+          "delisted_on",
+          "history",
+          "market_source"
+        ],
+        "title": "BankListingDetail"
+      },
+      "BankListingEventKind": {
+        "type": "string",
+        "enum": [
+          "listed",
+          "price_changed",
+          "modality_changed",
+          "delisted",
+          "relisted"
+        ],
+        "title": "BankListingEventKind"
+      },
+      "BankListingPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/BankListingCard"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "modality_counts": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "type": "array",
+            "title": "Modality Counts"
+          },
+          "list_generated_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "List Generated On"
+          },
+          "estimates_available": {
+            "type": "boolean",
+            "title": "Estimates Available"
+          },
+          "market_source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MarketSourceOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "modality_counts",
+          "list_generated_on",
+          "estimates_available",
+          "market_source"
+        ],
+        "title": "BankListingPage"
+      },
+      "BankListingStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "delisted"
+        ],
+        "title": "BankListingStatus"
+      },
+      "BankPlaceRef": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "name"
+        ],
+        "title": "BankPlaceRef"
+      },
+      "BankPropertyType": {
+        "type": "string",
+        "enum": [
+          "apartment",
+          "house",
+          "land",
+          "commercial",
+          "rural",
+          "other"
+        ],
+        "title": "BankPropertyType"
+      },
+      "BankSource": {
+        "type": "string",
+        "enum": [
+          "caixa"
+        ],
+        "title": "BankSource"
+      },
       "BlockIn": {
         "properties": {
           "starts_at": {
@@ -12135,6 +13362,24 @@
         ],
         "title": "ConversationChannel"
       },
+      "CountOut": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "count"
+        ],
+        "title": "CountOut"
+      },
       "CreciApproveIn": {
         "properties": {
           "checklist": {
@@ -12998,6 +14243,66 @@
         ],
         "title": "EnrichmentReview"
       },
+      "EstimateConfidence": {
+        "type": "string",
+        "enum": [
+          "alta",
+          "media",
+          "baixa"
+        ],
+        "title": "EstimateConfidence"
+      },
+      "EstimateOut": {
+        "properties": {
+          "low_cents": {
+            "type": "integer",
+            "title": "Low Cents"
+          },
+          "center_cents": {
+            "type": "integer",
+            "title": "Center Cents"
+          },
+          "high_cents": {
+            "type": "integer",
+            "title": "High Cents"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/EstimateConfidence"
+          },
+          "comparables": {
+            "type": "integer",
+            "title": "Comparables"
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Window End"
+          },
+          "area_band": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area Band"
+          }
+        },
+        "type": "object",
+        "required": [
+          "low_cents",
+          "center_cents",
+          "high_cents",
+          "confidence",
+          "comparables",
+          "window_end",
+          "area_band"
+        ],
+        "title": "EstimateOut",
+        "description": "Casvitta paid-price estimate (ITBI): only with confidence média or alta."
+      },
       "EventChannel": {
         "type": "string",
         "enum": [
@@ -13419,6 +14724,54 @@
           "status"
         ],
         "title": "HealthOut"
+      },
+      "HistoryItem": {
+        "properties": {
+          "on": {
+            "type": "string",
+            "format": "date",
+            "title": "On"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/BankListingEventKind"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Before"
+          },
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "After"
+          }
+        },
+        "type": "object",
+        "required": [
+          "on",
+          "kind",
+          "before",
+          "after"
+        ],
+        "title": "HistoryItem"
       },
       "HomeOut": {
         "properties": {
@@ -14461,6 +15814,56 @@
         ],
         "title": "ItbiRulesOut"
       },
+      "JobRunOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "started_at",
+          "finished_at",
+          "error",
+          "details"
+        ],
+        "title": "JobRunOut"
+      },
       "LastContactOut": {
         "properties": {
           "at": {
@@ -14690,6 +16093,59 @@
           "mapping"
         ],
         "title": "MappingIn"
+      },
+      "MarketSourceOut": {
+        "properties": {
+          "refreshed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refreshed At"
+          },
+          "data_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Through"
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Window End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refreshed_at",
+          "data_through",
+          "window_end"
+        ],
+        "title": "MarketSourceOut",
+        "description": "Where the estimate comes from (ITBI, Prefeitura de São Paulo)."
+      },
+      "MatchLevel": {
+        "type": "string",
+        "enum": [
+          "building",
+          "neighborhood_street",
+          "street_unique",
+          "neighborhood",
+          "unmatched",
+          "not_covered"
+        ],
+        "title": "MatchLevel"
       },
       "MatchOn": {
         "type": "string",
@@ -20474,6 +21930,36 @@
         ],
         "title": "Role"
       },
+      "SaleEventOut": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "starts_at"
+        ],
+        "title": "SaleEventOut"
+      },
+      "SaleModality": {
+        "type": "string",
+        "enum": [
+          "direct_online",
+          "online",
+          "open_bid",
+          "auction_sfi",
+          "other"
+        ],
+        "title": "SaleModality"
+      },
       "ScoreOut": {
         "properties": {
           "p": {
@@ -21072,6 +22558,49 @@
         ],
         "title": "SlugCheckOut"
       },
+      "SnapshotOut": {
+        "properties": {
+          "snapshot_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Snapshot On"
+          },
+          "generated_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated On"
+          },
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          },
+          "report": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Report"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot_on",
+          "generated_on",
+          "rows",
+          "applied",
+          "report"
+        ],
+        "title": "SnapshotOut"
+      },
       "SourceInfo": {
         "properties": {
           "refreshed_at": {
@@ -21124,6 +22653,273 @@
         ],
         "title": "SourceInfo",
         "description": "'Fonte: Prefeitura de São Paulo — guias de ITBI · Atualizado em dd/MM/yyyy'."
+      },
+      "StaffBankListing": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "source": {
+            "$ref": "#/components/schemas/BankSource"
+          },
+          "external_id": {
+            "type": "string",
+            "title": "External Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/BankListingStatus"
+          },
+          "modality": {
+            "$ref": "#/components/schemas/SaleModality"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/BankPropertyType"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "neighborhood_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Neighborhood Raw"
+          },
+          "address": {
+            "type": "string",
+            "title": "Address"
+          },
+          "match_level": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MatchLevel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "neighborhood": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BankPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "list_price_cents": {
+            "type": "integer",
+            "title": "List Price Cents"
+          },
+          "min_price_2nd_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Price 2Nd Cents"
+          },
+          "appraisal_cents": {
+            "type": "integer",
+            "title": "Appraisal Cents"
+          },
+          "estimate_center_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Center Cents"
+          },
+          "estimate_confidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EstimateConfidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimate_comparables": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimate Comparables"
+          },
+          "area_suspect": {
+            "type": "boolean",
+            "title": "Area Suspect"
+          },
+          "detail_fetched_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail Fetched At"
+          },
+          "last_seen_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Seen On"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "external_id",
+          "status",
+          "modality",
+          "property_type",
+          "state",
+          "city_name",
+          "neighborhood_raw",
+          "address",
+          "match_level",
+          "neighborhood",
+          "list_price_cents",
+          "min_price_2nd_cents",
+          "appraisal_cents",
+          "estimate_center_cents",
+          "estimate_confidence",
+          "estimate_comparables",
+          "area_suspect",
+          "detail_fetched_at",
+          "last_seen_on",
+          "is_demo"
+        ],
+        "title": "StaffBankListing"
+      },
+      "StaffBankListingPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/StaffBankListing"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "StaffBankListingPage"
+      },
+      "StaffBankSummary": {
+        "properties": {
+          "public_enabled": {
+            "type": "boolean",
+            "title": "Public Enabled"
+          },
+          "active": {
+            "type": "integer",
+            "title": "Active"
+          },
+          "delisted": {
+            "type": "integer",
+            "title": "Delisted"
+          },
+          "by_modality": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "type": "array",
+            "title": "By Modality"
+          },
+          "by_state": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "type": "array",
+            "title": "By State"
+          },
+          "match_levels": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "type": "array",
+            "title": "Match Levels"
+          },
+          "confidence": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "type": "array",
+            "title": "Confidence"
+          },
+          "details_read": {
+            "type": "integer",
+            "title": "Details Read"
+          },
+          "snapshots": {
+            "items": {
+              "$ref": "#/components/schemas/SnapshotOut"
+            },
+            "type": "array",
+            "title": "Snapshots"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/JobRunOut"
+            },
+            "type": "array",
+            "title": "Runs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "public_enabled",
+          "active",
+          "delisted",
+          "by_modality",
+          "by_state",
+          "match_levels",
+          "confidence",
+          "details_read",
+          "snapshots",
+          "runs"
+        ],
+        "title": "StaffBankSummary"
       },
       "StaffBootstrapIn": {
         "properties": {
