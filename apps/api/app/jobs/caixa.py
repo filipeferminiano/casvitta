@@ -33,7 +33,7 @@ from app.domains.bank_listings.service import JOB_NAME
 from app.domains.market_data.valuation import ValuationRules
 from app.domains.prospecting.models import JobRun, JobRunStatus
 from app.integrations.caixa.parse import CaixaFormatError, parse_list
-from app.integrations.caixa.port import CaixaSource
+from app.integrations.caixa.port import CaixaBlocked, CaixaSource
 
 log = get_logger(__name__)
 LOCK_KEY = 4_250_817_031  # pg advisory lock id for the Caixa daily job
@@ -90,12 +90,15 @@ async def daily(
         failed = await session.get(JobRun, job_id)
         if failed is not None:
             failed.status = JobRunStatus.FAILED
-            failed.error = f"{type(exc).__name__}: {exc}"[:300]
+            detail = getattr(exc, "detail", "") or str(exc)
+            failed.error = f"{type(exc).__name__}: {detail}"[:300]
             failed.details = report.as_dict()
             failed.finished_at = utcnow()
             await session.commit()
         if isinstance(exc, CaixaFormatError):
             log.error("caixa_format_changed", detail=str(exc))
+        if isinstance(exc, CaixaBlocked):
+            log.error("caixa_blocked", detail=exc.detail)
         raise
     finally:
         await session.execute(text("SELECT pg_advisory_unlock(:k)"), {"k": LOCK_KEY})
