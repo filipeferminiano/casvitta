@@ -115,3 +115,7 @@ See `docs/mockups/destaques/README.md`. Build prompt: `docs/prompts/PROMPT_DESTA
 ## CRM, automations, agents and broker success
 
 See `docs/mockups/crm/README.md` (CRM, automations, conversational agents, saved-search alerts, QR signs, owner reports, network message tests) and `docs/mockups/backoffice/README.md` (09–16). Replaces mockups 31–33. Build prompt: `docs/prompts/PROMPT_CRM_BUILD.md`.
+
+## Casvitta Viagens (travel, vacation rentals, partner affiliates)
+
+See `docs/mockups/travel/README.md` (boards 00–12) and the backoffice affiliate screens BO24–BO30 in `docs/mockups/backoffice/README.md`. Build prompt: `docs/prompts/PROMPT_TRAVEL_BUILD.md`; plan and owner decisions: `docs/plans/TRAVEL_PLAN.md`.

@@ -36,3 +36,18 @@ Build prompt for these: `docs/prompts/PROMPT_CRM_BUILD.md`.
 | File | Screen | Data today |
 |---|---|---|
 | `23-bank-listings` · `-readonly` · `-states` | BO23 · Imóveis de bancos (CAIXA): saúde da execução, contagens, qualidade em SP, tabela; nunca rodou, falhou (count_jump), bloqueado (403), formato mudou, só leitura | later |
+
+## Travel affiliate operation (staff) — BO24–BO30
+
+Backoffice for Casvitta Viagens' partner/affiliate program. Read the operating model first: `docs/mockups/travel/00-overview/affiliate-operations` (rhythm, roles, KPIs, fixed rules). Build prompt: `docs/prompts/PROMPT_TRAVEL_BUILD.md` §5b; plan: `docs/plans/TRAVEL_PLAN.md`. Numbers, partners and dates (April 2027) are demo values.
+
+| File | Screen | Data today |
+|---|---|---|
+| `24-affiliates-overview` | BO24 · Afiliados · visão geral: estimated / approved / received (never summed), RPM, EPC, match rate, table by placement, by partner, commission states, alerts | later |
+| `25-affiliate-partners` | BO25 · Parceiros: programs, commission, cookie, price API, terms, activation checklist, LinkTester | later |
+| `26-affiliate-placements` | BO26 · Posicionamentos: switches, A/B test (AbResult), kill rule, locked fixed rules (RuleLock), weekly suggestion | later |
+| `27-affiliate-reconciliation` · `27b-affiliate-unmatched` | BO27 · Conciliação: import runs, pending aging, conversions (pending → approved → paid / reversed), unmatched with reasons and manual match | later |
+| `28-affiliate-payouts` | BO28 · Recebimentos (role Financeiro): approved × received per network, FX, minimum, differences, invoice, month close | later |
+| `29-affiliate-health` | BO29 · Saúde e regras (role Administrador): deeplink tests, price APIs, rule audit with automatic hide, global kill switch | later |
+| `30-trip-reminders` | BO30 · Lembretes de viagem: opt-in, Meta templates per stage, SAIR rate, fixed rules, preview | later |
+| `24-30-affiliate-states` | States and components: no partners, import failed, paused partner, reversal, A/B insufficient, Financeiro locked, terms forbid price, second approval; LinkTester, AbResult, RuleLock, MoneyStateBar | — |
