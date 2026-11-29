@@ -181,3 +181,12 @@ Build prompt and corrections: the PRO-1…PRO-5 brief (25/11/2026). Where the mo
 - **Owner authorization removed (26/11/2026, CLAUDE.md rule 2):** screens and steps about the owner's authorization are retired: the authorization panel and "Autorização anexada" / "Conferência da autorização" checklist items in the property form (CRM 04), the authorization blockers on the property page, the "Só imóveis com autorização" note and authorization chips in Anúncios step 1, the authorization confirmation in step 3, the BO6 "Autorizações de proprietário" queue and its moderation check. Listings go live without a staff check; public copy no longer says every listing has the owner's authorization.
 
 - **J9/J10/J11 · leilão (28/11/2026):** `/leilao` deixa de ser só captura e vira a listagem "Imóveis da CAIXA e leilões" (mockups 62–69). O bloco "Antes de dar um lance" e o aviso por WhatsApp continuam, agora como ação secundária. Os cards e o detalhe não têm CRECI nem corretor (a CAIXA vende direto) nem fotos (termos não liberados). Decisões abertas desenhadas como variantes: ação secundária "corretor credenciado" (67, variante B), preço SFI no card (64, A = 1º e 2º, B = só o próximo) e CAIXA na busca (69, chip ou aba).
+
+## Indexed supply (BO32–BO39, M1–M4, A1/A3/A4)
+
+Build prompt `docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md` and design brief `docs/prompts/PROMPT_DESIGN_SUPPLY.md`. Where the mockups differ, the docs win:
+
+- **BO32 · Lacuna** is only "≥ 300 impressions in 28 days and < 3 client listings" (brief §3.6). The mockup also marks manual streets without demand (Rua Apinajés, 0 impressions) and its footnote says "(ou adicionada pela equipe)"; in code a manual street shows Lacuna only when it also has the demand.
+- **BO32 · order:** paused streets go to the end, then highest priority first, as the mockup's footnote says (the API sorts that way).
+- **BO32 · "Páginas que somaram"** lists our real routes (`/imoveis/{venda|aluguel}/…/{rua}`, `/rua/…`, `/preco-m2/…`); the mockup's `/rua/…/venda/apartamento` style paths don't exist.
+- **Demonstrativo badge** shows only on demo records (rule 7), not on every screen as in the exports.
