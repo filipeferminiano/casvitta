@@ -34,6 +34,9 @@ from app.integrations.payments.stripe import StripePayments
 from app.integrations.places.fake import FakePlaces
 from app.integrations.places.google import GooglePlaces
 from app.integrations.places.port import PlacesPort
+from app.integrations.search_console.fake import FakeSearchConsole
+from app.integrations.search_console.google import GoogleSearchConsole
+from app.integrations.search_console.port import SearchConsolePort
 from app.integrations.search_index.fake import FakeSearchIndex
 from app.integrations.search_index.indexnow import IndexNow
 from app.integrations.search_index.port import SearchIndexPort
@@ -136,6 +139,17 @@ def build_crawl_inbox(settings: Settings) -> CrawlInboxPort:
     """Crawl runs from the crawl host. Only the local folder exists so far (dev, tests, local
     crawls); a bucket adapter replaces it when the crawl host is deployed."""
     return FilesystemCrawlInbox(settings.crawl_inbox_dir)
+
+
+def build_search_console(settings: Settings) -> SearchConsolePort:
+    """Our Search Console property when switched on and keyed; the fixture otherwise."""
+    if settings.gsc_enabled and settings.gsc_service_account_json:
+        return GoogleSearchConsole(
+            settings.gsc_service_account_json.get_secret_value(), settings.gsc_property
+        )
+    if settings.gsc_enabled:
+        raise IntegrationNotConfigured("GSC_ENABLED=true needs GSC_SERVICE_ACCOUNT_JSON.")
+    return FakeSearchConsole()
 
 
 def build_web_pages(settings: Settings) -> WebPagesPort:

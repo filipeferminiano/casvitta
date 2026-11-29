@@ -38,6 +38,9 @@ class Permission(StrEnum):
     PROSPECTING_ADMIN = "prospecting.admin"  # Acesso do Claude, limites, pesos, modo alcance
     PROSPECTING_EXPORT = "prospecting.export"  # Exportar os dados de um prospect (LGPD)
     MCP_CONNECT = "mcp.connect"  # Conectar o próprio Claude (MCP)
+    # Indexed supply (BO32-BO39), matrix in docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md §10.
+    SUPPLY_VIEW = "supply.view"  # Ruas-alvo, fila, fontes e execuções
+    SUPPLY_MANAGE = "supply.manage"  # Adicionar e pausar ruas-alvo, importar o CSV
 
 
 P = Permission
@@ -52,6 +55,7 @@ _PROSPECTING_COMMERCIAL = {
     P.PROSPECTING_REVIEW_MATCHES,
     P.MCP_CONNECT,
 }
+_SUPPLY_WORK = {P.SUPPLY_VIEW, P.SUPPLY_MANAGE}
 _PROSPECTING_OPERATIONS = {
     P.PROSPECTING_VIEW,
     P.PROSPECTING_FUNNEL,
@@ -64,6 +68,7 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
     StaffRole.ADMIN: frozenset(Permission),
     StaffRole.OPERATIONS: frozenset(
         _PROSPECTING_OPERATIONS
+        | _SUPPLY_WORK
         | {
             P.VERIFY_CRECI,
             P.HANDLE_CAPTURES,
@@ -76,6 +81,7 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
     ),
     StaffRole.COMMERCIAL: frozenset(
         _PROSPECTING_COMMERCIAL
+        | _SUPPLY_WORK
         | {P.HANDLE_CAPTURES, P.EXPORT_CONTACTS, P.REVEAL_CONTACTS, P.VIEW_AUDIT}
     ),
     StaffRole.FINANCE: frozenset(
@@ -88,13 +94,15 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
             P.MCP_CONNECT,
         }
     ),
-    StaffRole.READ_ONLY: frozenset({P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}),
+    StaffRole.READ_ONLY: frozenset(
+        {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT, P.SUPPLY_VIEW}
+    ),
 }
 
 # Permissions that only read. Leitura holds these and nothing else; "can write anything" checks
 # (notes on accounts) look past them.
 READ_ONLY_PERMISSIONS: frozenset[Permission] = frozenset(
-    {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}
+    {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT, P.SUPPLY_VIEW}
 )
 
 

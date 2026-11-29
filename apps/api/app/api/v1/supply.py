@@ -1,0 +1,120 @@
+"""Indexed supply in the backoffice (BO32 onwards). Thin: logic lives in app.domains.supply.
+
+One permission dependency per action (app/domains/staff/permissions.py). The module is off unless
+"supply" is in BACKOFFICE_MODULES.
+"""
+
+from __future__ import annotations
+
+import uuid
+from datetime import date, timedelta
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, File, Form, Query, UploadFile
+from pydantic import BaseModel
+
+from app.api.v1.staff_deps import SessionDep, SettingsDep, require_permission
+from app.core.errors import AppError
+from app.core.time import today_local
+from app.domains.staff.audit import Actor
+from app.domains.staff.permissions import Permission
+from app.domains.supply import demand, targets
+from app.domains.supply.models import TargetStatus
+
+
+def _module_on(settings: SettingsDep) -> None:
+    if "supply" not in settings.backoffice_modules:
+        raise AppError("not_found", status_code=404)
+
+
+View = Annotated[Actor, Depends(require_permission(Permission.SUPPLY_VIEW))]
+Manage = Annotated[Actor, Depends(require_permission(Permission.SUPPLY_MANAGE))]
+
+router = APIRouter(prefix="/staff/supply", tags=["supply"], dependencies=[Depends(_module_on)])
+
+
+@router.get("/targets", response_model=targets.TargetPage, operation_id="listSupplyTargets")
+async def list_targets(  # noqa: PLR0917
+    actor: View,
+    session: SessionDep,
+    settings: SettingsDep,
+    status: TargetStatus | None = None,
+    gap: bool = False,
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> targets.TargetPage:
+    return await targets.list_targets(
+        session, settings, status=status, gap_only=gap, limit=limit, offset=offset
+    )
+
+
+class TargetRef(BaseModel):
+    id: uuid.UUID
+    status: TargetStatus
+
+
+@router.post("/targets", response_model=TargetRef, status_code=201, operation_id="addSupplyTarget")
+async def add_target(
+    data: targets.ManualTargetIn, actor: Manage, session: SessionDep, settings: SettingsDep
+) -> TargetRef:
+    target = await targets.add_manual(session, actor, settings, data)
+    return TargetRef(id=target.id, status=target.status)
+
+
+@router.patch(
+    "/targets/{target_id}", response_model=TargetRef, operation_id="setSupplyTargetStatus"
+)
+async def set_target_status(
+    target_id: uuid.UUID,
+    data: targets.TargetStatusIn,
+    actor: Manage,
+    session: SessionDep,
+    settings: SettingsDep,
+) -> TargetRef:
+    target = await targets.set_status(session, actor, settings, target_id, data)
+    return TargetRef(id=target.id, status=target.status)
+
+
+@router.get("/demand", response_model=targets.DemandStatus, operation_id="getSupplyDemandStatus")
+async def demand_status(
+    actor: View, session: SessionDep, settings: SettingsDep
+) -> targets.DemandStatus:
+    return await targets.demand_status(session, settings)
+
+
+class CsvImportOut(BaseModel):
+    rows: int
+    skipped: int
+    period_end: date
+    period_days: int
+
+
+@router.post(
+    "/demand/csv",
+    response_model=CsvImportOut,
+    status_code=201,
+    operation_id="importSupplyDemandCsv",
+)
+async def import_demand_csv(  # noqa: PLR0917
+    actor: Manage,
+    session: SessionDep,
+    settings: SettingsDep,
+    file: Annotated[UploadFile, File()],
+    period_end: Annotated[date | None, Form()] = None,
+    period_days: Annotated[int, Form(ge=1, le=93)] = 28,
+) -> CsvImportOut:
+    """The Search Console "Pages" export, while the API is not connected."""
+    data = await file.read(settings.supply_demand_csv_max_bytes + 1)
+    if len(data) > settings.supply_demand_csv_max_bytes:
+        raise AppError("supply_demand_csv_too_large", status_code=413)
+    end = period_end or today_local() - timedelta(days=1)
+    result = await demand.import_pages_csv(
+        session, actor, data, period_end=end, period_days=period_days
+    )
+    await targets.recompute(session, settings)
+    return CsvImportOut(
+        rows=result.rows,
+        skipped=result.skipped,
+        period_end=result.period_end,
+        period_days=result.period_days,
+    )

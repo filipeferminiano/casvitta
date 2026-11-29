@@ -61,6 +61,9 @@ EXPECTED: dict[Permission, set[StaffRole]] = {
     Permission.PROSPECTING_ADMIN: {ADM},
     Permission.PROSPECTING_EXPORT: {ADM},
     Permission.MCP_CONNECT: {ADM, COM, OPS, FIN, RO},
+    # Indexed supply (docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md §10): finance sees counts only.
+    Permission.SUPPLY_VIEW: {ADM, COM, OPS, RO},
+    Permission.SUPPLY_MANAGE: {ADM, COM, OPS},
 }
 
 # One probe route per permission: exercises the real dependency, role by role.

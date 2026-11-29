@@ -173,5 +173,8 @@
   "prospecting.creci_already_set": "Este corretor já tem outro CRECI confirmado. Corrija o CRECI na ficha antes de confirmar este.",
   "prospecting.creci_taken": "Este CRECI já está em outra ficha da base. Abra a outra ficha e una as duas.",
   "prospecting.scrape_match_decided": "Esta linha da varredura já foi decidida. Atualize a página.",
-  "prospecting.scrape_match_no_candidate": "Esta linha não tem uma ficha para juntar. Escolha Criar nova ou Ignorar."
+  "prospecting.scrape_match_no_candidate": "Esta linha não tem uma ficha para juntar. Escolha Criar nova ou Ignorar.",
+  "supply_demand_csv_invalid": "Não reconhecemos o arquivo. Exporte \"Páginas\" no Search Console (Desempenho › Páginas › Exportar › CSV) e envie o arquivo sem alterar as colunas.",
+  "supply_demand_csv_empty": "O arquivo não tem nenhuma página. Confira o período escolhido no Search Console e exporte de novo.",
+  "supply_demand_csv_too_large": "O arquivo passa de 5 MB. Exporte um período menor."
 }

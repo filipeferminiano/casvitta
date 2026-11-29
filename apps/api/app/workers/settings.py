@@ -120,6 +120,25 @@ async def supply_inbox_purge(ctx: dict[str, Any]) -> int:
         return await inbox.purge(session, build_crawl_inbox(settings), settings)
 
 
+async def supply_demand_sync(ctx: dict[str, Any]) -> dict[str, Any]:
+    """Daily: Search Console demand (GSC_ENABLED; fixture otherwise), then the targets."""
+    from app.core.db import get_sessionmaker  # noqa: PLC0415 - worker-only imports
+    from app.domains.supply import demand, targets  # noqa: PLC0415
+    from app.integrations.registry import build_search_console  # noqa: PLC0415
+
+    settings = get_settings()
+    async with get_sessionmaker()() as session:
+        synced = await demand.sync(session, build_search_console(settings), settings)
+        result = await targets.recompute(session, settings)
+    return {
+        "end": synced.end.isoformat(),
+        "page_rows": synced.page_rows,
+        "query_rows": synced.query_rows,
+        "targets_created": result.created,
+        "targets_dropped": result.dropped,
+    }
+
+
 async def startup(ctx: dict[str, Any]) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
@@ -137,12 +156,14 @@ class WorkerSettings:
         scrape_purge,
         supply_inbox_import,
         supply_inbox_purge,
+        supply_demand_sync,
     ]
     cron_jobs: ClassVar[list[Any]] = [
         cron(check_custom_domains, hour={9}, minute={0}),
         cron(scrape_purge, hour={7}, minute={30}),
         cron(supply_inbox_import, minute={5, 35}),
         cron(supply_inbox_purge, hour={7}, minute={40}),
+        cron(supply_demand_sync, hour={9}, minute={20}),  # 06h20 in São Paulo
     ]
     on_startup = startup
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

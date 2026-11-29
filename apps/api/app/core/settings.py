@@ -153,7 +153,14 @@ class Settings(BaseSettings):
     unpaid_leads_proposal_threshold: int = 5
     lead_resale_to_other_agencies_enabled: bool = False
     exploration_impressions: int = 200
+    # Search Console demand (SUP-1). Off = the fictitious fixture. Page totals are kept 16 months
+    # (backfill on the first run); query-level rows only seo_query_demand_retention_days.
+    gsc_enabled: bool = False
     gsc_property: str = "sc-domain:casvitta.com.br"
+    gsc_backfill_months: int = Field(default=16, ge=1, le=16)
+    gsc_lag_days: int = Field(default=3, ge=1)  # newest complete ("final") day = today - lag
+    seo_query_demand_retention_days: int = 90
+    supply_demand_csv_max_bytes: int = 5_000_000
     gsc_service_account_json: SecretStr | None = None
     street_view_api_key: SecretStr | None = None
     # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
