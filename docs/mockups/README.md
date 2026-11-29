@@ -115,3 +115,7 @@ See `docs/mockups/destaques/README.md`. Build prompt: `docs/prompts/PROMPT_DESTA
 ## CRM, automations, agents and broker success
 
 See `docs/mockups/crm/README.md` (CRM, automations, conversational agents, saved-search alerts, QR signs, owner reports, network message tests) and `docs/mockups/backoffice/README.md` (09–16). Replaces mockups 31–33. Build prompt: `docs/prompts/PROMPT_CRM_BUILD.md`.
+
+## Broker prospecting CRM (staff)
+
+See `docs/mockups/backoffice/README.md` (BO17–BO22). Handoff to write the build prompt: `docs/prompts/HANDOFF_PROSPECTING_DESIGN.md`.
