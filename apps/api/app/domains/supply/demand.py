@@ -103,6 +103,11 @@ async def _replace(
     return len(unique)
 
 
+def should_sync(settings: Settings) -> bool:
+    """The real API when switched on; the fictitious fixture only outside production."""
+    return settings.gsc_enabled or settings.app_env != "production"
+
+
 async def sync(
     session: AsyncSession, gsc: SearchConsolePort, settings: Settings, today: date | None = None
 ) -> SyncResult:

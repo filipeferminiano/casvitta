@@ -504,3 +504,30 @@ async def test_by_default_any_street_with_demand_is_a_target(session: AsyncSessi
     assert moema.reason == "84 impressões em 28 dias"
     assert targets.demand_reason(1, 1) == "1 impressão em 28 dias"
     assert targets.demand_reason(1_120, 300) == "1.120 impressões em 28 dias (mínimo 300)"
+
+
+async def test_a_newer_csv_is_used_even_when_older_api_rows_exist(session: AsyncSession) -> None:
+    places = await make_places(session)
+    await demand.sync(session, FakeSearchConsole(), SETTINGS, today=TODAY)  # API rows to 26/11
+    csv_text = (
+        "Top pages,Clicks,Impressions,CTR,Position\n"
+        "https://casvitta.com.br/rua/sao-paulo/moema/avenida-ibirapuera,4,77,5.2%,9\n"
+    )
+    staff = await signed_actor(session)
+    await demand.import_pages_csv(session, staff, csv_text.encode(), period_end=TODAY)
+
+    await targets.recompute(session, Settings())
+
+    found = await _targets(session)
+    both = found[(places.ibirapuera.id, TargetTransaction.BOTH)]
+    assert both.impressions_28d == 77
+    assert both.priority_components["window_end"] == TODAY.isoformat()
+
+
+def test_production_never_syncs_the_fixture() -> None:
+    assert demand.should_sync(Settings(app_env="development")) is True
+    # model_construct: production settings would demand every production secret.
+    prod = Settings.model_construct(app_env="production", gsc_enabled=False)
+    assert demand.should_sync(prod) is False
+    prod_on = Settings.model_construct(app_env="production", gsc_enabled=True)
+    assert demand.should_sync(prod_on) is True

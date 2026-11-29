@@ -32,7 +32,9 @@ async def _main(argv: list[str]) -> int:
         if args.command == "status":
             print((await targets.demand_status(session, settings)).model_dump_json(indent=2))
             return 0
-        if args.command == "sync":
+        if args.command == "sync" and not demand.should_sync(settings):
+            print("GSC_ENABLED is off in production: no sync (the fixture never runs there)")
+        elif args.command == "sync":
             synced = await demand.sync(session, build_search_console(settings), settings)
             print(
                 f"demand {synced.start}..{synced.end}: {synced.page_rows} page rows, "

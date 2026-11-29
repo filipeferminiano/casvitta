@@ -128,9 +128,14 @@ async def supply_demand_sync(ctx: dict[str, Any]) -> dict[str, Any]:
 
     settings = get_settings()
     async with get_sessionmaker()() as session:
+        if not demand.should_sync(settings):
+            # Production without GSC_ENABLED: never the fixture; targets from the uploaded CSV.
+            result = await targets.recompute(session, settings)
+            return {"synced": False, "targets_created": result.created}
         synced = await demand.sync(session, build_search_console(settings), settings)
         result = await targets.recompute(session, settings)
     return {
+        "synced": True,
         "end": synced.end.isoformat(),
         "page_rows": synced.page_rows,
         "query_rows": synced.query_rows,

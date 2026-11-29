@@ -80,16 +80,18 @@ class RecomputeResult:
 
 
 async def _window_end(session: AsyncSession, settings: Settings) -> date:
-    newest = await session.scalar(
+    """The newest day with page demand, from the API or an uploaded export, whichever is later
+    (a fresh CSV must not be ignored because older API rows exist)."""
+    api = await session.scalar(
         select(func.max(SeoPageDemand.day)).where(
             SeoPageDemand.source == DemandSource.API, SeoPageDemand.query == ""
         )
     )
-    if newest is None:
-        newest = await session.scalar(
-            select(func.max(SeoPageDemand.day)).where(SeoPageDemand.source == DemandSource.CSV)
-        )
-    return newest or today_local() - timedelta(days=settings.gsc_lag_days)
+    csv = await session.scalar(
+        select(func.max(SeoPageDemand.day)).where(SeoPageDemand.source == DemandSource.CSV)
+    )
+    days = [d for d in (api, csv) if d is not None]
+    return max(days) if days else today_local() - timedelta(days=settings.gsc_lag_days)
 
 
 async def page_totals(
