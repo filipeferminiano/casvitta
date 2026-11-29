@@ -4,6 +4,7 @@ import { now } from '@/mocks/clock';
 import { withScreenState } from './screen-state';
 import { db, mutate, newId } from './store';
 import { byId, conversationView, leadView, type ConversationView, type LeadView } from './views';
+import { track } from '@/lib/analytics';
 
 export type InboxTab = 'needs_you' | 'ai' | 'all';
 
@@ -72,6 +73,7 @@ export function getAiRules(): Promise<AiRules> {
 
 /** Broker takes over: the AI stops answering this conversation. */
 export async function takeOver(conversationId: string): Promise<void> {
+  track({ name: 'ai_handoff_taken' });
   mutate((data) => {
     const conversation = byId(data.conversations, conversationId);
     conversation.aiMode = 'handed_off';
@@ -88,6 +90,7 @@ export async function takeOver(conversationId: string): Promise<void> {
 
 /** Hand the conversation back to the AI assistant. */
 export async function handBack(conversationId: string): Promise<void> {
+  track({ name: 'ai_handed_back' });
   mutate((data) => {
     const conversation = byId(data.conversations, conversationId);
     conversation.aiMode = 'active';
@@ -108,6 +111,8 @@ export async function handBack(conversationId: string): Promise<void> {
 export async function sendMessage(conversationId: string, body: string): Promise<void> {
   const text = body.trim();
   if (!text) return;
+  const fromAiDraft = db().drafts.some((d) => d.conversationId === conversationId);
+  track({ name: 'message_sent', from_ai_draft: fromAiDraft });
   mutate((data) => {
     const conversation = byId(data.conversations, conversationId);
     conversation.aiMode = 'handed_off';

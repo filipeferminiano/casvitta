@@ -16,11 +16,12 @@
   "dependencies": {
     "@casvitta/api-client": "workspace:*",
     "@casvitta/ui": "workspace:*",
-    "@tanstack/react-query": "5.107.1",
     "@hookform/resolvers": "7.0.6",
+    "@tanstack/react-query": "5.107.1",
     "lucide-react": "1.73.0",
     "next": "16.4.6",
     "next-intl": "4.15.1",
+    "posthog-js": "1.455.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.92.0",

@@ -83,7 +83,10 @@ export async function getLiveListings(filter: {
   return listings.map(toCard).filter((c) => c.creciNumber && c.creciState);
 }
 
-/** Indexable only with this many live listings of the transaction (SEO-2 §5). */
-export const MIN_LISTINGS_INDEXABLE = 3;
+/**
+ * Listing pages are indexable from this many live listings of the transaction; below it they show
+ * the zero state and stay noindex, follow (an empty results page reads as a soft 404).
+ */
+export const MIN_LISTINGS_INDEXABLE = 1;
 /** "Aluguel mediano anunciado" only with this many listings. */
 export const MIN_LISTINGS_FOR_MEDIAN = 5;

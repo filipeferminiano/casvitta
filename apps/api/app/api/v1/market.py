@@ -110,6 +110,8 @@ async def get_sitemap(city: str, template: str, session: Session, settings: AppS
         template,
         Gates.from_settings(settings),
         itbi_reviewed=settings.itbi_sp_rules_reviewed,
+        min_building_score=settings.market_sitemap_min_building_score,
+        min_street_score=settings.market_sitemap_min_street_score,
     )
     if result is None:
         raise _not_found()

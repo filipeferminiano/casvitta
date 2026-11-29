@@ -92,9 +92,51 @@ def street_slug(name: str) -> str:
     return slugify(name)
 
 
+def street_identity(street_key: str) -> str:
+    """One street whatever the source spelling: 'AV S LUIS' and 'AV SAO LUIS', or 'R DR VEIGA
+    FILHO' and 'R DOUTOR VEIGA FILHO', give the same identity (the slug of the display name)."""
+    return street_slug(street_display_name(street_key))
+
+
 def building_key(block: str, street_key: str, street_number: int) -> str:
-    """setor + quadra + street + number: one building."""
-    return f"{block}|{street_key}|{street_number}"
+    """setor + quadra + street + number: one building. The street part is its identity, so two
+    spellings of the same address are one building."""
+    return f"{block}|{street_identity(street_key)}|{street_number}"
+
+
+def canonical_building_key(key: str) -> str:
+    """A stored key (possibly written before identities, with the raw street spelling) as it is
+    keyed today."""
+    block, street, number = key.rsplit("|", 2)
+    if street == street.lower():  # already an identity
+        return key
+    return f"{block}|{street_identity(street)}|{number}"
+
+
+def display_preference(name: str) -> tuple[int, str]:
+    """Sort key: of two spellings of one name, the one with more accents ('São' over 'Sao')
+    first, then alphabetical so the choice is stable."""
+    return (-sum(1 for c in name if ord(c) > 127), name)
+
+
+def building_slug(
+    name: str, *, named: bool, street_name: str, street_number: int, taken: set[str]
+) -> str:
+    """The name's slug; when another building of the neighborhood already has it, a named
+    building gets the name plus its address ('condominio-louvre-avenida-sao-luis-178') instead
+    of a bare '-2'. Address names already carry the address, so they fall back to '-2'."""
+    base = street_slug(name) or "sem-nome"
+    if base in taken and named:
+        base = street_slug(f"{name} {street_name} {street_number}")
+    return unique_slug(base, taken)
+
+
+_NUMERIC_SUFFIX = re.compile(r"-\d+$")
+
+
+def has_numeric_suffix(slug: str, name: str) -> bool:
+    """'edificio-copan-2' for 'Edifício Copan': a collision suffix, not part of the name."""
+    return slug != street_slug(name) and bool(_NUMERIC_SUFFIX.search(slug))
 
 
 def clean_building_reference(raw: str) -> str | None:

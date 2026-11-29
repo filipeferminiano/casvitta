@@ -9,6 +9,7 @@ import { formatPriceM2 } from '@/lib/market-format';
 import { AlertForm } from './AlertForm';
 import { JsonLd, breadcrumbList, dataset, place } from './MarketJsonLd';
 import { MarketSimulator } from './MarketSimulator';
+import { streetSummary } from './summaries';
 import {
   ContinueLinks,
   MarketBreadcrumbs,
@@ -74,9 +75,10 @@ export async function StreetScreen({ page }: { page: StreetPage }) {
         <p className="type-eyebrow">{t('eyebrow', { neighborhood })}</p>
         <h1 className="type-display-l">{t('title', { name, neighborhood })}</h1>
         <p className="max-w-[65ch] type-body text-fg-strong" data-testid="lead">
-          {last12 && last12.sales > 0
-            ? t('lead12', { sales: last12.sales, buildings: page.buildings.length })
-            : t('lead36', { sales: page.sales_36m })}
+          {streetSummary(page, t) ||
+            (last12 && last12.sales > 0
+              ? t('lead12', { sales: last12.sales, buildings: page.buildings.length })
+              : t('lead36', { sales: page.sales_36m }))}
         </p>
       </header>
 

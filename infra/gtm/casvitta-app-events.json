@@ -996,6 +996,111 @@
                     "value": "{{DLV - response_minutes}}"
                   }
                 ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "channel"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - channel}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "from_stage"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - from_stage}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "to_stage"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - to_stage}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "from_ai_draft"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - from_ai_draft}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "booked_by_ai"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - booked_by_ai}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "add_on"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - add_on}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "quantity"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - quantity}}"
+                  }
+                ]
               }
             ]
           }
@@ -1060,7 +1165,7 @@
               {
                 "type": "TEMPLATE",
                 "key": "arg1",
-                "value": "^(page_view|search|view_search_results|save_search|view_item|simulate_financing|ask_question|open_assistant_chat|begin_visit_booking|book_visit|whatsapp_click|generate_lead|begin_signup|select_plan|signup_step|sign_up|publish_ad|module_interest|view_bank_listings|view_bank_listing|select_bank_listing|bank_outbound_click|bank_alert_click|open_bank_listings|select_content|select_item|view_promotion|select_promotion|affiliate_click|trip_reminders_opt_in|simulate_rental_income|begin_host_signup|host_onboarding_step|host_verification_submitted|host_published|connect_calendar|respond_booking_request)$"
+                "value": "^(page_view|search|view_search_results|save_search|view_item|simulate_financing|ask_question|open_assistant_chat|begin_visit_booking|book_visit|whatsapp_click|generate_lead|begin_signup|select_plan|signup_step|sign_up|publish_ad|module_interest|view_bank_listings|view_bank_listing|select_bank_listing|bank_outbound_click|bank_alert_click|open_bank_listings|select_content|select_item|view_promotion|select_promotion|affiliate_click|trip_reminders_opt_in|simulate_rental_income|begin_host_signup|host_onboarding_step|host_verification_submitted|host_published|connect_calendar|respond_booking_request|property_created|listing_published|ad_regenerated|lead_stage_changed|ai_handoff_taken|ai_handed_back|message_sent|appointment_confirmed|proposal_comparison_sent|begin_checkout|plan_request|add_on_request|add_on_changed|plan_downgrade)$"
               }
             ]
           }
@@ -2615,6 +2720,174 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "response_minutes"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9164",
+        "name": "DLV - channel",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "channel"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9165",
+        "name": "DLV - from_stage",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "from_stage"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9166",
+        "name": "DLV - to_stage",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "to_stage"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9167",
+        "name": "DLV - from_ai_draft",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "from_ai_draft"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9168",
+        "name": "DLV - booked_by_ai",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "booked_by_ai"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9169",
+        "name": "DLV - add_on",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "add_on"
+          }
+        ]
+      },
+      {
+        "accountId": "6405375868",
+        "containerId": "287070416",
+        "variableId": "9170",
+        "name": "DLV - quantity",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "quantity"
           }
         ]
       }

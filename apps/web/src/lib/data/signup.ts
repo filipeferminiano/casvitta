@@ -16,6 +16,7 @@ import { isLive } from '@/lib/live';
 import { now } from '@/mocks/clock';
 
 import { db, mutate, newId } from './store';
+import { resetPostHog } from '@/lib/posthog';
 
 export const SIGNUP_STEPS: SignupStep[] = [
   'conta',
@@ -315,4 +316,5 @@ export async function confirmEmailLink(
 
 export async function signOut(): Promise<void> {
   await api.POST('/v1/auth/sign-out');
+  resetPostHog();
 }

@@ -17,7 +17,7 @@ import { formatPriceM2 } from '@/lib/market-format';
 import { SearchSourceTabs } from '@/screens/bank/SearchSourceTabs';
 
 import { AlertForm } from './AlertForm';
-import { JsonLd, breadcrumbList } from './MarketJsonLd';
+import { JsonLd, breadcrumbList, listingItemList } from './MarketJsonLd';
 import {
   ContinueLinks,
   MarketBreadcrumbs,
@@ -75,19 +75,13 @@ export async function ListingsScreen({
       <JsonLd
         data={[
           breadcrumbList(crumbs),
-          // ItemList only with real listings (none exist yet).
+          // ItemList only with real listings; each listing page carries its RealEstateListing.
           ...(listings.length
             ? [
-                {
-                  '@context': 'https://schema.org',
-                  '@type': 'ItemList',
-                  itemListElement: listings.map((l, i) => ({
-                    '@type': 'ListItem',
-                    position: i + 1,
-                    url: `/imovel/${l.slug}`,
-                    name: l.title,
-                  })),
-                },
+                listingItemList({
+                  name: self.name,
+                  paths: listings.map((l) => `/imovel/${l.slug}`),
+                }),
               ]
             : []),
         ]}
@@ -175,7 +169,7 @@ export async function ListingsScreen({
               label: t('pricesLink', { where }),
               href: street ? street.street.path : neighborhood.neighborhood.path,
             },
-            ...neighborhood.top_streets.slice(0, 3).map((s) => ({
+            ...neighborhood.top_streets.slice(0, 8).map((s) => ({
               key: s.place.slug,
               label: s.place.name,
               href: `/imoveis/${transaction}/${city}/${bairro}/${s.place.slug}`,

@@ -117,6 +117,21 @@ export const EVENT_PARAMS = {
   host_published: ['host_kind', 'booking_mode'],
   connect_calendar: ['platform'],
   respond_booking_request: ['action', 'response_minutes'],
+  // Broker OS (app.*), sent from lib/data/ (docs/analytics.md).
+  property_created: ['property_kind', 'transaction'],
+  listing_published: ['channel'],
+  ad_regenerated: ['item_id'],
+  lead_stage_changed: ['from_stage', 'to_stage'],
+  ai_handoff_taken: [],
+  ai_handed_back: [],
+  message_sent: ['from_ai_draft'],
+  appointment_confirmed: ['booked_by_ai'],
+  proposal_comparison_sent: [],
+  begin_checkout: ['plan'],
+  plan_request: ['plan'],
+  add_on_request: ['add_on'],
+  add_on_changed: ['add_on', 'quantity'],
+  plan_downgrade: [],
 } as const;
 
 export type TrackedEventName = keyof typeof EVENT_PARAMS;

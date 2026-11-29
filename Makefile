@@ -45,7 +45,7 @@ test:
 check: lint typecheck test ## ruff, mypy, pytest, prettier, eslint, tsc, vitest
 
 e2e: ## Build the web app and run Playwright (needs `pnpm --filter @casvitta/web exec playwright install chromium` once)
-	NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GTM_ID= NEXT_PUBLIC_LIVE=market+travel API_INTERNAL_URL=http://127.0.0.1:8100 pnpm --filter @casvitta/web build
+	NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GTM_ID= NEXT_PUBLIC_POSTHOG_KEY= NEXT_PUBLIC_LIVE=market+travel API_INTERNAL_URL=http://127.0.0.1:8100 pnpm --filter @casvitta/web build
 	pnpm --filter @casvitta/web e2e
 
 storybook: ## Component library on :6006
@@ -85,6 +85,8 @@ ADMIN_TOKEN_ENABLED ?= false
 # Areas the web build reads from the API (apps/web/src/lib/live.ts), '+'-separated.
 WEB_LIVE ?= interest+accounts+market+bank
 GOOGLE_SITE_VERIFICATION ?=
+# PostHog project key (public by design, US Cloud project); POSTHOG_KEY= deploys without PostHog.
+POSTHOG_KEY ?= phc_zfZWcqwvuFuGvwkyZkiPpF9Gi6JBcNSw2ufzvjsWxseN
 # IndexNow key (public by design, served at /indexnow-key.txt). Read from Secret Manager when it
 # exists; deploys work without it. Create once: openssl rand -hex 16 | gcloud secrets create casvitta-indexnow-key --data-file=-
 INDEXNOW_SECRET ?= casvitta-indexnow-key
@@ -92,7 +94,7 @@ indexnow-key = $(shell gcloud secrets versions access latest --secret=$(INDEXNOW
 deploy-web: ## Build apps/web on Cloud Build and deploy it to Cloud Run (casvitta-web)
 	$(eval TAG := $(shell git rev-parse --short HEAD))
 	$(eval INDEXNOW_KEY := $(indexnow-key))
-	gcloud builds submit --project $(GCP_PROJECT) --region $(GCP_REGION) --config infra/cloudbuild/web.yaml --substitutions=_SITE_URL=$(WEB_URL),_TAG=$(TAG),_LIVE=$(WEB_LIVE),_GOOGLE_SITE_VERIFICATION=$(GOOGLE_SITE_VERIFICATION) .
+	gcloud builds submit --project $(GCP_PROJECT) --region $(GCP_REGION) --config infra/cloudbuild/web.yaml --substitutions=_SITE_URL=$(WEB_URL),_TAG=$(TAG),_LIVE=$(WEB_LIVE),_GOOGLE_SITE_VERIFICATION=$(GOOGLE_SITE_VERIFICATION),_POSTHOG_KEY=$(POSTHOG_KEY) .
 	gcloud run deploy casvitta-web --project $(GCP_PROJECT) --region $(GCP_REGION) --image $(GCP_REGION)-docker.pkg.dev/$(GCP_PROJECT)/casvitta/web:$(TAG) --port 8080 --memory 512Mi --cpu 1 --min-instances 0 --max-instances 3 --allow-unauthenticated --set-env-vars ROOT_DOMAIN=$(subst https://,,$(WEB_URL)),APP_SUBDOMAIN=app,API_INTERNAL_URL=$(API_URL)$(if $(INDEXNOW_KEY),$(comma)INDEXNOW_KEY=$(INDEXNOW_KEY))
 
 indexnow: ## Submit the live sitemap(s) to IndexNow (Bing and others): make indexnow [SITEMAPS="url ..."]
@@ -112,6 +114,10 @@ STRIPE_WEBHOOK_SECRET_NAME ?= stripe_test_webhook_secret
 BILLING_ALLOWLIST_SECRET ?= casvitta-billing-allowed-emails
 # Imóveis da CAIXA (docs/runbooks/bank-listings.md): public endpoints, and the daily job.
 BANK_LISTINGS_PUBLIC ?= false
+# ITBI São Paulo 2026 limits (Prefeitura, checked 27/11/2026; update every January, .env.example).
+ITBI_SP_SFH_LIMIT_CENTS ?= 12096800
+ITBI_SP_SFH_PROPERTY_LIMIT_CENTS ?= 72580800
+ITBI_SP_EXEMPTION_LIMIT_CENTS ?= 24552777
 secret-exists = $(shell gcloud secrets describe $(1) --project $(GCP_PROJECT) --format='value(name)' >/dev/null 2>&1 && echo $(1))
 deploy-api: ## Build apps/api, run migrations (Cloud Run job) and deploy casvitta-api
 	$(eval TAG := $(shell git rev-parse --short HEAD))
@@ -121,7 +127,7 @@ deploy-api: ## Build apps/api, run migrations (Cloud Run job) and deploy casvitt
 	$(eval ALLOWLIST := $(if $(call secret-exists,$(BILLING_ALLOWLIST_SECRET)),$(comma)BILLING_ALLOWED_EMAILS=$(BILLING_ALLOWLIST_SECRET):latest))
 	gcloud builds submit --project $(GCP_PROJECT) --region $(GCP_REGION) --config infra/cloudbuild/api.yaml --substitutions=_TAG=$(TAG) apps/api
 	gcloud run jobs deploy casvitta-migrate --project $(GCP_PROJECT) --region $(API_REGION) --image $(API_IMAGE) --command alembic --args upgrade,head --set-secrets DATABASE_URL=casvitta-database-url:latest,JWT_SECRET=casvitta-jwt-secret:latest --set-env-vars DATABASE_SSL_REQUIRE=true --max-retries 0 --execute-now --wait
-	gcloud run deploy casvitta-api --project $(GCP_PROJECT) --region $(API_REGION) --image $(API_IMAGE) --port 8080 --memory 512Mi --cpu 1 --min-instances 0 --max-instances 2 --allow-unauthenticated --ingress internal-and-cloud-load-balancing --set-secrets DATABASE_URL=casvitta-database-url:latest,JWT_SECRET=casvitta-jwt-secret:latest,ADMIN_TOKEN=casvitta-admin-token:latest$(if $(EMAIL_SECRET),$(comma)EMAIL_API_KEY=$(EMAIL_SECRET):latest)$(STRIPE_SECRETS)$(ALLOWLIST) --set-env-vars "^@^APP_ENV=production@DATABASE_SSL_REQUIRE=true@CORS_ORIGINS=$(API_CORS)@SITE_URL=$(WEB_URL)@APP_URL=$(APP_URL)@ADMIN_URL=$(ADMIN_URL)@BACKOFFICE_ENVIRONMENT=production@ADMIN_TOKEN_ENABLED=$(ADMIN_TOKEN_ENABLED)@COOKIE_SECURE=true@ITBI_SP_RULES_REVIEWED=true@BILLING_ENABLED=$(if $(STRIPE_SECRETS),$(BILLING_ENABLED),false)@BANK_LISTINGS_PUBLIC=$(BANK_LISTINGS_PUBLIC)"
+	gcloud run deploy casvitta-api --project $(GCP_PROJECT) --region $(API_REGION) --image $(API_IMAGE) --port 8080 --memory 512Mi --cpu 1 --min-instances 0 --max-instances 2 --allow-unauthenticated --ingress internal-and-cloud-load-balancing --set-secrets DATABASE_URL=casvitta-database-url:latest,JWT_SECRET=casvitta-jwt-secret:latest,ADMIN_TOKEN=casvitta-admin-token:latest$(if $(EMAIL_SECRET),$(comma)EMAIL_API_KEY=$(EMAIL_SECRET):latest)$(STRIPE_SECRETS)$(ALLOWLIST) --set-env-vars "^@^APP_ENV=production@DATABASE_SSL_REQUIRE=true@CORS_ORIGINS=$(API_CORS)@SITE_URL=$(WEB_URL)@APP_URL=$(APP_URL)@ADMIN_URL=$(ADMIN_URL)@BACKOFFICE_ENVIRONMENT=production@ADMIN_TOKEN_ENABLED=$(ADMIN_TOKEN_ENABLED)@COOKIE_SECURE=true@ITBI_SP_RULES_REVIEWED=true@BILLING_ENABLED=$(if $(STRIPE_SECRETS),$(BILLING_ENABLED),false)@BANK_LISTINGS_PUBLIC=$(BANK_LISTINGS_PUBLIC)@ITBI_SP_SFH_LIMIT_CENTS=$(ITBI_SP_SFH_LIMIT_CENTS)@ITBI_SP_SFH_PROPERTY_LIMIT_CENTS=$(ITBI_SP_SFH_PROPERTY_LIMIT_CENTS)@ITBI_SP_EXEMPTION_LIMIT_CENTS=$(ITBI_SP_EXEMPTION_LIMIT_CENTS)"
 
 deploy-caixa-job: ## Cloud Run Job for the daily Caixa sync, on the current API image (deploy-api first)
 	$(eval TAG := $(shell git rev-parse --short HEAD))

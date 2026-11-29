@@ -4,6 +4,7 @@ import { now } from '@/mocks/clock';
 import { withScreenState } from './screen-state';
 import { db, mutate, newId } from './store';
 import { byId, leadView, type LeadView } from './views';
+import { track } from '@/lib/analytics';
 
 export type KanbanColumn = { stage: ActiveStage; leads: LeadView[] };
 
@@ -81,6 +82,7 @@ export async function moveLead(leadId: string, stage: ActiveStage): Promise<void
   mutate((data) => {
     const lead = byId(data.leads, leadId);
     if (lead.stage === stage) return;
+    track({ name: 'lead_stage_changed', from_stage: lead.stage, to_stage: stage });
     lead.stage = stage;
     lead.lastActivityAt = now().toISOString();
     data.timeline.push({

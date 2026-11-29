@@ -230,6 +230,8 @@ class ItbiRulesOut(BaseModel):
     rate_bps: int
     sfh_rate_bps: int
     sfh_limit_cents: int | None
+    sfh_property_limit_cents: int | None = None
+    exemption_limit_cents: int | None = None
     effective_from: str
     reviewed: bool  # false: the page is noindex and shows "texto a revisar"
     registry_low_cents: int | None
@@ -332,6 +334,8 @@ async def itbi_page(
             rate_bps=rules.rate_bps,
             sfh_rate_bps=rules.sfh_rate_bps,
             sfh_limit_cents=rules.sfh_limit_cents,
+            sfh_property_limit_cents=rules.sfh_property_limit_cents,
+            exemption_limit_cents=settings.itbi_sp_exemption_limit_cents,
             effective_from=rules.effective_from,
             reviewed=rules.reviewed,
             registry_low_cents=settings.itbi_sp_registry_low_cents,

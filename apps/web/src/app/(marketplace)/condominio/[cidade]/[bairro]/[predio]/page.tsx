@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { formatBRL } from '@/lib/format';
 import { getBuilding, isRedirect } from '@/lib/data/market';
 import { marketMetadata } from '@/lib/market-metadata';
 import { BuildingScreen } from '@/screens/market/BuildingScreen';
+import { buildingSummary } from '@/screens/market/summaries';
 
 export const revalidate = 86400;
 
@@ -19,16 +19,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = page.building.name;
   const neighborhood = page.neighborhood.name;
   const number = page.street_number.toLocaleString('pt-BR');
-  const value = page.stats?.priced ? page.stats.median_value_cents : null;
-  // Keyword map #3: "[Nome do prédio], [Rua], [número] – [Bairro]: vendas e apartamentos".
+  // Keyword map #3, with the full address people search for: "[Nome], [Rua], [número] –
+  // [Bairro], São Paulo"; an address-named building leads with the address.
   return marketMetadata({
-    title: t('metaTitle', { name, street: page.street.name, number, neighborhood }),
-    description:
-      value != null
-        ? t('lead', { sales: page.sales, value: formatBRL(value) })
-        : page.sales > 0
-          ? t('leadFew', { sales: page.sales })
-          : t('leadNone'),
+    title: t('metaTitle', {
+      named: page.named ? 'true' : 'false',
+      name,
+      street: page.street.name,
+      number,
+      neighborhood,
+    }),
+    description: buildingSummary(page, t),
     path: page.building.path,
     indexable: page.gate.indexable,
   });

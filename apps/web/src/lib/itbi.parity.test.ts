@@ -7,7 +7,12 @@ import { computeItbi } from '@/lib/itbi';
 describe('ITBI calculator matches core/itbi.py', () => {
   it.each(vectors.cases)('price $price_cents, sfh $sfh, limit $sfh_limit_cents', (c) => {
     const result = computeItbi(
-      { rate_bps: c.rate_bps, sfh_rate_bps: c.sfh_rate_bps, sfh_limit_cents: c.sfh_limit_cents },
+      {
+        rate_bps: c.rate_bps,
+        sfh_rate_bps: c.sfh_rate_bps,
+        sfh_limit_cents: c.sfh_limit_cents,
+        sfh_property_limit_cents: c.sfh_property_limit_cents,
+      },
       {
         priceCents: c.price_cents,
         venalCents: c.venal_cents,

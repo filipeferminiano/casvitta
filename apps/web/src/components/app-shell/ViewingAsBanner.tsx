@@ -1,12 +1,11 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
 import { Eye } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { signOut } from '@/lib/data/signup';
-import { api } from '@/lib/api';
-import { isLive } from '@/lib/live';
+
+import { useMeSession } from './useMeSession';
 
 /**
  * Shown when a Casvitta staff member opened this account read-only from the backoffice ("Ver
@@ -14,12 +13,7 @@ import { isLive } from '@/lib/live';
  */
 export function ViewingAsBanner() {
   const t = useTranslations('nav');
-  const me = useQuery({
-    queryKey: ['me-session'],
-    enabled: isLive('accounts'),
-    staleTime: 60_000,
-    queryFn: async () => (await api.GET('/v1/me')).data ?? null,
-  });
+  const me = useMeSession();
   const staff = me.data?.viewing_as;
   if (!staff) return null;
   return (

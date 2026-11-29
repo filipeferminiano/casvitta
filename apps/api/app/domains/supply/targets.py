@@ -27,7 +27,7 @@ from app.domains.accounts.models import AuditLog
 from app.domains.listings.models import Channel
 from app.domains.market_data.models import MarketCity, MarketNeighborhood, MarketStreet
 from app.domains.properties.models import Transaction
-from app.domains.properties.service import _slug_text, public_listings
+from app.domains.properties.service import public_listings, slug_text
 from app.domains.staff.audit import Actor, record
 from app.domains.staff.models import StaffUser
 from app.domains.staff.service import actor_name
@@ -172,9 +172,9 @@ async def client_live_counts(session: AsyncSession, resolver: PlaceResolver) -> 
         ref = PageRef(
             "street",
             TargetTransaction.BOTH,
-            _slug_text(listing.city),
-            _slug_text(listing.neighborhood),
-            _slug_text(listing.street),
+            slug_text(listing.city),
+            slug_text(listing.neighborhood),
+            slug_text(listing.street),
         )
         street_id = resolver.street_id(ref)
         if street_id is None:

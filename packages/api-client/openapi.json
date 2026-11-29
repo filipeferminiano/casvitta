@@ -14670,6 +14670,11 @@
           "building": {
             "$ref": "#/components/schemas/PlaceRef"
           },
+          "named": {
+            "type": "boolean",
+            "title": "Named",
+            "default": false
+          },
           "street_number": {
             "type": "integer",
             "title": "Street Number"
@@ -14748,6 +14753,14 @@
             },
             "type": "array",
             "title": "Other Buildings"
+          },
+          "nearby_buildings": {
+            "items": {
+              "$ref": "#/components/schemas/BuildingRow"
+            },
+            "type": "array",
+            "title": "Nearby Buildings",
+            "default": []
           }
         },
         "type": "object",
@@ -20251,6 +20264,28 @@
               }
             ],
             "title": "Sfh Limit Cents"
+          },
+          "sfh_property_limit_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sfh Property Limit Cents"
+          },
+          "exemption_limit_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exemption Limit Cents"
           },
           "effective_from": {
             "type": "string",

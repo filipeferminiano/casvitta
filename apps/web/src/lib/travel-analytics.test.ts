@@ -82,8 +82,10 @@ describe('event registry', () => {
   });
 
   it('never lists the payment events left out of this milestone', () => {
-    for (const name of ['begin_checkout', 'add_payment_info', 'purchase', 'refund']) {
+    for (const name of ['add_payment_info', 'purchase', 'refund']) {
       expect(EVENT_PARAMS).not.toHaveProperty(name);
     }
+    // begin_checkout is only the plans' Stripe step (Broker OS), never a stay checkout.
+    expect(EVENT_PARAMS.begin_checkout).toEqual(['plan']);
   });
 });

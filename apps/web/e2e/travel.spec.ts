@@ -277,9 +277,9 @@ test.describe('destination, results, peak dates and stays', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'Como alugar temporada sem cair em golpe',
     );
-    await expect(
-      page.getByText('O tema ainda está em julgamento no STJ (Tema 1.443).'),
-    ).toBeVisible();
+    await expect(page.getByText('Caí num golpe. E agora?')).toBeVisible();
+    // Legal statements the owner hasn't confirmed (config/travel-legal.ts) are not shown.
+    await expect(page.getByText('Tema 1.443')).toHaveCount(0);
     expect(await lastPageView(page)).toMatchObject({ content_group: 'travel_guide' });
     const xml = await (await request.get(market('/sitemaps/viajar.xml'))).text();
     expect(xml).toContain('/viajar/rs/gramado</loc>');

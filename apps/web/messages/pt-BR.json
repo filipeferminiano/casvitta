@@ -2111,7 +2111,7 @@
     "street": {
       "eyebrow": "Rua · {neighborhood}",
       "title": "{name}, {neighborhood}",
-      "metaTitle": "{name}, {neighborhood}: prédios, imóveis e vendas reais",
+      "metaTitle": "{name}, {neighborhood}, São Paulo: prédios e vendas reais",
       "lead12": "{sales} imóveis foram vendidos aqui nos últimos 12 meses, em {buildings} prédios com vendas registradas.",
       "lead36": "Foram {sales} vendas registradas nesta rua nos últimos 3 anos.",
       "datasetName": "Vendas de imóveis na {name}, {neighborhood} (guias de ITBI)",
@@ -2153,12 +2153,19 @@
         "tools": "Ferramentas",
         "financing": "Quanto preciso ganhar",
         "itbi": "Calcular ITBI"
+      },
+      "summary": {
+        "buildings": "Nesta rua {inName}, {buildings, plural, one {# prédio tem} other {# prédios têm}} vendas registradas.",
+        "sales": "Nos últimos 3 anos, {sales, plural, one {# imóvel foi vendido} other {# imóveis foram vendidos}} nesta rua, pela mediana de {value}{priceM2, select, none {} other { ({priceM2} de área construída)}}.",
+        "salesFew": "Nos últimos 3 anos, {sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nesta rua, poucas para mostrar preços.",
+        "area": "A área construída típica dos imóveis vendidos é de {area} m².",
+        "recent": "{sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nos últimos 12 meses."
       }
     },
     "building": {
       "eyebrow": "Condomínio residencial",
-      "title": "{name} · {address} — {neighborhood}",
-      "metaTitle": "{name}, {street}, {number} – {neighborhood}: vendas e apartamentos",
+      "title": "{named, select, true {{name} · {address} — {neighborhood}} other {Edifício na {address} — {neighborhood}}}",
+      "metaTitle": "{named, select, true {{name}, {street}, {number} – {neighborhood}, São Paulo} other {{street}, {number} – {neighborhood}, São Paulo: prédio e vendas}}",
       "facts": {
         "label": "Dados do prédio",
         "year": "construído em {year}"
@@ -2191,7 +2198,9 @@
       "listings": {
         "title": "Apartamentos anunciados neste prédio",
         "emptyTitle": "Nenhum apartamento deste prédio está anunciado agora.",
-        "emptyDescription": "Mostramos só anúncios de corretores com CRECI. Deixe seu contato para quando houver."
+        "emptyDescription": "Mostramos só anúncios de corretores com CRECI. Veja os anúncios da rua ou deixe seu contato para quando houver.",
+        "sale": "Apartamentos à venda na {street}",
+        "rent": "Apartamentos para alugar na {street}"
       },
       "owner": {
         "title": "Você mora neste prédio? Saiba quanto vale seu apartamento",
@@ -2216,6 +2225,19 @@
         "tools": "Ferramentas",
         "itbi": "Calcular ITBI",
         "financing": "Quanto preciso ganhar para comprar aqui"
+      },
+      "summary": {
+        "where": "{named, select, true {O {name}} other {O prédio}} fica {streetIn} {address}, {inName}, {city}{year, select, none {} other {, e foi construído em {year}}}.",
+        "sales": "Desde 2019, {sales, plural, one {# apartamento foi vendido} other {# apartamentos foram vendidos}} aqui, pela mediana de {value}{priceM2, select, none {} other { ({priceM2} de área construída)}}.",
+        "salesFew": "Desde 2019, {sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} aqui, poucas para mostrar preços.",
+        "none": "Ainda não há vendas registradas deste prédio nos dados da Prefeitura.",
+        "area": "A área construída típica das unidades vendidas é de {area} m².",
+        "comparison": "O m² aqui está {change} {direction, select, above {acima} other {abaixo}} da mediana {inName}.",
+        "recent": "{sales, plural, one {# venda foi registrada} other {# vendas foram registradas}} nos últimos 24 meses."
+      },
+      "nearby": {
+        "title": "Outros condomínios {inName}",
+        "builtIn": "construído em {year}"
       }
     },
     "financing": {
@@ -2514,14 +2536,14 @@
       "crumb": "Calcular ITBI",
       "eyebrow": "Imposto de transmissão",
       "title": "Calcule o ITBI do seu imóvel em {city}",
-      "metaTitle": "Calcular ITBI em {city} {year}: simulador e regras",
-      "lead": "O ITBI é pago pelo comprador na transferência do imóvel. A alíquota geral é de {rate}% sobre o maior valor entre o preço e o valor venal de referência; no SFH, a parte financiada paga {sfhRate}%, dentro do limite da lei.",
+      "metaTitle": "Calculadora de ITBI {city} {year} – Simule o valor do ITBI",
+      "lead": "O ITBI em São Paulo é de {rate}% sobre o valor do imóvel e é pago pelo comprador. No financiamento pelo SFH, a parte financiada paga {sfhRate}%, dentro dos limites que a Prefeitura atualiza todo ano. Simule abaixo.",
       "review": "Texto a revisar: regras em conferência com a legislação vigente.",
       "effective": "Regras configuradas a partir de {date}.",
       "summary": {
         "rate": "Alíquota geral: {rate}%",
         "sfh": "Parte financiada no SFH: {sfhRate}%",
-        "base": "Base: o maior entre preço e valor venal de referência",
+        "base": "Base: o maior entre preço e valor venal de referência, como na guia",
         "payer": "Quem paga: o comprador"
       },
       "appName": "Calculadora de ITBI",
@@ -2564,25 +2586,41 @@
       },
       "faq": {
         "title": "Perguntas sobre o ITBI",
-        "who": {
-          "question": "Quem paga o ITBI?",
-          "answer": "O comprador, na transferência do imóvel."
+        "rate": {
+          "question": "Qual a alíquota do ITBI em São Paulo?",
+          "answer": "{rate}% sobre a base de cálculo (Lei municipal 11.154/1991, art. 10). Na parte financiada pelo Sistema Financeiro da Habitação (SFH), a alíquota é de {sfhRate}%, dentro dos limites explicados abaixo."
         },
-        "when": {
-          "question": "Quando pagar?",
-          "answer": "Antes do registro da escritura ou do contrato no cartório de registro de imóveis."
+        "howTo": {
+          "question": "Como calcular o ITBI?",
+          "answer": "Multiplique a base de cálculo por {rate}%. Com financiamento pelo SFH, a parte financiada dentro do limite paga {sfhRate}% e o restante paga {rate}%. Uma compra à vista de {examplePrice}, por exemplo, paga {exampleTax} de ITBI."
         },
         "base": {
-          "question": "Base de cálculo: preço ou valor venal?",
-          "answer": "O maior dos dois: o preço declarado na compra ou o valor venal de referência da Prefeitura."
+          "question": "Base de cálculo: preço ou valor venal de referência?",
+          "answer": "A Prefeitura usa o maior valor entre o preço declarado na compra e o valor venal de referência (VVR), que pode ser consultado pelo número do contribuinte (SQL) no site da Prefeitura. Em 2022, o STJ decidiu (Tema 1113) que a base é o valor da transação declarado e que o município não pode usar um valor de referência fixado por ele como piso. A decisão ainda tem recurso pendente no STF, e a guia da Prefeitura continua usando o VVR. O simulador calcula como a guia."
         },
         "financing": {
-          "question": "ITBI com financiamento",
-          "answer": "No SFH, a parte financiada paga {sfhRate}%, dentro do limite da lei; o restante paga {rate}%."
+          "question": "Como fica o ITBI com financiamento?",
+          "answer": "{limits, select, set {Pelo SFH, a parte financiada até {sfhCap} paga {sfhRate}% quando o imóvel vale até {propertyLimit} (valores de {year}). Acima desse valor, ou em financiamentos fora do SFH, todo o valor paga {rate}%.} other {Pelo SFH, a parte financiada paga {sfhRate}%, dentro dos limites de valor que a Prefeitura atualiza todo ano. Fora do SFH, todo o valor paga {rate}%.}}"
+        },
+        "exemption": {
+          "question": "Quem tem isenção de ITBI em São Paulo?",
+          "answer": "{exemption, select, set {Quem compra um imóvel residencial para morar, na primeira aquisição ou pelo Minha Casa Minha Vida, tem isenção quando o imóvel vale até {exemptionLimit} (valor de {year}).} other {Quem compra um imóvel residencial de menor valor para morar, na primeira aquisição ou pelo Minha Casa Minha Vida, tem isenção, dentro do limite que a Prefeitura publica todo ano.}} A declaração de isenção é entregue no cartório, sem pedido prévio."
+        },
+        "who": {
+          "question": "Quem paga o ITBI?",
+          "answer": "O comprador. Na cessão de um compromisso de compra e venda, quem cede o compromisso paga."
+        },
+        "when": {
+          "question": "Quando pagar o ITBI?",
+          "answer": "Com escritura pública, antes de assinar a escritura. Com instrumento particular, em até 10 dias da data do documento. O pagamento é feito de uma vez, sem parcelamento."
+        },
+        "late": {
+          "question": "E se pagar o ITBI atrasado?",
+          "answer": "Antes de qualquer fiscalização, a multa é de 0,33% por dia de atraso, até 20%, mais juros pela taxa Selic."
         },
         "guide": {
-          "question": "Como emitir a guia",
-          "answer": "A guia é emitida no site da Prefeitura, com os dados da transação e do imóvel."
+          "question": "Como emitir a guia do ITBI?",
+          "answer": "No site da Prefeitura, pela Declaração de Transações Imobiliárias (DTI), que gera a guia para pagamento nos bancos autorizados. A guia só é emitida online: a Prefeitura não envia guias por WhatsApp ou SMS."
         }
       },
       "official": "Página oficial do ITBI na Prefeitura de São Paulo",
@@ -2590,6 +2628,29 @@
         "tools": "Ferramentas",
         "valuation": "Quanto vale meu imóvel",
         "cityIndex": "Preço do m² por bairro"
+      },
+      "examples": {
+        "title": "Exemplos de cálculo do ITBI",
+        "caption": "Exemplos com as regras configuradas acima",
+        "case": "Caso",
+        "base": "Base de cálculo",
+        "itbi": "ITBI",
+        "cash": "Compra à vista de {price}",
+        "sfh": "Compra de {price} com {financed} financiados pelo SFH",
+        "above": "Compra de {price} com financiamento, acima do limite do SFH",
+        "how": "{parts}"
+      },
+      "sources": {
+        "title": "Fontes oficiais",
+        "law": "Lei municipal 11.154/1991 (ITBI), arts. 6, 7, 10 e 12",
+        "calculation": "Prefeitura de São Paulo: cálculo do ITBI e limites do SFH",
+        "exemptions": "Prefeitura de São Paulo: isenções do ITBI",
+        "deadlines": "Prefeitura de São Paulo: prazos e acréscimos",
+        "faq": "Prefeitura de São Paulo: perguntas frequentes do ITBI",
+        "vvr": "Consulta do valor venal de referência",
+        "guide": "Emissão da guia do ITBI (DTI)",
+        "stj": "STJ, Tema 1113 (REsp 1.937.821/SP)",
+        "checked": "Regras conferidas em {date}."
       }
     },
     "listings": {

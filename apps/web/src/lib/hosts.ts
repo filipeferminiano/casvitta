@@ -47,6 +47,16 @@ export function resolveSite(host: string, rootDomain: string, appSubdomain = 'ap
   return { kind: 'landing', brokerSlug: subdomain };
 }
 
+/**
+ * The marketplace answers on one host only: www.{root} 301s to {root} (same path and query), so
+ * search engines see a single canonical host. Null for every other host.
+ */
+export function canonicalHost(host: string, rootDomain: string): string | null {
+  const normalizedHost = host.trim().toLowerCase().replace(/\.$/, '');
+  const root = rootDomain.trim().toLowerCase();
+  return normalizedHost === `www.${root}` ? root : null;
+}
+
 export type RouteDecision =
   | { action: 'next' }
   | { action: 'rewrite'; pathname: string }
@@ -113,4 +123,14 @@ export function isCustomDomainCandidate(host: string, rootDomain: string): boole
   if (!hostname.includes('.') || IPV4.test(hostname) || hostname.startsWith('[')) return false;
   if (hostname === root || hostname.endsWith(`.${root}`)) return false;
   return !hostname.endsWith('.run.app') && !hostname.endsWith('.localhost');
+}
+
+/**
+ * Page path without its trailing slash, or null when it has none. next.config.ts turns off Next's
+ * own trailing-slash redirect (PostHog's `/ingest/e/` must reach PostHog as is), so src/proxy.ts
+ * redirects pages with this instead and `/comprar/` still lands on `/comprar`.
+ */
+export function withoutTrailingSlash(pathname: string): string | null {
+  if (pathname.length <= 1 || !pathname.endsWith('/')) return null;
+  return pathname.replace(/\/+$/, '') || '/';
 }

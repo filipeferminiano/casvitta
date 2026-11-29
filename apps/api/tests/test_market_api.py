@@ -179,7 +179,12 @@ async def test_financing_page_below_the_gate_has_no_simulation(client: AsyncClie
 
 
 @pytest.mark.usefixtures("demo")
-async def test_sitemaps_list_only_indexable_pages(client: AsyncClient) -> None:
+async def test_sitemaps_list_only_indexable_pages(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Privacy gates only here; the quality thresholds are tested below.
+    monkeypatch.setattr(get_settings(), "market_sitemap_min_building_score", 0)
+    monkeypatch.setattr(get_settings(), "market_sitemap_min_street_score", 0)
     bairros = [e["path"] for e in (await _get(client, "/sitemaps/bairros"))["entries"]]
     assert bairros[0] == "/preco-m2/sao-paulo"
     assert "/preco-m2/sao-paulo/vila-mariana" in bairros
@@ -194,6 +199,19 @@ async def test_sitemaps_list_only_indexable_pages(client: AsyncClient) -> None:
         "/financiamento/sao-paulo/moema",
         "/financiamento/sao-paulo/vila-mariana",
     ]
+
+
+@pytest.mark.usefixtures("demo")
+async def test_sitemap_quality_thresholds_leave_weak_pages_out(
+    client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Below the threshold a page is not submitted, but it stays live and indexable."""
+    monkeypatch.setattr(get_settings(), "market_sitemap_min_building_score", 101)
+    monkeypatch.setattr(get_settings(), "market_sitemap_min_street_score", 101)
+    assert (await _get(client, "/sitemaps/condominios"))["entries"] == []
+    assert (await _get(client, "/sitemaps/ruas"))["entries"] == []
+    page = await _get(client, "/neighborhoods/vila-mariana/buildings/condominio-jardim-exemplo")
+    assert page["gate"]["indexable"] is True
 
 
 @pytest.mark.usefixtures("demo")

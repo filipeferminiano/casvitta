@@ -48,6 +48,19 @@ def test_itbi_sfh_limit_caps_the_reduced_part() -> None:
     assert result.total_cents == 250_000 + 750_000
 
 
+def test_itbi_sfh_rate_only_up_to_the_property_value_limit() -> None:
+    # 2026 values from the Prefeitura: cap R$ 120.968,00, property limit R$ 725.808,00.
+    rules = ItbiRules(300, 50, 12_096_800, "2026-01-01", True, sfh_property_limit_cents=72_580_800)
+    within = compute_itbi(rules, price_cents=70_000_000, financed_cents=40_000_000, sfh=True)
+    assert [(p.kind, p.base_cents) for p in within.parts] == [
+        ("financed_sfh", 12_096_800),
+        ("general", 57_903_200),
+    ]
+    above = compute_itbi(rules, price_cents=80_000_000, financed_cents=40_000_000, sfh=True)
+    assert [p.kind for p in above.parts] == ["general"]
+    assert above.total_cents == 2_400_000
+
+
 def test_itbi_venal_above_price_is_the_base() -> None:
     result = compute_itbi(RULES, price_cents=50_000_000, venal_cents=60_000_000)
     assert result.base_is_venal and result.base_cents == 60_000_000
@@ -65,7 +78,12 @@ def test_itbi_vectors_match() -> None:
     """The web calculator is tested against the same vectors (itbi.parity.test.ts)."""
     for case in json.loads(VECTORS.read_text())["cases"]:
         rules = ItbiRules(
-            case["rate_bps"], case["sfh_rate_bps"], case["sfh_limit_cents"], "x", reviewed=False
+            case["rate_bps"],
+            case["sfh_rate_bps"],
+            case["sfh_limit_cents"],
+            "x",
+            reviewed=False,
+            sfh_property_limit_cents=case["sfh_property_limit_cents"],
         )
         result = compute_itbi(
             rules,

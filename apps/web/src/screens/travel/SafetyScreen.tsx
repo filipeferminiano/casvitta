@@ -2,7 +2,7 @@ import { Breadcrumbs, Callout, FaqList } from '@casvitta/ui';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
-import { LEGAL_STATEMENTS } from '@/config/travel-legal';
+import { LEGAL_STATEMENTS, unconfirmedStatements } from '@/config/travel-legal';
 
 type Step = { title: string; text: string };
 
@@ -10,6 +10,8 @@ type Step = { title: string; text: string };
 export async function SafetyScreen() {
   const t = await getTranslations('travel');
   const legal = (key: keyof typeof LEGAL_STATEMENTS) => t(`legal.${LEGAL_STATEMENTS[key].key}`);
+  // Statements the owner hasn't confirmed yet (verified_at null) are left out of the page.
+  const unconfirmed = new Set<string>(unconfirmedStatements());
   const steps = Object.values(t.raw('safety.steps.items') as Record<string, Step>);
   return (
     <div className="flex flex-col">
@@ -86,21 +88,32 @@ export async function SafetyScreen() {
             items={[
               {
                 key: 'advance',
+                statement: 'temporada_advance_rent' as const,
                 question: t('safety.faq.advance.q'),
-                answer: t('safety.faq.advance.a', { statement: legal('temporada_advance_rent') }),
+                answer: () =>
+                  t('safety.faq.advance.a', { statement: legal('temporada_advance_rent') }),
               },
               {
                 key: 'deposit',
+                statement: null,
                 question: t('safety.faq.deposit.q'),
-                answer: t('safety.faq.deposit.a'),
+                answer: () => t('safety.faq.deposit.a'),
               },
               {
                 key: 'condo',
+                statement: 'condo_short_term' as const,
                 question: t('safety.faq.condo.q'),
-                answer: t('safety.faq.condo.a', { statement: legal('condo_short_term') }),
+                answer: () => t('safety.faq.condo.a', { statement: legal('condo_short_term') }),
               },
-              { key: 'scam', question: t('safety.faq.scam.q'), answer: t('safety.faq.scam.a') },
-            ]}
+              {
+                key: 'scam',
+                statement: null,
+                question: t('safety.faq.scam.q'),
+                answer: () => t('safety.faq.scam.a'),
+              },
+            ]
+              .filter((item) => !item.statement || !unconfirmed.has(item.statement))
+              .map(({ key, question, answer }) => ({ key, question, answer: answer() }))}
           />
         </section>
       </div>

@@ -66,7 +66,8 @@ class PublishBlocked(AppError):
         self.blockers = list(blockers)
 
 
-def _slug_text(text: str) -> str:
+def slug_text(text: str) -> str:
+    """The URL slug of a place name ('Vila Mariana' -> 'vila-mariana')."""
     ascii_text = unicodedata.normalize("NFD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"-{2,}", "-", re.sub(r"[^a-z0-9]+", "-", ascii_text)).strip("-")[:100]
 
@@ -78,7 +79,7 @@ def public_slug(prop: Property) -> str:
 
 async def _unique_property_slug(session: AsyncSession, data: PropertyIn) -> str:
     parts = [KIND_WORD[data.kind.value], data.street or "", data.neighborhood]
-    base = _slug_text(" ".join(p for p in parts if p)) or "imovel"
+    base = slug_text(" ".join(p for p in parts if p)) or "imovel"
     taken = set(
         (await session.scalars(select(Property.slug).where(Property.slug.like(f"{base}%")))).all()
     )
@@ -391,7 +392,7 @@ async def public_listings(
                 value is None
                 or (
                     getattr(row[0], field) is not None
-                    and _slug_text(getattr(row[0], field)) == value
+                    and slug_text(getattr(row[0], field)) == value
                 )
                 for field, value in wanted.items()
             )

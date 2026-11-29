@@ -267,6 +267,10 @@ class Settings(BaseSettings):
     market_min_building_all: int = 5
     # Every published median (any page, band, month or comparable group) needs this many sales.
     market_min_price_group: int = 10
+    # Sitemap prioritization (app/domains/market_data/quality.py): condominium and street pages
+    # below these scores (0-100) stay live and indexable but are not listed in the sitemap.
+    market_sitemap_min_building_score: int = 85
+    market_sitemap_min_street_score: int = 80
     # Below this many sales, show the median only (no p25/p75, no area range, year not month).
     market_min_for_ranges: int = 10
     market_round_value_cents: int = 100_000  # R$ 1.000
@@ -288,6 +292,10 @@ class Settings(BaseSettings):
     itbi_sp_rate_bps: int = 300
     itbi_sp_sfh_rate_bps: int = 50
     itbi_sp_sfh_limit_cents: int | None = None
+    # Above this property value the SFH reduced rate does not apply (all at the general rate).
+    itbi_sp_sfh_property_limit_cents: int | None = None
+    # First residential acquisition up to this value is exempt (Lei 13.402/2002); shown in the copy.
+    itbi_sp_exemption_limit_cents: int | None = None
     itbi_sp_rules_effective_from: str = "2026-01-01"
     itbi_sp_rules_reviewed: bool = False
     # Registration (cartório) costs shown as an estimate range; hidden while unset.

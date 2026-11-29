@@ -6,18 +6,10 @@ import { useEffect } from 'react';
 import { track } from '@/lib/analytics';
 import { redactUrl } from '@/lib/analytics-privacy';
 import { contentGroupOf } from '@/lib/content-group';
-
-/** "marketplace" | "app" | "landing", from the host (see lib/hosts.ts). */
-function siteOf(host: string): string {
-  const sub = host.split('.')[0] ?? '';
-  if (host.split('.').length <= 1 || ['www', 'localhost', 'casvitta'].includes(sub)) {
-    return 'marketplace';
-  }
-  return sub === 'app' ? 'app' : 'landing';
-}
+import { loadPostHog, siteOf } from '@/lib/posthog';
 
 function isBackoffice(): boolean {
-  return window.location.hostname.startsWith('admin.');
+  return siteOf(window.location.hostname) === 'backoffice';
 }
 
 /**
@@ -28,6 +20,11 @@ function isBackoffice(): boolean {
  */
 export function AnalyticsListener() {
   const pathname = usePathname();
+
+  // PostHog loads after first paint; events sent before that are queued (lib/posthog.ts).
+  useEffect(() => {
+    void loadPostHog();
+  }, []);
 
   useEffect(() => {
     if (isBackoffice()) return; // staff pages are never tracked

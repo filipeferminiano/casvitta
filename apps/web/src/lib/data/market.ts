@@ -40,7 +40,7 @@ export const MARKET_TAG = 'market';
  * Part of every cached request URL. Bump it whenever the API payload shape changes: Next's data
  * cache outlives deploys, and an old payload would otherwise be served to new code.
  */
-export const MARKET_PAYLOAD_VERSION = 'seo3-1';
+export const MARKET_PAYLOAD_VERSION = 'seo4-1';
 /** Pages re-render at most daily; a refresh revalidates MARKET_TAG right away. */
 export const MARKET_REVALIDATE_SECONDS = 86_400;
 export const SITEMAP_TEMPLATES: SitemapTemplate[] = [

@@ -4470,6 +4470,11 @@ export interface components {
             neighborhood: components["schemas"]["PlaceRef"];
             street: components["schemas"]["PlaceRef"];
             building: components["schemas"]["PlaceRef"];
+            /**
+             * Named
+             * @default false
+             */
+            named: boolean;
             /** Street Number */
             street_number: number;
             /** Construction Year */
@@ -4486,6 +4491,11 @@ export interface components {
             street_stats: components["schemas"]["PublicStats"] | null;
             /** Other Buildings */
             other_buildings: components["schemas"]["BuildingRow"][];
+            /**
+             * Nearby Buildings
+             * @default []
+             */
+            nearby_buildings: components["schemas"]["BuildingRow"][];
         };
         /** BuildingRow */
         BuildingRow: {
@@ -6248,6 +6258,10 @@ export interface components {
             sfh_rate_bps: number;
             /** Sfh Limit Cents */
             sfh_limit_cents: number | null;
+            /** Sfh Property Limit Cents */
+            sfh_property_limit_cents?: number | null;
+            /** Exemption Limit Cents */
+            exemption_limit_cents?: number | null;
             /** Effective From */
             effective_from: string;
             /** Reviewed */

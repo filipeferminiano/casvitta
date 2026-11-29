@@ -5,7 +5,8 @@ indexed; see settings.itbi_sp_*):
 - Tax base = the larger of the purchase price and the venal reference value (when given).
 - General rate on the base.
 - Under SFH, the financed part (up to the configured limit, when set) pays the reduced rate;
-  the rest of the base pays the general rate.
+  the rest of the base pays the general rate. Above the SFH property-value limit (when set) the
+  whole base pays the general rate (Lei 11.154/1991 art. 10, I; 2026: R$ 725.808,00).
 Money in integer cents; rates in basis points. The result is an estimate, not the official guide.
 """
 
@@ -28,6 +29,8 @@ class ItbiRules:
     sfh_limit_cents: int | None
     effective_from: str
     reviewed: bool
+    # The reduced rate applies only when the base is at or below this value.
+    sfh_property_limit_cents: int | None = None
 
     @classmethod
     def sao_paulo(cls, settings: Settings) -> ItbiRules:
@@ -37,6 +40,7 @@ class ItbiRules:
             sfh_limit_cents=settings.itbi_sp_sfh_limit_cents,
             effective_from=settings.itbi_sp_rules_effective_from,
             reviewed=settings.itbi_sp_rules_reviewed,
+            sfh_property_limit_cents=settings.itbi_sp_sfh_property_limit_cents,
         )
 
 
@@ -75,7 +79,8 @@ def compute_itbi(
     base = max(price_cents, venal_cents or 0)
     parts: list[ItbiPart] = []
     reduced = 0
-    if sfh and financed_cents:
+    within_limit = rules.sfh_property_limit_cents is None or base <= rules.sfh_property_limit_cents
+    if sfh and financed_cents and within_limit:
         reduced = min(financed_cents, base)
         if rules.sfh_limit_cents is not None:
             reduced = min(reduced, rules.sfh_limit_cents)

@@ -10,6 +10,7 @@ from typing import Any
 
 from sqlalchemy import and_, func, select, true
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from app.core.finance import AmortizationSystem, FinancingInputError, simulate
 from app.core.settings import Settings
@@ -28,6 +29,12 @@ from app.domains.market_data.models import (
     RunStatus,
     SlugEntity,
     StatsEntity,
+)
+from app.domains.market_data.quality import (
+    BuildingSignals,
+    StreetSignals,
+    building_score,
+    street_score,
 )
 from app.domains.market_data.schemas import (
     AreaBand,
@@ -56,6 +63,7 @@ from app.domains.market_data.schemas import (
 )
 
 TOP_LIMIT = 10
+NEARBY_BUILDINGS = 6
 FIRST_YEAR = 2019
 
 
@@ -577,6 +585,7 @@ async def building_page(  # noqa: PLR0911 - one return per outcome
             building.name,
             building_path(city.slug, neighborhood.slug, building.slug),
         ),
+        named=building.has_named_reference,
         street_number=building.street_number,
         construction_year=building.construction_year,
         gate=gate,
@@ -595,6 +604,12 @@ async def building_page(  # noqa: PLR0911 - one return per outcome
             if b.place.slug != building.slug
         ],
     )
+    on_street = {b.place.slug for b in page.other_buildings} | {building.slug}
+    page.nearby_buildings = [
+        b
+        for b in await _top_buildings(session, city, neighborhood, gates)
+        if b.place.slug not in on_street
+    ][:NEARBY_BUILDINGS]
     # The street's numbers are the fallback when the building has few priced sales.
     street_all = await _one(session, StatsEntity.STREET, street.id, "all", "all")
     page.street_stats = gates.publish(street_all, gates.street_36m)
@@ -763,14 +778,15 @@ async def sitemap(
     gates: Gates,
     *,
     itbi_reviewed: bool = False,
+    min_building_score: int = 0,
+    min_street_score: int = 0,
 ) -> Sitemap | None:
     city = await _city(session, city_slug)
     if city is None or template not in SITEMAP_TEMPLATES:
         return None
     entries: list[SitemapEntry] = []
     if template == "imoveis":
-        # Listing pages are indexable only with 3+ live authorized listings; none exist yet.
-        return Sitemap(template="imoveis", entries=[])
+        return Sitemap(template="imoveis", entries=await _listing_page_entries(session, city))
     if template == "itbi":
         source = await source_info(session, city)
         if itbi_reviewed:  # noindex until a person reviews the legal rules
@@ -811,56 +827,146 @@ async def sitemap(
             for n, s in rows
         ]
     elif template == "ruas":
-        rows_s = await session.execute(
-            select(MarketStreet, MarketNeighborhood, MarketStats)
-            .join(MarketNeighborhood, MarketNeighborhood.id == MarketStreet.neighborhood_id)
-            .join(
-                MarketStats,
-                and_(
-                    MarketStats.entity_id == MarketStreet.id,
-                    MarketStats.entity_type == StatsEntity.STREET,
-                    MarketStats.kind == "all",
-                    MarketStats.window == "last_36m",
-                ),
-            )
-            .where(
-                MarketStreet.city_id == city.id,
-                MarketNeighborhood.is_indexable,
-                MarketStats.median_sample >= gates.street_36m,
-            )
-            .order_by(MarketNeighborhood.slug, MarketStreet.slug)
-        )
-        entries = [
-            SitemapEntry(path=street_path(city.slug, n.slug, st.slug), last_modified=s.refreshed_at)
-            for st, n, s in rows_s
-        ]
+        entries = await _street_entries(session, city, gates, min_street_score)
     else:
-        rows_b = await session.execute(
-            select(MarketBuilding, MarketNeighborhood, MarketStats)
-            .join(MarketNeighborhood, MarketNeighborhood.id == MarketBuilding.neighborhood_id)
-            .join(
-                MarketStats,
-                and_(
-                    MarketStats.entity_id == MarketBuilding.id,
-                    MarketStats.entity_type == StatsEntity.BUILDING,
-                    MarketStats.kind == "all",
-                    MarketStats.window == "all",
-                ),
-            )
+        entries = await _building_entries(session, city, gates, min_building_score)
+    return Sitemap(template=template, entries=entries)
+
+
+def _stats_join(entity: StatsEntity, column: Any, window: str) -> Any:
+    return and_(
+        MarketStats.entity_id == column,
+        MarketStats.entity_type == entity,
+        MarketStats.kind == "all",
+        MarketStats.window == window,
+    )
+
+
+async def _street_entries(
+    session: AsyncSession, city: MarketCity, gates: Gates, min_score: int
+) -> list[SitemapEntry]:
+    """Street pages past the privacy gate whose quality score reaches ``min_score``."""
+    last_12m = aliased(MarketStats)
+    rows = await session.execute(
+        select(MarketStreet, MarketNeighborhood, MarketStats, last_12m.tx_count)
+        .join(MarketNeighborhood, MarketNeighborhood.id == MarketStreet.neighborhood_id)
+        .join(MarketStats, _stats_join(StatsEntity.STREET, MarketStreet.id, "last_36m"))
+        .outerjoin(
+            last_12m,
+            and_(
+                last_12m.entity_id == MarketStreet.id,
+                last_12m.entity_type == StatsEntity.STREET,
+                last_12m.kind == "all",
+                last_12m.window == "last_12m",
+            ),
+        )
+        .where(
+            MarketStreet.city_id == city.id,
+            MarketNeighborhood.is_indexable,
+            MarketStats.median_sample >= gates.street_36m,
+        )
+        .order_by(MarketNeighborhood.slug, MarketStreet.slug)
+    )
+    with_pages: dict[uuid.UUID, int] = {
+        street_id: count
+        for street_id, count in await session.execute(
+            select(MarketBuilding.street_id, func.count())
+            .join(MarketStats, _stats_join(StatsEntity.BUILDING, MarketBuilding.id, "all"))
             .where(
                 MarketBuilding.city_id == city.id,
-                MarketNeighborhood.is_indexable,
                 MarketStats.median_sample >= gates.building_all,
             )
-            .order_by(MarketNeighborhood.slug, MarketBuilding.slug)
+            .group_by(MarketBuilding.street_id)
         )
-        entries = [
-            SitemapEntry(
-                path=building_path(city.slug, n.slug, b.slug), last_modified=s.refreshed_at
-            )
-            for b, n, s in rows_b
-        ]
-    return Sitemap(template=template, entries=entries)
+    }
+    entries = []
+    for street, neighborhood, stats, sales_12m in rows:
+        score = street_score(
+            StreetSignals(
+                sales_36m=stats.tx_count,
+                median_sample=stats.median_sample,
+                sales_12m=sales_12m or 0,
+                buildings_with_pages=with_pages.get(street.id, 0),
+            ),
+            gates.price_group,
+        )
+        if score >= min_score:
+            path = street_path(city.slug, neighborhood.slug, street.slug)
+            entries.append(SitemapEntry(path=path, last_modified=stats.refreshed_at))
+    return entries
+
+
+async def _building_entries(
+    session: AsyncSession, city: MarketCity, gates: Gates, min_score: int
+) -> list[SitemapEntry]:
+    """Building pages past the privacy gate whose quality score reaches ``min_score``."""
+    rows = await session.execute(
+        select(MarketBuilding, MarketNeighborhood, MarketStats)
+        .join(MarketNeighborhood, MarketNeighborhood.id == MarketBuilding.neighborhood_id)
+        .join(MarketStats, _stats_join(StatsEntity.BUILDING, MarketBuilding.id, "all"))
+        .where(
+            MarketBuilding.city_id == city.id,
+            MarketNeighborhood.is_indexable,
+            MarketStats.median_sample >= gates.building_all,
+        )
+        .order_by(MarketNeighborhood.slug, MarketBuilding.slug)
+    )
+    entries = []
+    for building, neighborhood, stats in rows:
+        score = building_score(
+            BuildingSignals(
+                sales=stats.tx_count,
+                median_sample=stats.median_sample,
+                last_sale_month=stats.last_transaction_month,
+                window_end=stats.window_end,
+                named=building.has_named_reference,
+                has_year=building.construction_year is not None,
+            ),
+            gates.price_group,
+        )
+        if score >= min_score:
+            path = building_path(city.slug, neighborhood.slug, building.slug)
+            entries.append(SitemapEntry(path=path, last_modified=stats.refreshed_at))
+    return entries
+
+
+LISTING_TRANSACTIONS = {"sale": "venda", "rent": "aluguel"}
+
+
+async def _listing_page_entries(session: AsyncSession, city: MarketCity) -> list[SitemapEntry]:
+    """/imoveis/{venda|aluguel}/{city}/{bairro}[/{rua}] with at least one live marketplace listing
+    (the pages are indexable from one; see MIN_LISTINGS_INDEXABLE on the web). Only places that
+    have a price page resolve, so only those are listed. lastmod = newest listing."""
+    from app.domains.listings.models import Channel  # noqa: PLC0415 - avoids an import cycle
+    from app.domains.properties.service import public_listings, slug_text  # noqa: PLC0415
+
+    listings = await public_listings(session, Channel.MARKETPLACE, city=city.slug, limit=5_000)
+    if not listings:
+        return []
+    hoods = {
+        n.slug: n.id
+        for n in await session.scalars(
+            select(MarketNeighborhood).where(MarketNeighborhood.city_id == city.id)
+        )
+    }
+    streets = {
+        (s.neighborhood_id, s.slug)
+        for s in await session.scalars(select(MarketStreet).where(MarketStreet.city_id == city.id))
+    }
+    newest: dict[str, Any] = {}
+    for listing in listings:
+        hood = slug_text(listing.neighborhood)
+        if hood not in hoods:
+            continue
+        base = f"/imoveis/{LISTING_TRANSACTIONS[listing.transaction]}/{city.slug}/{hood}"
+        paths = [base]
+        if listing.street and (hoods[hood], slug_text(listing.street)) in streets:
+            paths.append(f"{base}/{slug_text(listing.street)}")
+        for path in paths:
+            when = listing.published_at
+            if path not in newest or (when and (newest[path] is None or when > newest[path])):
+                newest[path] = when
+    return [SitemapEntry(path=p, last_modified=newest[p]) for p in sorted(newest)]
 
 
 # --- SEO-3 helpers ----------------------------------------------------------------------------

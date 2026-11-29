@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  // PostHog calls end in a slash (/ingest/e/); src/proxy.ts redirects page paths instead.
+  skipTrailingSlashRedirect: true,
   // Self-contained server for the Cloud Run image (apps/web/Dockerfile).
   output: 'standalone',
   // Monorepo: trace workspace packages from the repo root.
@@ -38,7 +40,15 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     const api = process.env.API_INTERNAL_URL ?? 'http://localhost:8000';
-    return [{ source: '/api/v1/:path*', destination: `${api}/v1/:path*` }];
+    return [
+      { source: '/api/v1/:path*', destination: `${api}/v1/:path*` },
+      // PostHog (US Cloud) through our own origin, so ad blockers don't drop product analytics.
+      {
+        source: '/ingest/static/:path*',
+        destination: 'https://us-assets.i.posthog.com/static/:path*',
+      },
+      { source: '/ingest/:path*', destination: 'https://us.i.posthog.com/:path*' },
+    ];
   },
 };
 
