@@ -327,6 +327,9 @@ async def _main(argv: list[str]) -> int:
             else:
                 print(f"error {exc.status} ({exc.code}): {exc}")
             code = 1
+        except httpx.TransportError as exc:
+            print(f"Could not reach the API at {base} ({exc.__class__.__name__}). Is it running?")
+            code = 1
         except ValueError as exc:
             print(f"error: {exc}")
             code = 1
