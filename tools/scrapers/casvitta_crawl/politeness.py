@@ -150,6 +150,13 @@ class PoliteClient:
     def _state(self, host: str) -> _HostState:
         return self._hosts.setdefault(host, _HostState())
 
+    def sitemaps(self, host: str) -> list[str]:
+        """Sitemap URLs the host's robots.txt lists (after a first request to it)."""
+        state = self._hosts.get(host.lower())
+        if state is None or state.robots is None:
+            return []
+        return list(state.robots.site_maps() or [])
+
     async def get(self, url: str) -> httpx.Response:
         parts = urlsplit(url)
         host = (parts.hostname or "").lower()
