@@ -23,11 +23,14 @@ from app.core.errors import AppError
 from app.core.logging import get_logger
 from app.core.settings import Settings
 from app.core.time import today_local, utcnow
+from app.domains.accounts.models import AuditLog
 from app.domains.listings.models import Channel
 from app.domains.market_data.models import MarketCity, MarketNeighborhood, MarketStreet
 from app.domains.properties.models import Transaction
 from app.domains.properties.service import _slug_text, public_listings
 from app.domains.staff.audit import Actor, record
+from app.domains.staff.models import StaffUser
+from app.domains.staff.service import actor_name
 from app.domains.supply.models import (
     DemandSource,
     SeoPageDemand,
@@ -299,6 +302,7 @@ class TargetPage(BaseModel):
     items: list[TargetOut]
     total: int
     threshold: int
+    listings_per_street: int  # the goal behind "lacuna de oferta" (e.g. 1 de 12 no ar)
     window_end: date | None
 
 
@@ -378,6 +382,7 @@ async def list_targets(
         items=items,
         total=total,
         threshold=threshold,
+        listings_per_street=settings.target_listings_per_street,
         window_end=await _window_end(session, settings),
     )
 
@@ -496,3 +501,40 @@ async def demand_status(session: AsyncSession, settings: Settings) -> DemandStat
         page_rows=page_rows or 0,
         query_rows=query_rows or 0,
     )
+
+
+class TargetHistoryItem(BaseModel):
+    occurred_at: str
+    action: str  # supply.target_added, supply.target_status_changed
+    actor_name: str
+    reason: str | None
+    before: str | None
+    after: str | None
+
+
+async def history(session: AsyncSession, target_id: uuid.UUID) -> list[TargetHistoryItem]:
+    """Staff changes to one target, newest first, from the audit log."""
+    if await session.get(SupplyTarget, target_id) is None:
+        raise AppError("not_found", status_code=404)
+    rows = await session.execute(
+        select(AuditLog, StaffUser.name)
+        .outerjoin(StaffUser, StaffUser.id == AuditLog.actor_staff_id)
+        .where(AuditLog.entity == "supply_targets", AuditLog.entity_id == str(target_id))
+        .order_by(AuditLog.occurred_at.desc(), AuditLog.id.desc())
+        .limit(50)
+    )
+    out: list[TargetHistoryItem] = []
+    for row, name in rows:
+        details = row.details or {}
+        added = row.action == "supply.target_added"
+        out.append(
+            TargetHistoryItem(
+                occurred_at=row.occurred_at.isoformat(),
+                action=row.action,
+                actor_name=actor_name(row, name),
+                reason=row.reason,
+                before=details.get("before"),
+                after=details.get("after") or ("manual" if added else None),
+            )
+        )
+    return out

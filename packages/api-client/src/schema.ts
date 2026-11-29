@@ -1810,6 +1810,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/supply/targets/{target_id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Target History */
+        get: operations["getSupplyTargetHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/staff/supply/demand": {
         parameters: {
             query?: never;
@@ -7671,6 +7688,21 @@ export interface components {
          * @enum {string}
          */
         SyncStatus: "ok" | "failed";
+        /** TargetHistoryItem */
+        TargetHistoryItem: {
+            /** Occurred At */
+            occurred_at: string;
+            /** Action */
+            action: string;
+            /** Actor Name */
+            actor_name: string;
+            /** Reason */
+            reason: string | null;
+            /** Before */
+            before: string | null;
+            /** After */
+            after: string | null;
+        };
         /** TargetOut */
         TargetOut: {
             /**
@@ -7726,6 +7758,8 @@ export interface components {
             total: number;
             /** Threshold */
             threshold: number;
+            /** Listings Per Street */
+            listings_per_street: number;
             /** Window End */
             window_end: string | null;
         };
@@ -11588,6 +11622,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecomputeOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getSupplyTargetHistory: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TargetHistoryItem"][];
                 };
             };
             /** @description Validation Error */

@@ -115,6 +115,17 @@ async def recompute_targets(
     )
 
 
+@router.get(
+    "/targets/{target_id}/history",
+    response_model=list[targets.TargetHistoryItem],
+    operation_id="getSupplyTargetHistory",
+)
+async def target_history(
+    target_id: uuid.UUID, actor: View, session: SessionDep
+) -> list[targets.TargetHistoryItem]:
+    return await targets.history(session, target_id)
+
+
 @router.get("/demand", response_model=targets.DemandStatus, operation_id="getSupplyDemandStatus")
 async def demand_status(
     actor: View, session: SessionDep, settings: SettingsDep

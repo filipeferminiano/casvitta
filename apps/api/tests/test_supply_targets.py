@@ -449,6 +449,14 @@ async def test_staff_add_pause_and_import_with_audit(
     assert by_street[("avenida-ibirapuera", "sale")]["status"] == "paused"
     assert page["items"][0]["street_slug"] == "rua-domingos-de-morais"  # highest priority first
     assert page["items"][-1]["status"] == "paused"  # paused last, whatever their priority
+    assert page["listings_per_street"] == 12
+
+    history = (await api.get(f"{BASE}/targets/{target_id}/history")).json()
+    assert [(h["after"], h["reason"]) for h in history] == [
+        ("paused", "rua sem estoque"),
+        ("manual", "imobiliária parceira pediu"),
+    ]
+    assert history[0]["actor_name"] and history[0]["before"] == "manual"
 
     actions = set(await session.scalars(select(AuditLog.action).where(AuditLog.entity.like("s%"))))
     assert {
