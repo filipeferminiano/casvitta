@@ -138,7 +138,8 @@ class Settings(BaseSettings):
     supply_legal_basis: str = (
         "Anúncios publicados pela própria imobiliária no seu site; decisão do titular de 29/11/2026"
     )
-    target_min_impressions_28d: int = 300
+    # Any street with demand is a target (owner, 29/11/2026: > 0 impressions in 28 days).
+    target_min_impressions_28d: int = Field(default=1, ge=1)
     target_listings_per_street: int = 12
     supply_publish_scope: Literal["target_streets", "all"] = "target_streets"
     publish_min_quality: int = Field(default=70, ge=0, le=100)

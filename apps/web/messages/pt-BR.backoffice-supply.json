@@ -30,7 +30,7 @@
       },
       "header": {
         "dataUntil": "Dados do Search Console até <b>{date}</b>",
-        "threshold": "Ruas-alvo a partir de <b>{count}</b> impressões em 28 dias",
+        "threshold": "Ruas-alvo a partir de <b>{count, plural, one {# impressão} other {# impressões}}</b> em 28 dias",
         "gscConnected": "Search Console conectado",
         "usingCsv": "Usando o CSV enviado em {date}",
         "noSource": "Sem dados do Search Console"
@@ -74,7 +74,7 @@
       },
       "howTo": {
         "title": "Como ler",
-        "active": "Ativa: passou de {count} impressões em 28 dias",
+        "active": "Ativa: tem pelo menos {count, plural, one {# impressão} other {# impressões}} em 28 dias",
         "manual": "Manual: adicionada pela equipe; fica até alguém pausar",
         "paused": "Pausada: fora da coleta; a demanda continua medida",
         "indexed": "Imóveis indexados ficam em 0 até o lançamento",
@@ -146,8 +146,8 @@
         "noDataBody": "Conecte o Search Console ou envie o CSV de “Páginas” dos últimos 28 dias. As ruas-alvo aparecem depois do primeiro cálculo.",
         "howToConnect": "Como conectar",
         "connectHelp": "Peça a um administrador para ligar o Search Console (GSC_ENABLED) com a conta de serviço que lê a propriedade casvitta.com.br. Até lá, o CSV de “Páginas” funciona igual.",
-        "noTargetsTitle": "Nenhuma rua passou de {count} impressões",
-        "noTargetsBody": "Há dados do Search Console, mas nenhuma rua chegou ao mínimo. Adicione uma rua à mão se precisar.",
+        "noTargetsTitle": "Nenhuma rua chegou a {count, plural, one {# impressão} other {# impressões}}",
+        "noTargetsBody": "Há dados do Search Console, mas nenhuma página de rua teve impressões no período. Adicione uma rua à mão se precisar.",
         "noGapTitle": "Nenhuma rua com lacuna",
         "noGapBody": "Todas as ruas-alvo têm 3 ou mais imóveis de clientes. Tire o filtro “Só lacunas”.",
         "noStatusTitle": "Nenhuma rua-alvo com este status",
@@ -158,7 +158,7 @@
       "errorBody": "Não foi possível carregar as ruas-alvo agora. Tente de novo em alguns minutos.",
       "noAccessTitle": "Sem acesso",
       "noAccessBody": "Seu perfil não acessa Ruas-alvo. Fale com um administrador se precisar.",
-      "footnote": "Lacuna: rua com pelo menos {count} impressões em 28 dias e menos de 3 imóveis de clientes no ar. Indexados não contam. Ordem: maior prioridade primeiro; pausadas no fim."
+      "footnote": "Lacuna: rua com pelo menos {count, plural, one {# impressão} other {# impressões}} em 28 dias e menos de 3 imóveis de clientes no ar. Indexados não contam. Ordem: maior prioridade primeiro; pausadas no fim."
     }
   }
 }

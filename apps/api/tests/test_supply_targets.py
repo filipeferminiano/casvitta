@@ -41,7 +41,7 @@ from tests.staff_helpers import add_broker, add_staff, make_client, signed_in_as
 from tests.test_properties import bound, ready_property
 
 TODAY = date(2026, 11, 29)
-SETTINGS = Settings()
+SETTINGS = Settings(target_min_impressions_28d=300)  # the tests below were written at 300
 BASE = "/v1/staff/supply"
 MODULES = ["overview", "creci", "captures", "accounts", "team", "supply"]
 
@@ -482,6 +482,25 @@ async def test_the_module_is_off_unless_enabled(
     integrations: Integrations,
     session: AsyncSession,  # type: ignore[no-untyped-def]
 ) -> None:
-    async with make_client(make_session, integrations, staff_settings()) as client:
+    off = staff_settings(backoffice_modules=[m for m in MODULES if m != "supply"])
+    async with make_client(make_session, integrations, off) as client:
         await signed_in_as(client, integrations, session, StaffRole.ADMIN)
         assert (await client.get(f"{BASE}/targets")).status_code == 404
+
+
+async def test_by_default_any_street_with_demand_is_a_target(session: AsyncSession) -> None:
+    places = await make_places(session)
+    defaults = Settings()
+    assert defaults.target_min_impressions_28d == 1
+    await demand.sync(session, FakeSearchConsole(), defaults, today=TODAY)
+
+    await targets.recompute(session, defaults)
+
+    found = await _targets(session)
+    # 5/day for rent and 3/day on Avenida Ibirapuera: below 300, now targets too.
+    assert found[(places.domingos.id, TargetTransaction.RENT)].impressions_28d == 140
+    moema = found[(places.ibirapuera.id, TargetTransaction.SALE)]
+    assert moema.status is TargetStatus.ACTIVE
+    assert moema.reason == "84 impressões em 28 dias"
+    assert targets.demand_reason(1, 1) == "1 impressão em 28 dias"
+    assert targets.demand_reason(1_120, 300) == "1.120 impressões em 28 dias (mínimo 300)"

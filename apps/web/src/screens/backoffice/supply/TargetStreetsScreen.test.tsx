@@ -146,6 +146,11 @@ describe('BO32 · Ruas-alvo', () => {
     expect(screen.getByText('Usando o CSV enviado em 28/11/2026')).toBeInTheDocument();
   });
 
+  it('says the threshold in the singular when it is 1 impression', () => {
+    wrap(<DataLine page={{ ...PAGE, threshold: 1 }} demand={DEMAND} />);
+    expect(screen.getByText('1 impressão')).toBeInTheDocument();
+  });
+
   it('breaks the priority down and shows the status history', () => {
     wrap(
       <TargetDetail target={target()} page={PAGE} manage onClose={() => {}} onStatus={() => {}} />,

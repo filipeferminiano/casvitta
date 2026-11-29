@@ -169,9 +169,7 @@ export function TargetStreetsScreen() {
                 />
               ) : null}
             </div>
-            <p className="type-body-s text-fg-muted">
-              {t('footnote', { count: formatNumber(page.threshold) })}
-            </p>
+            <p className="type-body-s text-fg-muted">{t('footnote', { count: page.threshold })}</p>
           </>
         ) : (
           <EmptyTargets
@@ -225,7 +223,7 @@ export function DataLine({ page, demand }: { page: SupplyTargetPage; demand: Dem
         <span>{t.rich('dataUntil', { date: formatIsoDay(page.window_end), b: bold })}</span>
       ) : null}
       <span aria-hidden="true">·</span>
-      <span>{t.rich('threshold', { count: formatNumber(page.threshold), b: bold })}</span>
+      <span>{t.rich('threshold', { count: page.threshold, b: bold })}</span>
       <StatusPill tone={source.tone}>{source.text}</StatusPill>
     </p>
   );
@@ -384,7 +382,7 @@ function HowToRead({ threshold }: { threshold: number }) {
             <span aria-hidden="true" className="text-fg-muted">
               –
             </span>
-            {t(key, { count: formatNumber(threshold) })}
+            {t(key, { count: threshold })}
           </li>
         ))}
       </ul>
@@ -625,7 +623,7 @@ export function EmptyTargets({
   }
   return (
     <EmptyState
-      title={t('empty.noTargetsTitle', { count: formatNumber(threshold) })}
+      title={t('empty.noTargetsTitle', { count: threshold })}
       description={t('empty.noTargetsBody')}
     />
   );

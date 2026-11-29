@@ -187,6 +187,17 @@ async def client_live_counts(session: AsyncSession, resolver: PlaceResolver) -> 
     return counts
 
 
+def _impressions(n: int) -> str:
+    return f"{n:,} {'impressão' if n == 1 else 'impressões'}".replace(",", ".")
+
+
+def demand_reason(impressions: int, threshold: int) -> str:
+    """Why an active target is one, in pt-BR (shown in BO32)."""
+    if threshold <= 1:
+        return f"{_impressions(impressions)} em 28 dias"
+    return f"{_impressions(impressions)} em 28 dias (mínimo {threshold:,})".replace(",", ".")
+
+
 def _score(
     target: SupplyTarget, settings: Settings, config: PriorityConfig
 ) -> tuple[float, dict[str, Any]]:
@@ -234,7 +245,7 @@ async def recompute(
                 street_id=key[0],
                 transaction=key[1],
                 status=TargetStatus.ACTIVE,
-                reason=f"{stats.impressions} impressões em 28 dias (mínimo {threshold})",
+                reason=demand_reason(stats.impressions, threshold),
             )
             session.add(target)
             created += 1
@@ -245,7 +256,7 @@ async def recompute(
         else:
             updated += 1
             if target.status is TargetStatus.ACTIVE:
-                target.reason = f"{stats.impressions} impressões em 28 dias (mínimo {threshold})"
+                target.reason = demand_reason(stats.impressions, threshold)
         target.impressions_28d = stats.impressions
         target.clicks_28d = stats.clicks
         target.avg_position = stats.avg_position
