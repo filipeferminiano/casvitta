@@ -1,10 +1,11 @@
 /**
  * The pt-BR message catalog. Areas with many strings keep their own file (merged here) so their
  * copy can change without touching the main catalog: `pt-BR.prospecting.json` (BO17-BO22) and
- * `pt-BR.backoffice-bank-listings.json` (BO23).
+ * `pt-BR.backoffice-bank-listings.json` (BO23) and `pt-BR.backoffice-supply.json` (BO32 onwards).
  */
 import ptBR from './pt-BR.json';
 import bankListingsStaff from './pt-BR.backoffice-bank-listings.json';
+import supplyStaff from './pt-BR.backoffice-supply.json';
 import prospecting from './pt-BR.prospecting.json';
 
 type Tree = { [key: string]: string | Tree };
@@ -25,6 +26,6 @@ function merge(base: Tree, extra: Tree): Tree {
 }
 
 export const messages = merge(
-  merge(ptBR as Tree, prospecting as Tree),
-  bankListingsStaff as Tree,
-) as typeof ptBR & typeof prospecting & typeof bankListingsStaff;
+  merge(merge(ptBR as Tree, prospecting as Tree), bankListingsStaff as Tree),
+  supplyStaff as Tree,
+) as typeof ptBR & typeof prospecting & typeof bankListingsStaff & typeof supplyStaff;

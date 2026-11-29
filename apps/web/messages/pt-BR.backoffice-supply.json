@@ -1,0 +1,164 @@
+{
+  "backoffice": {
+    "shell": {
+      "groups": {
+        "supply": "Oferta"
+      },
+      "items": {
+        "supplyTargets": "Ruas-alvo"
+      }
+    },
+    "permissions": {
+      "rows": {
+        "supply_view": "Ver ruas-alvo, fila de oferta e execuções",
+        "supply_manage": "Adicionar e pausar ruas-alvo, enviar o CSV do Search Console"
+      }
+    },
+    "supply": {
+      "breadcrumb": "{group} · bo/oferta/ruas",
+      "title": "Ruas-alvo",
+      "description": "Ruas onde o Google já mostra nossas páginas e falta oferta. Uma linha por rua e transação.",
+      "subject": "as ruas-alvo",
+      "actions": {
+        "upload": "Enviar CSV do Search Console",
+        "recompute": "Recalcular agora",
+        "add": "Adicionar rua",
+        "pause": "Pausar",
+        "resume": "Retomar",
+        "cancel": "Cancelar",
+        "close": "Fechar"
+      },
+      "header": {
+        "dataUntil": "Dados do Search Console até <b>{date}</b>",
+        "threshold": "Ruas-alvo a partir de <b>{count}</b> impressões em 28 dias",
+        "gscConnected": "Search Console conectado",
+        "usingCsv": "Usando o CSV enviado em {date}",
+        "noSource": "Sem dados do Search Console"
+      },
+      "filters": {
+        "label": "Filtros",
+        "status": "Status",
+        "statusAll": "Status: todos",
+        "gapOnly": "Só lacunas"
+      },
+      "status": {
+        "active": "Ativa",
+        "manual": "Manual",
+        "paused": "Pausada"
+      },
+      "transaction": {
+        "sale": "venda",
+        "rent": "aluguel",
+        "both": "ambos"
+      },
+      "transactionOption": {
+        "sale": "Venda",
+        "rent": "Aluguel",
+        "both": "Ambos"
+      },
+      "gap": "Lacuna",
+      "table": {
+        "caption": "Ruas-alvo, maior prioridade primeiro; pausadas no fim",
+        "street": "Rua · bairro",
+        "transaction": "Transação",
+        "status": "Status",
+        "impressions": "Impressões 28 dias",
+        "clicks": "Cliques",
+        "position": "Posição média",
+        "client": "Imóveis de clientes",
+        "indexed": "Imóveis indexados",
+        "priority": "Prioridade",
+        "gap": "Lacuna",
+        "openDetail": "Ver detalhe de {street} · {transaction}",
+        "more": "Mostrando {shown} de {total} ruas-alvo."
+      },
+      "howTo": {
+        "title": "Como ler",
+        "active": "Ativa: passou de {count} impressões em 28 dias",
+        "manual": "Manual: adicionada pela equipe; fica até alguém pausar",
+        "paused": "Pausada: fora da coleta; a demanda continua medida",
+        "indexed": "Imóveis indexados ficam em 0 até o lançamento",
+        "pick": "Clique numa rua para ver o detalhe."
+      },
+      "detail": {
+        "title": "{street} · {transaction}",
+        "window": "{neighborhood} · janela de {start} a {end}",
+        "howTitle": "Como a prioridade foi calculada",
+        "part": "Parte",
+        "value": "Valor",
+        "impressions": "Impressões em 28 dias",
+        "impressionsManual": "Impressões em 28 dias (manual conta como {count})",
+        "weight": "Peso da posição (média {position})",
+        "weightNoData": "Peso da posição (sem dados)",
+        "gap": "Lacuna de oferta ({live} de {goal} imóveis no ar)",
+        "priority": "Prioridade",
+        "formula": "Prioridade = impressões × peso da posição × lacuna de oferta. Meta: {goal} imóveis por rua; a lacuna nunca fica abaixo de 0,1.",
+        "pagesTitle": "Páginas que somaram ({count} de até 20)",
+        "noPages": "Nenhuma página com impressões nesta janela.",
+        "historyTitle": "Mudanças de status",
+        "recomputed": "Recalculada · ruas-alvo",
+        "historyLoading": "Carregando o histórico…",
+        "noHistory": "Nenhuma mudança feita pela equipe.",
+        "historyAdded": "Manual · adicionada por {name}",
+        "historyChanged": "{status} · {name}",
+        "historyReason": "Motivo: {reason}"
+      },
+      "addDialog": {
+        "title": "Adicionar rua",
+        "link": "Link da página de rua da Casvitta",
+        "linkPlaceholder": "casvitta.com.br/rua/sao-paulo/perdizes/rua-apinajes",
+        "transaction": "Transação",
+        "transactionHelp": "Lida do link; você pode mudar.",
+        "reason": "Motivo",
+        "reasonPlaceholder": "Pedido do comercial: 3 imobiliárias na rua",
+        "reasonHelp": "Mínimo 3 caracteres. Fica no histórico.",
+        "submit": "Adicionar",
+        "done": "{street} entrou nas ruas-alvo como Manual."
+      },
+      "statusDialog": {
+        "pauseTitle": "Pausar {street} · {transaction}",
+        "pauseDescription": "A rua sai da coleta até alguém retomar. A demanda continua sendo medida.",
+        "pausePlaceholder": "Ex.: imobiliárias da rua pediram para não coletar",
+        "resumeTitle": "Retomar {street} · {transaction}",
+        "resumePlaceholder": "Ex.: comercial fechou com a imobiliária da rua",
+        "reason": "Motivo",
+        "reasonHelp": "Mínimo 3 caracteres. Fica no histórico."
+      },
+      "csvDialog": {
+        "title": "Enviar CSV do Search Console",
+        "step1": "No Search Console: Desempenho › Páginas › Exportar › CSV",
+        "step2": "Envie o arquivo sem alterar as colunas",
+        "drop": "Arraste o CSV de Páginas",
+        "choose": "escolha um arquivo",
+        "or": "ou",
+        "limit": "até 5 MB",
+        "tooLarge": "O arquivo passa de 5 MB. Exporte um período menor.",
+        "wrongType": "Envie o arquivo .csv exportado do Search Console.",
+        "periodEnd": "Fim do período",
+        "days": "Dias",
+        "defaults": "Padrão: ontem e 28 dias.",
+        "submit": "Enviar e recalcular",
+        "done": "{count, plural, one {# página importada} other {# páginas importadas}} · ruas-alvo recalculadas."
+      },
+      "recomputed": "Ruas-alvo recalculadas: {created} novas, {updated} atualizadas, {dropped} saíram.",
+      "empty": {
+        "noDataTitle": "Ainda não há dados do Search Console",
+        "noDataBody": "Conecte o Search Console ou envie o CSV de “Páginas” dos últimos 28 dias. As ruas-alvo aparecem depois do primeiro cálculo.",
+        "howToConnect": "Como conectar",
+        "connectHelp": "Peça a um administrador para ligar o Search Console (GSC_ENABLED) com a conta de serviço que lê a propriedade casvitta.com.br. Até lá, o CSV de “Páginas” funciona igual.",
+        "noTargetsTitle": "Nenhuma rua passou de {count} impressões",
+        "noTargetsBody": "Há dados do Search Console, mas nenhuma rua chegou ao mínimo. Adicione uma rua à mão se precisar.",
+        "noGapTitle": "Nenhuma rua com lacuna",
+        "noGapBody": "Todas as ruas-alvo têm 3 ou mais imóveis de clientes. Tire o filtro “Só lacunas”.",
+        "noStatusTitle": "Nenhuma rua-alvo com este status",
+        "noStatusBody": "Escolha outro status ou “Status: todos”."
+      },
+      "loading": "Carregando ruas-alvo…",
+      "errorTitle": "Erro ao carregar",
+      "errorBody": "Não foi possível carregar as ruas-alvo agora. Tente de novo em alguns minutos.",
+      "noAccessTitle": "Sem acesso",
+      "noAccessBody": "Seu perfil não acessa Ruas-alvo. Fale com um administrador se precisar.",
+      "footnote": "Lacuna: rua com pelo menos {count} impressões em 28 dias e menos de 3 imóveis de clientes no ar. Indexados não contam. Ordem: maior prioridade primeiro; pausadas no fim."
+    }
+  }
+}
