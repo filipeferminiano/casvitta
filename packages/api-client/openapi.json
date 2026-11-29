@@ -6359,6 +6359,339 @@
         }
       }
     },
+    "/v1/staff/supply/targets": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "List Targets",
+        "operationId": "listSupplyTargets",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TargetStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "gap",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Gap"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Add Target",
+        "operationId": "addSupplyTarget",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualTargetIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetRef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/targets/{target_id}": {
+      "patch": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Set Target Status",
+        "operationId": "setSupplyTargetStatus",
+        "parameters": [
+          {
+            "name": "target_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Target Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetStatusIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TargetRef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/demand": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Demand Status",
+        "operationId": "getSupplyDemandStatus",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemandStatus"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/demand/csv": {
+      "post": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Import Demand Csv",
+        "description": "The Search Console \"Pages\" export, while the API is not connected.",
+        "operationId": "importSupplyDemandCsv",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_importSupplyDemandCsv"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsvImportOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/properties": {
       "get": {
         "tags": [
@@ -11448,6 +11781,39 @@
         ],
         "title": "Body_addPropertyPhoto"
       },
+      "Body_importSupplyDemandCsv": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "period_days": {
+            "type": "integer",
+            "maximum": 93.0,
+            "minimum": 1.0,
+            "title": "Period Days",
+            "default": 28
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_importSupplyDemandCsv"
+      },
       "Body_uploadPagePhoto": {
         "properties": {
           "photo": {
@@ -13830,6 +14196,35 @@
         "title": "CreciReviewStatus",
         "description": "Staff review of the CRECI (BO2). Only \"verified\" lets the broker publish (rule 1)."
       },
+      "CsvImportOut": {
+        "properties": {
+          "rows": {
+            "type": "integer",
+            "title": "Rows"
+          },
+          "skipped": {
+            "type": "integer",
+            "title": "Skipped"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "period_days": {
+            "type": "integer",
+            "title": "Period Days"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rows",
+          "skipped",
+          "period_end",
+          "period_days"
+        ],
+        "title": "CsvImportOut"
+      },
       "DayLine": {
         "properties": {
           "close_now": {
@@ -13911,6 +14306,55 @@
           "reason"
         ],
         "title": "DeclineIn"
+      },
+      "DemandStatus": {
+        "properties": {
+          "gsc_enabled": {
+            "type": "boolean",
+            "title": "Gsc Enabled"
+          },
+          "newest_api_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newest Api Day"
+          },
+          "newest_csv_day": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newest Csv Day"
+          },
+          "page_rows": {
+            "type": "integer",
+            "title": "Page Rows"
+          },
+          "query_rows": {
+            "type": "integer",
+            "title": "Query Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "gsc_enabled",
+          "newest_api_day",
+          "newest_csv_day",
+          "page_rows",
+          "query_rows"
+        ],
+        "title": "DemandStatus"
       },
       "DeveloperCriteria": {
         "properties": {
@@ -16251,6 +16695,31 @@
         ],
         "title": "ManualFactIn"
       },
+      "ManualTargetIn": {
+        "properties": {
+          "street_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Street Id"
+          },
+          "transaction": {
+            "$ref": "#/components/schemas/TargetTransaction",
+            "default": "both"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "street_id",
+          "reason"
+        ],
+        "title": "ManualTargetIn"
+      },
       "MappingIn": {
         "properties": {
           "mapping": {
@@ -18515,7 +18984,9 @@
           "prospecting.import",
           "prospecting.admin",
           "prospecting.export",
-          "mcp.connect"
+          "mcp.connect",
+          "supply.view",
+          "supply.manage"
         ],
         "title": "Permission"
       },
@@ -24171,6 +24642,218 @@
           "failed"
         ],
         "title": "SyncStatus"
+      },
+      "TargetOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "street_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Street Id"
+          },
+          "street_name": {
+            "type": "string",
+            "title": "Street Name"
+          },
+          "street_slug": {
+            "type": "string",
+            "title": "Street Slug"
+          },
+          "neighborhood_name": {
+            "type": "string",
+            "title": "Neighborhood Name"
+          },
+          "neighborhood_slug": {
+            "type": "string",
+            "title": "Neighborhood Slug"
+          },
+          "city_slug": {
+            "type": "string",
+            "title": "City Slug"
+          },
+          "transaction": {
+            "$ref": "#/components/schemas/TargetTransaction"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TargetStatus"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "impressions_28d": {
+            "type": "integer",
+            "title": "Impressions 28D"
+          },
+          "clicks_28d": {
+            "type": "integer",
+            "title": "Clicks 28D"
+          },
+          "avg_position": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Position"
+          },
+          "client_live": {
+            "type": "integer",
+            "title": "Client Live"
+          },
+          "indexed_live": {
+            "type": "integer",
+            "title": "Indexed Live"
+          },
+          "priority": {
+            "type": "number",
+            "title": "Priority"
+          },
+          "priority_components": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Priority Components"
+          },
+          "gap": {
+            "type": "boolean",
+            "title": "Gap"
+          },
+          "computed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Computed At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "street_id",
+          "street_name",
+          "street_slug",
+          "neighborhood_name",
+          "neighborhood_slug",
+          "city_slug",
+          "transaction",
+          "status",
+          "reason",
+          "impressions_28d",
+          "clicks_28d",
+          "avg_position",
+          "client_live",
+          "indexed_live",
+          "priority",
+          "priority_components",
+          "gap",
+          "computed_at"
+        ],
+        "title": "TargetOut"
+      },
+      "TargetPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TargetOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "threshold": {
+            "type": "integer",
+            "title": "Threshold"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Window End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "threshold",
+          "window_end"
+        ],
+        "title": "TargetPage"
+      },
+      "TargetRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/TargetStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "title": "TargetRef"
+      },
+      "TargetStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "manual",
+          "paused"
+        ],
+        "title": "TargetStatus"
+      },
+      "TargetStatusIn": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/TargetStatus"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "reason"
+        ],
+        "title": "TargetStatusIn"
+      },
+      "TargetTransaction": {
+        "type": "string",
+        "enum": [
+          "sale",
+          "rent",
+          "both"
+        ],
+        "title": "TargetTransaction"
       },
       "TaskIn": {
         "properties": {

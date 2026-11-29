@@ -1755,6 +1755,78 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/supply/targets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Targets */
+        get: operations["listSupplyTargets"];
+        put?: never;
+        /** Add Target */
+        post: operations["addSupplyTarget"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/supply/targets/{target_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Set Target Status */
+        patch: operations["setSupplyTargetStatus"];
+        trace?: never;
+    };
+    "/v1/staff/supply/demand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Demand Status */
+        get: operations["getSupplyDemandStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/supply/demand/csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Import Demand Csv
+         * @description The Search Console "Pages" export, while the API is not connected.
+         */
+        post: operations["importSupplyDemandCsv"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/properties": {
         parameters: {
             query?: never;
@@ -3510,6 +3582,18 @@ export interface components {
             /** Photo */
             photo: string;
         };
+        /** Body_importSupplyDemandCsv */
+        Body_importSupplyDemandCsv: {
+            /** File */
+            file: string;
+            /** Period End */
+            period_end?: string | null;
+            /**
+             * Period Days
+             * @default 28
+             */
+            period_days: number;
+        };
         /** Body_uploadPagePhoto */
         Body_uploadPagePhoto: {
             /** Photo */
@@ -4238,6 +4322,20 @@ export interface components {
          * @enum {string}
          */
         CreciReviewStatus: "pending" | "correction_requested" | "verified" | "rejected";
+        /** CsvImportOut */
+        CsvImportOut: {
+            /** Rows */
+            rows: number;
+            /** Skipped */
+            skipped: number;
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            /** Period Days */
+            period_days: number;
+        };
         /** DayLine */
         DayLine: {
             /** Close Now */
@@ -4263,6 +4361,19 @@ export interface components {
         DeclineIn: {
             /** Reason */
             reason: string;
+        };
+        /** DemandStatus */
+        DemandStatus: {
+            /** Gsc Enabled */
+            gsc_enabled: boolean;
+            /** Newest Api Day */
+            newest_api_day: string | null;
+            /** Newest Csv Day */
+            newest_csv_day: string | null;
+            /** Page Rows */
+            page_rows: number;
+            /** Query Rows */
+            query_rows: number;
         };
         /** DeveloperCriteria */
         DeveloperCriteria: {
@@ -5034,6 +5145,18 @@ export interface components {
             /** Source Label */
             source_label: string;
         };
+        /** ManualTargetIn */
+        ManualTargetIn: {
+            /**
+             * Street Id
+             * Format: uuid
+             */
+            street_id: string;
+            /** @default both */
+            transaction: components["schemas"]["TargetTransaction"];
+            /** Reason */
+            reason: string;
+        };
         /** MappingIn */
         MappingIn: {
             /** Mapping */
@@ -5770,7 +5893,7 @@ export interface components {
          * Permission
          * @enum {string}
          */
-        Permission: "creci.verify" | "captures.handle" | "contacts.export" | "listings.moderate" | "contacts.reveal" | "accounts.view_as" | "billing.manage" | "staff.manage" | "audit.view" | "audit.export" | "prospecting.view" | "prospecting.funnel" | "prospecting.reveal" | "prospecting.work" | "prospecting.send" | "prospecting.send_large_batch" | "prospecting.manage" | "prospecting.review_matches" | "prospecting.import" | "prospecting.admin" | "prospecting.export" | "mcp.connect";
+        Permission: "creci.verify" | "captures.handle" | "contacts.export" | "listings.moderate" | "contacts.reveal" | "accounts.view_as" | "billing.manage" | "staff.manage" | "audit.view" | "audit.export" | "prospecting.view" | "prospecting.funnel" | "prospecting.reveal" | "prospecting.work" | "prospecting.send" | "prospecting.send_large_batch" | "prospecting.manage" | "prospecting.review_matches" | "prospecting.import" | "prospecting.admin" | "prospecting.export" | "mcp.connect" | "supply.view" | "supply.manage";
         /** PersonRef */
         PersonRef: {
             /**
@@ -7503,6 +7626,89 @@ export interface components {
          * @enum {string}
          */
         SyncStatus: "ok" | "failed";
+        /** TargetOut */
+        TargetOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Street Id
+             * Format: uuid
+             */
+            street_id: string;
+            /** Street Name */
+            street_name: string;
+            /** Street Slug */
+            street_slug: string;
+            /** Neighborhood Name */
+            neighborhood_name: string;
+            /** Neighborhood Slug */
+            neighborhood_slug: string;
+            /** City Slug */
+            city_slug: string;
+            transaction: components["schemas"]["TargetTransaction"];
+            status: components["schemas"]["TargetStatus"];
+            /** Reason */
+            reason: string;
+            /** Impressions 28D */
+            impressions_28d: number;
+            /** Clicks 28D */
+            clicks_28d: number;
+            /** Avg Position */
+            avg_position: number | null;
+            /** Client Live */
+            client_live: number;
+            /** Indexed Live */
+            indexed_live: number;
+            /** Priority */
+            priority: number;
+            /** Priority Components */
+            priority_components: {
+                [key: string]: unknown;
+            };
+            /** Gap */
+            gap: boolean;
+            /** Computed At */
+            computed_at: string | null;
+        };
+        /** TargetPage */
+        TargetPage: {
+            /** Items */
+            items: components["schemas"]["TargetOut"][];
+            /** Total */
+            total: number;
+            /** Threshold */
+            threshold: number;
+            /** Window End */
+            window_end: string | null;
+        };
+        /** TargetRef */
+        TargetRef: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            status: components["schemas"]["TargetStatus"];
+        };
+        /**
+         * TargetStatus
+         * @enum {string}
+         */
+        TargetStatus: "active" | "manual" | "paused";
+        /** TargetStatusIn */
+        TargetStatusIn: {
+            status: components["schemas"]["TargetStatus"];
+            /** Reason */
+            reason: string;
+        };
+        /**
+         * TargetTransaction
+         * @enum {string}
+         */
+        TargetTransaction: "sale" | "rent" | "both";
         /** TaskIn */
         TaskIn: {
             /** Title */
@@ -11199,6 +11405,180 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listSupplyTargets: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["TargetStatus"] | null;
+                gap?: boolean;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TargetPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    addSupplyTarget: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManualTargetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TargetRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    setSupplyTargetStatus: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                target_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TargetStatusIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TargetRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getSupplyDemandStatus: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DemandStatus"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    importSupplyDemandCsv: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_importSupplyDemandCsv"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportOut"];
+                };
             };
             /** @description Validation Error */
             422: {
