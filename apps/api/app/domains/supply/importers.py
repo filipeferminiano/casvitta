@@ -3,6 +3,10 @@
 
 from __future__ import annotations
 
+from app.domains.supply.discovery.importers import PORTALS, AgencyProbeImporter, PortalImporter
 from app.domains.supply.inbox import RecordImporter
 
-IMPORTERS: dict[str, RecordImporter] = {}
+IMPORTERS: dict[str, RecordImporter] = {
+    **{f"portal_{portal}": PortalImporter(portal) for portal in PORTALS},
+    "agency_site_probe": AgencyProbeImporter(),
+}

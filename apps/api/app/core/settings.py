@@ -135,6 +135,9 @@ class Settings(BaseSettings):
     # "filesystem" reads crawl_inbox_dir (dev, tests and local crawls); a bucket adapter follows.
     crawl_inbox_backend: Literal["filesystem"] = "filesystem"
     crawl_inbox_dir: str = "../../data/scrapes/crawl-inbox"
+    # Work lists for the crawl host (frontier files); the crawler reads, never the database.
+    crawl_outbox_dir: str = "../../data/scrapes/crawl-outbox"
+    discovery_window_days: int = 60  # portal observations that count as current stock
     supply_legal_basis: str = (
         "Anúncios publicados pela própria imobiliária no seu site; decisão do titular de 29/11/2026"
     )

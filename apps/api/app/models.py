@@ -72,6 +72,7 @@ from app.domains.prospecting.models import (
     ScrapeRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
+from app.domains.supply.discovery.models import PortalStockObservation
 from app.domains.supply.models import SeoPageDemand, SupplySource, SupplyTarget
 
 __all__ = [
@@ -128,6 +129,7 @@ __all__ = [
     "Person",
     "PipelineStage",
     "PlanChangeRequest",
+    "PortalStockObservation",
     "Property",
     "PropertyAlert",
     "PropertyAlertConsent",
