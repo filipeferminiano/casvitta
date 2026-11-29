@@ -94,6 +94,32 @@ async def scrape_purge(ctx: dict[str, Any]) -> int:
         return await scrape_import.purge_files(session, settings, Path(settings.scrape_dir))
 
 
+async def supply_inbox_import(ctx: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every 30 minutes: imports crawl runs that arrived in the crawl inbox (CLAUDE.md §8.3)."""
+    from app.core.db import get_sessionmaker  # noqa: PLC0415 - worker-only imports
+    from app.domains.supply import inbox  # noqa: PLC0415
+    from app.domains.supply.importers import IMPORTERS  # noqa: PLC0415
+    from app.integrations.registry import build_crawl_inbox  # noqa: PLC0415
+
+    settings = get_settings()
+    async with get_sessionmaker()() as session:
+        results = await inbox.import_ready(
+            session, build_crawl_inbox(settings), IMPORTERS, settings
+        )
+    return [{"run": r.run_id, "status": r.status.value, "reason": r.reason} for r in results]
+
+
+async def supply_inbox_purge(ctx: dict[str, Any]) -> int:
+    """Daily: deletes crawl-inbox runs past SCRAPE_RETENTION_DAYS."""
+    from app.core.db import get_sessionmaker  # noqa: PLC0415 - worker-only imports
+    from app.domains.supply import inbox  # noqa: PLC0415
+    from app.integrations.registry import build_crawl_inbox  # noqa: PLC0415
+
+    settings = get_settings()
+    async with get_sessionmaker()() as session:
+        return await inbox.purge(session, build_crawl_inbox(settings), settings)
+
+
 async def startup(ctx: dict[str, Any]) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
@@ -109,10 +135,14 @@ class WorkerSettings:
         check_custom_domains,
         scrape_import_file,
         scrape_purge,
+        supply_inbox_import,
+        supply_inbox_purge,
     ]
     cron_jobs: ClassVar[list[Any]] = [
         cron(check_custom_domains, hour={9}, minute={0}),
         cron(scrape_purge, hour={7}, minute={30}),
+        cron(supply_inbox_import, minute={5, 35}),
+        cron(supply_inbox_purge, hour={7}, minute={40}),
     ]
     on_startup = startup
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

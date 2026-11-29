@@ -130,6 +130,32 @@ class Settings(BaseSettings):
         "Prospecção B2B por legítimo interesse: dados públicos de empresas no Google Maps; "
         "opt-out em toda mensagem"
     )
+    # Indexed supply (CLAUDE.md §8.3-8.5, docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md). The crawl
+    # host writes runs (JSONL + images + manifest.json) to the crawl inbox; the API imports them.
+    # "filesystem" reads crawl_inbox_dir (dev, tests and local crawls); a bucket adapter follows.
+    crawl_inbox_backend: Literal["filesystem"] = "filesystem"
+    crawl_inbox_dir: str = "../../data/scrapes/crawl-inbox"
+    supply_legal_basis: str = (
+        "Anúncios publicados pela própria imobiliária no seu site; decisão do titular de 29/11/2026"
+    )
+    target_min_impressions_28d: int = 300
+    target_listings_per_street: int = 12
+    supply_publish_scope: Literal["target_streets", "all"] = "target_streets"
+    publish_min_quality: int = Field(default=70, ge=0, le=100)
+    review_min_quality: int = Field(default=50, ge=0, le=100)
+    agency_trust_approvals: int = 10
+    listing_recheck_hours: int = 72
+    crawl_pages_per_day: int = 5_000
+    crawl_pages_per_host_per_day: int = 300
+    recheck_capacity_share: float = Field(default=0.4, ge=0.0, le=1.0)
+    unmonetized_lead_ttl_days: int = 30
+    unpaid_leads_window_days: int = 60
+    unpaid_leads_proposal_threshold: int = 5
+    lead_resale_to_other_agencies_enabled: bool = False
+    exploration_impressions: int = 200
+    gsc_property: str = "sc-domain:casvitta.com.br"
+    gsc_service_account_json: SecretStr | None = None
+    street_view_api_key: SecretStr | None = None
     # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
     prospect_score_retry_hour: int = 12
     # Owner requests go back to the queue when the broker does not accept within this time.

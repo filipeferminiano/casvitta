@@ -18,6 +18,8 @@ from app.integrations.base import IntegrationNotConfigured
 from app.integrations.caixa.fake import FakeCaixa
 from app.integrations.caixa.http import HttpCaixa
 from app.integrations.caixa.port import CaixaSource
+from app.integrations.crawl_inbox.filesystem import FilesystemCrawlInbox
+from app.integrations.crawl_inbox.port import CrawlInboxPort
 from app.integrations.domains.fake import FakeDomains
 from app.integrations.domains.port import DomainsPort
 from app.integrations.llm.fake import FakeLLM
@@ -128,6 +130,12 @@ def build_caixa(settings: Settings) -> CaixaSource:
     if settings.app_env == "production":
         raise IntegrationNotConfigured("The Caixa job needs CAIXA_HTTP_ENABLED=true in production.")
     return FakeCaixa()
+
+
+def build_crawl_inbox(settings: Settings) -> CrawlInboxPort:
+    """Crawl runs from the crawl host. Only the local folder exists so far (dev, tests, local
+    crawls); a bucket adapter replaces it when the crawl host is deployed."""
+    return FilesystemCrawlInbox(settings.crawl_inbox_dir)
 
 
 def build_web_pages(settings: Settings) -> WebPagesPort:

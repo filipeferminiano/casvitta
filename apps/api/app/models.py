@@ -72,6 +72,7 @@ from app.domains.prospecting.models import (
     ScrapeRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
+from app.domains.supply.models import SupplySource
 
 __all__ = [
     "AccountNote",
@@ -148,6 +149,7 @@ __all__ = [
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",
+    "SupplySource",
     "Task",
     "User",
     "Workspace",

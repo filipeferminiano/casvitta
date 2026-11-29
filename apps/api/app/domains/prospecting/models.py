@@ -463,13 +463,26 @@ class ScrapeRunStatus(StrEnum):
     FAILED = "failed"
 
 
+class ScrapeRunKind(StrEnum):
+    PROSPECTING = "prospecting"  # businesses for the prospect base (Maps kit, websites, CRECI)
+    SUPPLY = "supply"  # agency-website listings for indexed supply
+    DISCOVERY = "discovery"  # portal stock counts: who has listings on which street
+
+
 class ScrapeRun(UUIDPrimaryKey, Base):
-    """One crawl run and its import (CLAUDE.md §8.5): what ran, by whom, and what it changed."""
+    """One crawl run and its import (CLAUDE.md §8.4): what ran, by whom, and what it changed."""
 
     __tablename__ = "scrape_runs"
     __table_args__ = (Index("ix_scrape_runs_source_started", "source", "started_at"),)
 
-    source: Mapped[str] = mapped_column(String(40))  # google_maps
+    source: Mapped[str] = mapped_column(String(40))  # google_maps, agency_site, portal_<name>
+    kind: Mapped[ScrapeRunKind] = mapped_column(
+        str_enum(ScrapeRunKind, 16), default=ScrapeRunKind.PROSPECTING
+    )
+    # What the run covered (target streets, agency domains); free shape per source.
+    scope: Mapped[dict[str, Any]] = mapped_column(JSONB(), default=dict)
+    # sha256 of the crawl-inbox manifest: a run arriving twice is imported once.
+    manifest_sha256: Mapped[str | None] = mapped_column(String(64), unique=True)
     tool: Mapped[str] = mapped_column(String(80))
     tool_version: Mapped[str | None] = mapped_column(String(80))  # tag and commit
     query: Mapped[str | None] = mapped_column(String(500))
