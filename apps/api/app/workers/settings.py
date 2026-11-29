@@ -63,6 +63,19 @@ async def check_custom_domains(ctx: dict[str, Any]) -> int:
         return await check_all(session, integrations.domains, get_settings(), integrations.email)
 
 
+async def travel_calendar_sync(ctx: dict[str, Any]) -> dict[str, int]:
+    """Every 15 min: hosts' iCal calendars (Airbnb, Booking…) and expired 24 h request holds."""
+    from app.core.db import get_sessionmaker  # noqa: PLC0415 - worker-only imports
+    from app.core.time import today_local, utcnow  # noqa: PLC0415
+    from app.domains.travel.calendar import run_sync  # noqa: PLC0415
+
+    integrations: Integrations = ctx["integrations"]
+    async with get_sessionmaker()() as session:
+        result = await run_sync(session, integrations.ical, today=today_local(), now=utcnow())
+    log.info("travel_calendar_sync", **result)
+    return result
+
+
 async def startup(ctx: dict[str, Any]) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
@@ -71,7 +84,16 @@ async def startup(ctx: dict[str, Any]) -> None:
 
 
 class WorkerSettings:
-    functions: ClassVar[list[Any]] = [ping, indexnow_submit, itbi_refresh, check_custom_domains]
-    cron_jobs: ClassVar[list[Any]] = [cron(check_custom_domains, hour={9}, minute={0})]
+    functions: ClassVar[list[Any]] = [
+        ping,
+        indexnow_submit,
+        itbi_refresh,
+        check_custom_domains,
+        travel_calendar_sync,
+    ]
+    cron_jobs: ClassVar[list[Any]] = [
+        cron(check_custom_domains, hour={9}, minute={0}),
+        cron(travel_calendar_sync, minute={0, 15, 30, 45}),
+    ]
     on_startup = startup
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

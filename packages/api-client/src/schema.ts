@@ -651,6 +651,366 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/travel/host": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Host */
+        get: operations["getTravelHost"];
+        /** Save Host */
+        put: operations["saveTravelHost"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/host/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload Document */
+        post: operations["uploadTravelHostDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/host/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit */
+        post: operations["submitTravelHost"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Stays */
+        get: operations["listHostStays"];
+        put?: never;
+        /** Create Stay */
+        post: operations["createHostStay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Stay */
+        get: operations["getHostStay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update Stay */
+        patch: operations["updateHostStay"];
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set Rates */
+        put: operations["setHostStayRates"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Block */
+        post: operations["addHostStayBlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/blocks/{block_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Block */
+        delete: operations["deleteHostStayBlock"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/feeds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Feed */
+        post: operations["addHostStayFeed"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/feeds/{feed_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete Feed */
+        delete: operations["deleteHostStayFeed"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sync */
+        post: operations["syncHostStay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish */
+        post: operations["publishHostStay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/blockers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Blockers */
+        get: operations["getHostStayBlockers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/stays/{code}/unpublish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Unpublish */
+        post: operations["unpublishHostStay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Requests */
+        get: operations["listHostRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/requests/{code}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept */
+        post: operations["acceptHostRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/requests/{code}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decline */
+        post: operations["declineHostRequest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/requests/{code}/propose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Propose */
+        post: operations["proposeHostRequestDates"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/requests/{code}/deposit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deposit */
+        post: operations["registerHostRequestDeposit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/travel/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Dashboard */
+        get: operations["getHostDashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/travel/ical/{token}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Calendar */
+        get: operations["exportStayCalendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/property-alerts": {
         parameters: {
             query?: never;
@@ -3550,19 +3910,6 @@ export interface components {
          * @enum {string}
          */
         BankSource: "caixa";
-        /** BlockIn */
-        BlockIn: {
-            /**
-             * Starts At
-             * Format: date-time
-             */
-            starts_at: string;
-            /**
-             * Ends At
-             * Format: date-time
-             */
-            ends_at: string;
-        };
         /** BlockOut */
         BlockOut: {
             /**
@@ -3580,13 +3927,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
-            source: components["schemas"]["BlockSource"];
+            source: components["schemas"]["app__domains__appointments__models__BlockSource"];
         };
-        /**
-         * BlockSource
-         * @enum {string}
-         */
-        BlockSource: "manual" | "google";
         /** BlockedRange */
         BlockedRange: {
             /**
@@ -3656,6 +3998,12 @@ export interface components {
              * @default Prospecção B2B por legítimo interesse; opt-out em toda mensagem
              */
             legal_basis_note: string;
+        };
+        /** Body_uploadTravelHostDocument */
+        Body_uploadTravelHostDocument: {
+            kind: components["schemas"]["HostDocumentKind"];
+            /** File */
+            file: string;
         };
         /** BookIn */
         BookIn: {
@@ -3965,6 +4313,12 @@ export interface components {
                 [key: string]: string | number;
             };
         };
+        /**
+         * CheckStatus
+         * @description Verification status of one document or check. Guests only ever see the badges.
+         * @enum {string}
+         */
+        CheckStatus: "pending" | "in_review" | "valid" | "invalid" | "not_informed";
         /** CheckoutIn */
         CheckoutIn: {
             plan: components["schemas"]["Plan"];
@@ -4403,11 +4757,6 @@ export interface components {
             all?: components["schemas"]["DuplicateDecision"] | null;
             /** Items */
             items?: components["schemas"]["DecisionItem"][];
-        };
-        /** DeclineIn */
-        DeclineIn: {
-            /** Reason */
-            reason: string;
         };
         /** DestinationCard */
         DestinationCard: {
@@ -4853,6 +5202,102 @@ export interface components {
             next_step: ("creci" | "first_property" | "first_publication" | "profile" | "first_contact" | "first_reply") | null;
             today: components["schemas"]["TodayOut"];
         };
+        /** HostBlockOut */
+        HostBlockOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+            source: components["schemas"]["app__domains__travel__models__BlockSource"];
+            /** Platform */
+            platform: string | null;
+            /** Request Code */
+            request_code: string | null;
+            /** Hold Until */
+            hold_until: string | null;
+        };
+        /**
+         * HostCheck
+         * @description What staff decide on (each maps to a status column on hosts).
+         * @enum {string}
+         */
+        HostCheck: "identity" | "ownership" | "cnpj" | "cadastur";
+        /**
+         * HostChecksOut
+         * @description What the host sees in the verification step. CRECI comes from the broker profile.
+         */
+        HostChecksOut: {
+            identity: components["schemas"]["CheckStatus"];
+            ownership: components["schemas"]["CheckStatus"];
+            cnpj: components["schemas"]["CheckStatus"];
+            cadastur: components["schemas"]["CheckStatus"];
+            creci: components["schemas"]["CheckStatus"];
+        };
+        /** HostDashboard */
+        HostDashboard: {
+            /** Stays Count */
+            stays_count: number;
+            /** Published Count */
+            published_count: number;
+            /** Occupancy Pct */
+            occupancy_pct: number | null;
+            /** Average Nightly Cents */
+            average_nightly_cents: number | null;
+            /** Unanswered Count */
+            unanswered_count: number;
+            /** Median Response Minutes */
+            median_response_minutes: number | null;
+            /** Upcoming */
+            upcoming: components["schemas"]["HostRequestOut"][];
+        };
+        /**
+         * HostDocumentKind
+         * @enum {string}
+         */
+        HostDocumentKind: "identity" | "ownership" | "cnpj_card" | "cadastur" | "operating_license" | "management_contract";
+        /** HostDocumentOut */
+        HostDocumentOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["HostDocumentKind"];
+            /** Filename */
+            filename: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+        };
+        /** HostIn */
+        HostIn: {
+            kind: components["schemas"]["HostKind"];
+            /** Display Name */
+            display_name: string;
+            /** Whatsapp */
+            whatsapp: string;
+            /** Cnpj */
+            cnpj?: string | null;
+            /** Cadastur Number */
+            cadastur_number?: string | null;
+            /** Cadastur Expires On */
+            cadastur_expires_on?: string | null;
+        };
         /**
          * HostKind
          * @enum {string}
@@ -4873,6 +5318,154 @@ export interface components {
             /** Creci */
             creci: string | null;
         };
+        /** HostPrivateOut */
+        HostPrivateOut: {
+            kind: components["schemas"]["HostKind"];
+            /** Display Name */
+            display_name: string;
+            /** Whatsapp E164 */
+            whatsapp_e164: string | null;
+            /** Cnpj */
+            cnpj: string | null;
+            /** Cadastur Number */
+            cadastur_number: string | null;
+            /** Cadastur Expires On */
+            cadastur_expires_on: string | null;
+            /** Creci */
+            creci: string | null;
+            checks: components["schemas"]["HostChecksOut"];
+            /** Required */
+            required: components["schemas"]["HostCheck"][];
+            /** Missing Documents */
+            missing_documents: components["schemas"]["HostDocumentKind"][];
+            /** Documents */
+            documents: components["schemas"]["HostDocumentOut"][];
+            /** Submitted At */
+            submitted_at: string | null;
+            /** Review Reason */
+            review_reason: string | null;
+            /** Verified */
+            verified: boolean;
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+        };
+        /** HostRequestOut */
+        HostRequestOut: {
+            /** Code */
+            code: string;
+            /** Stay Code */
+            stay_code: string;
+            /** Stay Title */
+            stay_title: string;
+            /** Guest Name */
+            guest_name: string;
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+            /** Nights */
+            nights: number;
+            /** Adults */
+            adults: number;
+            /** Children */
+            children: number;
+            /** Total Cents */
+            total_cents: number;
+            /** Deposit Cents */
+            deposit_cents: number | null;
+            status: components["schemas"]["RequestStatus"];
+            /** Status Reason */
+            status_reason: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Responded At */
+            responded_at: string | null;
+            /** Hold Until */
+            hold_until: string | null;
+            /** Conversation Id */
+            conversation_id: string | null;
+            checks: components["schemas"]["RequestChecks"];
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** HostStayOut */
+        HostStayOut: {
+            /** Code */
+            code: string;
+            status: components["schemas"]["StayStatus"];
+            /** Published At */
+            published_at: string | null;
+            destination: components["schemas"]["DestinationRef"];
+            region: components["schemas"]["TravelPlaceRef"] | null;
+            details: components["schemas"]["StayIn"];
+            /** Rate Periods */
+            rate_periods: components["schemas"]["RatePeriodOut"][];
+            /** Blocks */
+            blocks: components["schemas"]["HostBlockOut"][];
+            /** Feeds */
+            feeds: components["schemas"]["IcalFeedOut"][];
+            /** Ical Export Path */
+            ical_export_path: string;
+            /** Publish Blockers */
+            publish_blockers: ("host_unverified" | "host_whatsapp_missing" | "base_rate_missing" | "description_missing" | "publishing_paused")[];
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** HostStaySummary */
+        HostStaySummary: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            status: components["schemas"]["StayStatus"];
+            destination: components["schemas"]["DestinationRef"];
+            /** Open Requests */
+            open_requests: number;
+        };
+        /** IcalFeedIn */
+        IcalFeedIn: {
+            platform: components["schemas"]["IcalPlatform"];
+            /** Url */
+            url: string;
+        };
+        /** IcalFeedOut */
+        IcalFeedOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            platform: components["schemas"]["IcalPlatform"];
+            /** Url */
+            url: string;
+            status: components["schemas"]["IcalStatus"];
+            /** Last Read At */
+            last_read_at: string | null;
+            /** Error */
+            error: string | null;
+        };
+        /**
+         * IcalPlatform
+         * @enum {string}
+         */
+        IcalPlatform: "airbnb" | "booking" | "other";
+        /**
+         * IcalStatus
+         * @enum {string}
+         */
+        IcalStatus: "pending" | "ok" | "error";
         /** ImportJobOut */
         ImportJobOut: {
             /**
@@ -6420,6 +7013,19 @@ export interface components {
          * @enum {string}
          */
         PropertyStatus: "draft" | "active" | "paused" | "sold" | "rented";
+        /** ProposeDatesIn */
+        ProposeDatesIn: {
+            /**
+             * Checkin
+             * Format: date
+             */
+            checkin: string;
+            /**
+             * Checkout
+             * Format: date
+             */
+            checkout: string;
+        };
         /** ProspectAssignIn */
         ProspectAssignIn: {
             /** Prospect Ids */
@@ -6840,6 +7446,31 @@ export interface components {
              */
             refreshed_at: string;
         };
+        /** PublishOut */
+        PublishOut: {
+            /** Code */
+            code: string;
+            status: components["schemas"]["StayStatus"];
+            /** Published At */
+            published_at: string | null;
+            destination: components["schemas"]["DestinationRef"];
+            region: components["schemas"]["TravelPlaceRef"] | null;
+            details: components["schemas"]["StayIn"];
+            /** Rate Periods */
+            rate_periods: components["schemas"]["RatePeriodOut"][];
+            /** Blocks */
+            blocks: components["schemas"]["HostBlockOut"][];
+            /** Feeds */
+            feeds: components["schemas"]["IcalFeedOut"][];
+            /** Ical Export Path */
+            ical_export_path: string;
+            /** Publish Blockers */
+            publish_blockers: ("host_unverified" | "host_whatsapp_missing" | "base_rate_missing" | "description_missing" | "publishing_paused")[];
+            /** Is Demo */
+            is_demo: boolean;
+            /** First Publication */
+            first_publication: boolean;
+        };
         /**
          * Purpose
          * @enum {string}
@@ -6947,6 +7578,27 @@ export interface components {
          * @enum {string}
          */
         RateKind: "base" | "weekdays" | "season" | "package";
+        /** RatePeriodIn */
+        RatePeriodIn: {
+            /** Name */
+            name: string;
+            kind: components["schemas"]["RateKind"];
+            /** Nightly Cents */
+            nightly_cents?: number | null;
+            /** Package Cents */
+            package_cents?: number | null;
+            /** Starts On */
+            starts_on?: string | null;
+            /** Ends On */
+            ends_on?: string | null;
+            /** Weekdays */
+            weekdays?: number[] | null;
+            /**
+             * Min Nights
+             * @default 1
+             */
+            min_nights: number;
+        };
         /** RatePeriodOut */
         RatePeriodOut: {
             /** Name */
@@ -6964,6 +7616,11 @@ export interface components {
             weekdays: number[] | null;
             /** Min Nights */
             min_nights: number;
+        };
+        /** RatesIn */
+        RatesIn: {
+            /** Periods */
+            periods: components["schemas"]["RatePeriodIn"][];
         };
         /** ReachOnlyIn */
         ReachOnlyIn: {
@@ -7110,6 +7767,15 @@ export interface components {
          * @enum {string}
          */
         ReportStatus: "open" | "dismissed" | "actioned";
+        /** RequestChecks */
+        RequestChecks: {
+            /** Dates Free */
+            dates_free: boolean;
+            /** Within Capacity */
+            within_capacity: boolean;
+            /** Minimum Ok */
+            minimum_ok: boolean;
+        };
         /**
          * RequestStatus
          * @enum {string}
@@ -7140,6 +7806,12 @@ export interface components {
             status: components["schemas"]["RequestStatus"];
             /** Whatsapp Url */
             whatsapp_url: string;
+        };
+        /** RespondOut */
+        RespondOut: {
+            request: components["schemas"]["HostRequestOut"];
+            /** Response Minutes */
+            response_minutes: number;
         };
         /** RevealIn */
         RevealIn: {
@@ -7842,6 +8514,78 @@ export interface components {
             indexable: boolean;
         };
         /**
+         * StayIn
+         * @description Create (all required fields) or update (PATCH: only what is sent).
+         */
+        StayIn: {
+            /** Destination State */
+            destination_state: string;
+            /** Destination Slug */
+            destination_slug: string;
+            /** Region Slug */
+            region_slug?: string | null;
+            kind: components["schemas"]["StayKind"];
+            /** Title */
+            title: string;
+            /**
+             * Description
+             * @default
+             */
+            description: string;
+            /** Capacity */
+            capacity: number;
+            /** Bedrooms */
+            bedrooms: number;
+            /** Bathrooms */
+            bathrooms: number;
+            /**
+             * Parking
+             * @default 0
+             */
+            parking: number;
+            /** Beach Distance M */
+            beach_distance_m?: number | null;
+            /** Amenities */
+            amenities?: string[];
+            /**
+             * Checkin Time
+             * @default 14:00
+             */
+            checkin_time: string;
+            /**
+             * Checkout Time
+             * @default 11:00
+             */
+            checkout_time: string;
+            /**
+             * Max Pets
+             * @default 0
+             */
+            max_pets: number;
+            /**
+             * Parties Allowed
+             * @default false
+             */
+            parties_allowed: boolean;
+            /** Quiet From */
+            quiet_from?: string | null;
+            /** Quiet To */
+            quiet_to?: string | null;
+            /** Cleaning Fee Cents */
+            cleaning_fee_cents?: number | null;
+            /** Deposit Cents */
+            deposit_cents?: number | null;
+            /** Deposit Return Days */
+            deposit_return_days?: number | null;
+            /** Tourism Tax Cents */
+            tourism_tax_cents?: number | null;
+            cancellation_policy?: components["schemas"]["CancellationPolicy"] | null;
+            /** @default not_informed */
+            condo_statement: components["schemas"]["CondoStatement"];
+            /** Condo Statement On */
+            condo_statement_on?: string | null;
+        };
+        /**
          * StayKind
          * @enum {string}
          */
@@ -7921,6 +8665,11 @@ export interface components {
             /** Indexable */
             indexable: boolean;
         };
+        /**
+         * StayStatus
+         * @enum {string}
+         */
+        StayStatus: "draft" | "published" | "paused";
         /** Step */
         Step: {
             /**
@@ -7959,6 +8708,42 @@ export interface components {
         StreetRow: {
             place: components["schemas"]["PlaceRef"];
             stats: components["schemas"]["PublicStats"] | null;
+        };
+        /** SubmittedOut */
+        SubmittedOut: {
+            kind: components["schemas"]["HostKind"];
+            /** Display Name */
+            display_name: string;
+            /** Whatsapp E164 */
+            whatsapp_e164: string | null;
+            /** Cnpj */
+            cnpj: string | null;
+            /** Cadastur Number */
+            cadastur_number: string | null;
+            /** Cadastur Expires On */
+            cadastur_expires_on: string | null;
+            /** Creci */
+            creci: string | null;
+            checks: components["schemas"]["HostChecksOut"];
+            /** Required */
+            required: components["schemas"]["HostCheck"][];
+            /** Missing Documents */
+            missing_documents: components["schemas"]["HostDocumentKind"][];
+            /** Documents */
+            documents: components["schemas"]["HostDocumentOut"][];
+            /** Submitted At */
+            submitted_at: string | null;
+            /** Review Reason */
+            review_reason: string | null;
+            /** Verified */
+            verified: boolean;
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+            /** Docs Count */
+            docs_count: number;
         };
         /** SubscriptionOut */
         SubscriptionOut: {
@@ -8317,6 +9102,24 @@ export interface components {
             /** Partial Until */
             partial_until: string | null;
         };
+        /**
+         * BlockSource
+         * @enum {string}
+         */
+        app__domains__appointments__models__BlockSource: "manual" | "google";
+        /** BlockIn */
+        app__domains__appointments__service__BlockIn: {
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+            /**
+             * Ends At
+             * Format: date-time
+             */
+            ends_at: string;
+        };
         /** QueueItem */
         app__domains__backoffice__moderation__QueueItem: {
             /**
@@ -8358,6 +9161,11 @@ export interface components {
              */
             over_sla: number;
         };
+        /** DeclineIn */
+        app__domains__billing__schemas__DeclineIn: {
+            /** Reason */
+            reason: string;
+        };
         /**
          * PropertyKind
          * @enum {string}
@@ -8368,6 +9176,29 @@ export interface components {
          * @enum {string}
          */
         app__domains__properties__models__PropertyKind: "apartment" | "house" | "studio" | "commercial" | "land";
+        /**
+         * BlockSource
+         * @enum {string}
+         */
+        app__domains__travel__models__BlockSource: "casvitta" | "ical" | "owner";
+        /** BlockIn */
+        app__domains__travel__schemas__BlockIn: {
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             */
+            ends_on: string;
+        };
+        /** DeclineIn */
+        app__domains__travel__schemas__DeclineIn: {
+            /** Reason */
+            reason: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -9499,6 +10330,740 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TravelSitemap"];
+                };
+            };
+        };
+    };
+    getTravelHost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostPrivateOut"];
+                };
+            };
+        };
+    };
+    saveTravelHost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HostIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostPrivateOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    uploadTravelHostDocument: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["Body_uploadTravelHostDocument"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostDocumentOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    submitTravelHost: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubmittedOut"];
+                };
+            };
+        };
+    };
+    listHostStays: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStaySummary"][];
+                };
+            };
+        };
+    };
+    createHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StayIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    updateHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    setHostStayRates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RatesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    addHostStayBlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__domains__travel__schemas__BlockIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deleteHostStayBlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+                block_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    addHostStayFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IcalFeedIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    deleteHostStayFeed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+                feed_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    syncHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    publishHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublishOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getHostStayBlockers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": ("host_unverified" | "host_whatsapp_missing" | "base_rate_missing" | "description_missing" | "publishing_paused")[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    unpublishHostStay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostStayOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listHostRequests: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["RequestStatus"] | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostRequestOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    acceptHostRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespondOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    declineHostRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["app__domains__travel__schemas__DeclineIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespondOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    proposeHostRequestDates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposeDatesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespondOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    registerHostRequestDeposit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RespondOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getHostDashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostDashboard"];
+                };
+            };
+        };
+    };
+    exportStayCalendar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/calendar": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };
@@ -12460,7 +14025,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["DeclineIn"];
+                "application/json": components["schemas"]["app__domains__billing__schemas__DeclineIn"];
             };
         };
         responses: {
@@ -13280,7 +14845,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["BlockIn"];
+                "application/json": components["schemas"]["app__domains__appointments__service__BlockIn"];
             };
         };
         responses: {

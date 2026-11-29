@@ -20,6 +20,9 @@ from app.integrations.caixa.http import HttpCaixa
 from app.integrations.caixa.port import CaixaSource
 from app.integrations.domains.fake import FakeDomains
 from app.integrations.domains.port import DomainsPort
+from app.integrations.ical.fake import FakeIcal
+from app.integrations.ical.http import HttpIcal
+from app.integrations.ical.port import IcalPort
 from app.integrations.llm.fake import FakeLLM
 from app.integrations.llm.port import LLMPort
 from app.integrations.llm.service import LLMService
@@ -60,6 +63,7 @@ class Integrations:
     domains: DomainsPort
     payments: PaymentsPort
     places: PlacesPort
+    ical: IcalPort
     is_fake: bool
 
     def llm_service(self, model: str) -> LLMService:
@@ -80,6 +84,7 @@ def fake_integrations() -> Integrations:
         domains=FakeDomains(),
         payments=FakePayments(),
         places=FakePlaces(),
+        ical=FakeIcal(),
         is_fake=True,
     )
 
@@ -91,6 +96,7 @@ def build_integrations(settings: Settings) -> Integrations:
             search_index=build_search_index(settings),
             payments=build_payments(settings),
             places=build_places(settings),
+            ical=build_ical(settings),
         )
         # Per-integration opt-in: a real adapter replaces its fake as soon as it has credentials.
         if settings.email_api_key:
@@ -111,6 +117,11 @@ def build_search_index(settings: Settings) -> SearchIndexPort:
     if not settings.indexnow_key:
         raise IntegrationNotConfigured("INDEXNOW_ENABLED=true needs INDEXNOW_KEY.")
     return IndexNow(settings.indexnow_key)
+
+
+def build_ical(settings: Settings) -> IcalPort:
+    """Hosts' calendars over HTTPS when switched on; the fake (demo feeds) otherwise."""
+    return HttpIcal() if settings.travel_ical_http_enabled else FakeIcal()
 
 
 def build_places(settings: Settings) -> PlacesPort:

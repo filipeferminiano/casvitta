@@ -198,7 +198,9 @@ async def test_reveillon_states(session: AsyncSession) -> None:
     assert states["CV-U161"] == ("free_from", date(2027, 1, 2))
     assert states["CV-U152"] == ("free_from", date(2027, 1, 6))
     assert states["CV-U140"][0] == "last_dates"  # 24–27/12 taken right before
-    assert states["CV-U101"][0] == "available"
+    assert states["CV-U131"][0] == "available"
+    # Held by an accepted request (VP-DEMO02, 30/12–03/01).
+    assert states["CV-U101"] == ("free_from", date(2027, 1, 3))
     order = [item.availability for item in page.items]
     assert order == sorted(order, key=["available", "last_dates", "free_from"].index)
     u124 = next(item for item in page.items if item.card.code == "CV-U124")

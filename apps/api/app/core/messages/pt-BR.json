@@ -176,5 +176,17 @@
   "travel.host_unreachable": "O anfitrião ainda não cadastrou o WhatsApp. Tente de novo mais tarde.",
   "travel.dates_taken": "Essas datas acabaram de ser reservadas. Escolha outras datas.",
   "travel.dates_invalid": "Não dá para pedir essas datas neste anúncio. Confira o mínimo de noites e os pacotes.",
-  "travel.request.whatsapp_text": "Olá! Quero reservar o {stay} de {checkin} a {checkout} para {guests} hóspedes. Pedido {code} pela Casvitta."
+  "travel.request.whatsapp_text": "Olá! Quero reservar o {stay} de {checkin} a {checkout} para {guests} hóspedes. Pedido {code} pela Casvitta.",
+  "travel.host_missing": "Complete o seu cadastro de anfitrião para continuar.",
+  "travel.document_type": "Envie o documento em PDF, JPG ou PNG.",
+  "travel.document_size": "O arquivo precisa ter até 10 MB. Envie uma versão menor ou uma foto do documento.",
+  "travel.documents_missing": "Ainda faltam documentos para a verificação. Envie os que aparecem como pendentes.",
+  "travel.destination_unknown": "Ainda não atendemos esse destino. Escolha um da lista.",
+  "travel.region_unknown": "Escolha uma região da lista para este destino.",
+  "travel.block_not_owner": "Esse bloqueio vem de outro calendário ou de um pedido. Mude na origem.",
+  "travel.feed_exists": "Esse calendário já está sincronizado com esta hospedagem.",
+  "travel.publish_blocked": "Ainda não dá para publicar. Veja o que falta na lista.",
+  "travel.request_not_open": "Este pedido já foi respondido.",
+  "travel.request_conflict": "As datas foram ocupadas em outro calendário. O pedido ficou como conflito e nada foi confirmado.",
+  "travel.request_not_accepted": "Aceite o pedido antes de registrar o sinal. Se as 24 h passaram, as datas foram liberadas."
 }

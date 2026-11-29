@@ -209,6 +209,10 @@ class Settings(BaseSettings):
     # Indexing: below these counts the page stays live but is noindex.
     travel_index_destination_min_stays: int = Field(default=5, ge=1)
     travel_index_peak_min_stays: int = Field(default=3, ge=1)
+    # Read hosts' iCal calendars over HTTPS (off: the fake, for dev and tests).
+    travel_ical_http_enabled: bool = False
+    # An accepted request holds the dates this long (TB2).
+    travel_request_hold_hours: int = Field(default=24, ge=1)
     # ITBI is paid weeks after the deed: rolling windows end this many months before the newest
     # complete payment month.
     market_window_lag_months: int = 1

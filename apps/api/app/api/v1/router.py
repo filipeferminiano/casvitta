@@ -18,6 +18,7 @@ from app.api.v1 import (
     staff,
     staff_ops,
     travel,
+    travel_host,
 )
 
 api_router = APIRouter(prefix="/v1")
@@ -31,6 +32,8 @@ api_router.include_router(market.router)
 api_router.include_router(bank_listings.public_router)
 api_router.include_router(bank_listings.staff_router)
 api_router.include_router(travel.public_router)
+api_router.include_router(travel_host.router)
+api_router.include_router(travel_host.public_router)
 api_router.include_router(alerts.public_router)
 api_router.include_router(alerts.admin_router)
 api_router.include_router(staff.router)

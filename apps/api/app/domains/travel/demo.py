@@ -19,9 +19,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.tenancy import cross_tenant
-from app.domains.accounts.models import BrokerProfile, User, Workspace
+from app.domains.accounts.models import BrokerProfile, Membership, Role, User, Workspace
+from app.domains.contacts.models import ContactKind, ContactSource, Person
 from app.domains.travel.models import (
     BlockSource,
+    BookingRequest,
     CancellationPolicy,
     CheckStatus,
     CondoStatement,
@@ -32,6 +34,7 @@ from app.domains.travel.models import (
     HostKind,
     PriceEffect,
     RateKind,
+    RequestStatus,
     Stay,
     StayCalendarBlock,
     StayKind,
@@ -740,10 +743,12 @@ async def seed_travel_stays(session: AsyncSession) -> None:
             session.add(workspace)
             await session.flush()
             broker = None
+            # Every demo host can sign in (e-mail link) to see the host side.
+            user = User(email=f"{spec.key}@demo.casvitta.invalid", name=spec.name, is_demo=True)
+            session.add(user)
+            await session.flush()
+            session.add(Membership(workspace_id=workspace.id, user_id=user.id, role=Role.OWNER))
             if spec.creci:
-                user = User(email=f"{spec.key}@demo.casvitta.invalid", name=spec.name, is_demo=True)
-                session.add(user)
-                await session.flush()
                 broker = BrokerProfile(
                     workspace_id=workspace.id,
                     is_demo=True,
@@ -816,6 +821,7 @@ async def seed_travel_stays(session: AsyncSession) -> None:
                 condo_statement_on=D(2025, 3, 1)
                 if stay_spec.condo == CondoStatement.ALLOWS
                 else None,
+                ical_token=f"demo-{stay_spec.code.lower()}",
                 latitude=lat.quantize(Decimal("0.000001")),
                 longitude=lng.quantize(Decimal("0.000001")),
                 is_demo=True,
@@ -835,6 +841,7 @@ async def seed_travel_stays(session: AsyncSession) -> None:
                     )
                 )
         await session.flush()
+        await _seed_requests(session, hosts)
 
 
 def _description(spec: DemoStay, region: str) -> str:
@@ -843,3 +850,79 @@ def _description(spec: DemoStay, region: str) -> str:
         f"{spec.title} em {region}, com {rooms} para até {spec.capacity} hóspedes. "
         "Roupa de cama e banho inclusas. Anúncio demonstrativo."
     )
+
+
+# TB2 board: Renato's requests (Lucas new, Ana contract sent, Pedro deposit, Carla conflict).
+DEMO_REQUESTS = (
+    ("VP-DEMO01", "CV-U124", "Lucas Martins", "+5511900000201", D(2026, 12, 27), D(2027, 1, 2), 6,
+     715_000, RequestStatus.NEW, None),
+    ("VP-DEMO02", "CV-U101", "Ana P.", "+5511900000202", D(2026, 12, 30), D(2027, 1, 3), 9,
+     575_000, RequestStatus.CONTRACT_SENT, None),
+    ("VP-DEMO03", "CV-U118", "Pedro Alves", "+5511900000203", D(2027, 1, 16), D(2027, 1, 20), 4,
+     200_000, RequestStatus.DEPOSIT_REGISTERED, None),
+    ("VP-DEMO04", "CV-U124", "Carla Dias", "+5511900000204", D(2026, 12, 19), D(2026, 12, 23), 5,
+     0, RequestStatus.CONFLICT, "airbnb"),
+)  # fmt: skip
+
+
+async def _seed_requests(session: AsyncSession, hosts: dict[str, Host]) -> None:
+    stays = {
+        s.code: s
+        for s in (await session.scalars(select(Stay).where(Stay.host_id == hosts["renato"].id)))
+    }
+    now = datetime(2026, 11, 28, 12, 0, tzinfo=UTC)
+    for (
+        code,
+        stay_code,
+        name,
+        phone,
+        checkin,
+        checkout,
+        guests,
+        total,
+        status,
+        reason,
+    ) in DEMO_REQUESTS:
+        stay = stays[stay_code]
+        person = Person(
+            workspace_id=stay.workspace_id,
+            name=name,
+            phone_e164=phone,
+            kind=ContactKind.TENANT,
+            source=ContactSource.LISTING_PAGE,
+            source_detail=stay_code,
+            is_demo=True,
+        )
+        session.add(person)
+        await session.flush()
+        request = BookingRequest(
+            workspace_id=stay.workspace_id,
+            code=code,
+            stay_id=stay.id,
+            person_id=person.id,
+            checkin=checkin,
+            checkout=checkout,
+            adults=guests,
+            total_cents=total,
+            deposit_cents=stay.deposit_cents,
+            status=status,
+            status_reason=reason,
+            origin="/viajar/hospedagem/" + stay_code,
+            responded_at=None if status == RequestStatus.NEW else now,
+            is_demo=True,
+        )
+        session.add(request)
+        await session.flush()
+        if status in (RequestStatus.CONTRACT_SENT, RequestStatus.DEPOSIT_REGISTERED):
+            # The demo hold never expires: the boards' dates are fixed.
+            session.add(
+                StayCalendarBlock(
+                    workspace_id=stay.workspace_id,
+                    stay_id=stay.id,
+                    starts_on=checkin,
+                    ends_on=checkout,
+                    source=BlockSource.CASVITTA,
+                    booking_request_id=request.id,
+                )
+            )
+    await session.flush()

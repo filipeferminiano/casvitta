@@ -194,6 +194,10 @@ class Host(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base):
     broker_profile_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("broker_profiles.id", ondelete="SET NULL")
     )
+    # Sent for review (the onboarding's verification step); the staff queue orders by it.
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # The last staff decision that was not "valid", shown to the host.
+    review_reason: Mapped[str | None] = mapped_column(String(500))
 
 
 class BookingMode(StrEnum):
@@ -281,6 +285,8 @@ class Stay(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base):
     )
     # Month of the assembly or convention the host declared (TP3: "assembleia de 03/2025").
     condo_statement_on: Mapped[date | None] = mapped_column(Date)
+    # Opaque token of the iCal export (/ical/{token}.ics): the code alone is guessable.
+    ical_token: Mapped[str | None] = mapped_column(String(40), unique=True)
     # Approximate point for the map ("sem endereço exato"): never the exact address.
     latitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
     longitude: Mapped[Decimal | None] = mapped_column(Numeric(9, 6))
@@ -337,8 +343,11 @@ class StayCalendarBlock(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
     starts_on: Mapped[date] = mapped_column(Date)
     ends_on: Mapped[date] = mapped_column(Date)
     source: Mapped[BlockSource] = mapped_column(str_enum(BlockSource, 16))
-    # "airbnb", "booking"… for iCal blocks.
+    # "airbnb", "booking"… for iCal blocks, and the feed they came from (replaced on each read).
     platform: Mapped[str | None] = mapped_column(String(40))
+    ical_feed_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("ical_feeds.id", ondelete="CASCADE"), index=True
+    )
     external_uid: Mapped[str | None] = mapped_column(String(255))
     # A 24 h hold after the host accepts a request (TB2); null when confirmed.
     hold_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -384,3 +393,72 @@ class BookingRequest(UUIDPrimaryKey, Timestamps, WorkspaceScoped, DemoFlag, Base
     # Where the request came from (page path, never personal data).
     origin: Mapped[str | None] = mapped_column(String(200))
     responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Conflict: which platform holds the dates ("airbnb"); decline: the host's reason.
+    status_reason: Mapped[str | None] = mapped_column(String(300))
+
+
+# --- Host side (TR-C) ---------------------------------------------------------------------------
+
+
+class HostDocumentKind(StrEnum):
+    IDENTITY = "identity"  # the responsible person's ID
+    OWNERSHIP = "ownership"  # deed, IPTU or lease that allows subletting (owners)
+    CNPJ_CARD = "cnpj_card"  # comprovante de inscrição (optional: the CNPJ is checked at Receita)
+    CADASTUR = "cadastur"  # certificate (pousadas and hotels)
+    OPERATING_LICENSE = "operating_license"  # alvará (optional)
+    MANAGEMENT_CONTRACT = "management_contract"  # managers: contract with the owners
+
+
+class HostDocument(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
+    """A private file the host sent for verification. Never public: staff open it through an
+    audited endpoint; guests only see the badges."""
+
+    __tablename__ = "host_documents"
+
+    host_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("hosts.id", ondelete="CASCADE"), index=True
+    )
+    kind: Mapped[HostDocumentKind] = mapped_column(str_enum(HostDocumentKind, 24))
+    storage_key: Mapped[str] = mapped_column(String(300))
+    filename: Mapped[str] = mapped_column(String(200))
+    content_type: Mapped[str] = mapped_column(String(100))
+    size_bytes: Mapped[int] = mapped_column(Integer)
+
+
+class HostCheck(StrEnum):
+    """What staff decide on (each maps to a status column on hosts)."""
+
+    IDENTITY = "identity"
+    OWNERSHIP = "ownership"
+    CNPJ = "cnpj"
+    CADASTUR = "cadastur"
+
+
+class IcalPlatform(StrEnum):
+    AIRBNB = "airbnb"
+    BOOKING = "booking"
+    OTHER = "other"
+
+
+class IcalStatus(StrEnum):
+    PENDING = "pending"  # saved, not read yet
+    OK = "ok"
+    ERROR = "error"
+
+
+class IcalFeed(UUIDPrimaryKey, Timestamps, WorkspaceScoped, Base):
+    """A calendar imported from another platform (TB3). Read every 15 min and again right before
+    a request is accepted; only busy dates come through (no prices, no messages)."""
+
+    __tablename__ = "ical_feeds"
+    __table_args__ = (UniqueConstraint("stay_id", "url", name="uq_ical_feeds_stay_url"),)
+
+    stay_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("stays.id", ondelete="CASCADE"), index=True
+    )
+    platform: Mapped[IcalPlatform] = mapped_column(str_enum(IcalPlatform, 16))
+    url: Mapped[str] = mapped_column(String(1000))
+    status: Mapped[IcalStatus] = mapped_column(str_enum(IcalStatus, 16), default=IcalStatus.PENDING)
+    last_read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # The reason of the last failure (HTTP status, not a calendar), for the host.
+    error: Mapped[str | None] = mapped_column(String(200))

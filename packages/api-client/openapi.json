@@ -2089,6 +2089,1025 @@
         }
       }
     },
+    "/v1/travel/host": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Get Host",
+        "operationId": "getTravelHost",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostPrivateOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Save Host",
+        "operationId": "saveTravelHost",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostPrivateOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/host/documents": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Upload Document",
+        "operationId": "uploadTravelHostDocument",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_uploadTravelHostDocument"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostDocumentOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/host/verification": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Submit",
+        "operationId": "submitTravelHost",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmittedOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "List Stays",
+        "operationId": "listHostStays",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HostStaySummary"
+                  },
+                  "type": "array",
+                  "title": "Response Listhoststays"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Create Stay",
+        "operationId": "createHostStay",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StayIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Get Stay",
+        "operationId": "getHostStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Update Stay",
+        "operationId": "updateHostStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true,
+                "title": "Patch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/rates": {
+      "put": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Set Rates",
+        "operationId": "setHostStayRates",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RatesIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/blocks": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Add Block",
+        "operationId": "addHostStayBlock",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__domains__travel__schemas__BlockIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/blocks/{block_id}": {
+      "delete": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Delete Block",
+        "operationId": "deleteHostStayBlock",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "block_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Block Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/feeds": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Add Feed",
+        "operationId": "addHostStayFeed",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IcalFeedIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/feeds/{feed_id}": {
+      "delete": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Delete Feed",
+        "operationId": "deleteHostStayFeed",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          },
+          {
+            "name": "feed_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Feed Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/sync": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Sync",
+        "operationId": "syncHostStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/publish": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Publish",
+        "operationId": "publishHostStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/blockers": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Blockers",
+        "operationId": "getHostStayBlockers",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "host_unverified",
+                      "host_whatsapp_missing",
+                      "base_rate_missing",
+                      "description_missing",
+                      "publishing_paused"
+                    ],
+                    "type": "string"
+                  },
+                  "title": "Response Gethoststayblockers"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/stays/{code}/unpublish": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Unpublish",
+        "operationId": "unpublishHostStay",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostStayOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/requests": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "List Requests",
+        "operationId": "listHostRequests",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/RequestStatus"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HostRequestOut"
+                  },
+                  "title": "Response Listhostrequests"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/requests/{code}/accept": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Accept",
+        "operationId": "acceptHostRequest",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespondOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/requests/{code}/decline": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Decline",
+        "operationId": "declineHostRequest",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/app__domains__travel__schemas__DeclineIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespondOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/requests/{code}/propose": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Propose",
+        "operationId": "proposeHostRequestDates",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeDatesIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespondOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/requests/{code}/deposit": {
+      "post": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Deposit",
+        "operationId": "registerHostRequestDeposit",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespondOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/travel/dashboard": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Dashboard",
+        "operationId": "getHostDashboard",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostDashboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/public/travel/ical/{token}.ics": {
+      "get": {
+        "tags": [
+          "travel"
+        ],
+        "summary": "Export Calendar",
+        "operationId": "exportStayCalendar",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/calendar": {}
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/public/property-alerts": {
       "post": {
         "tags": [
@@ -7547,7 +8566,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/DeclineIn"
+                "$ref": "#/components/schemas/app__domains__billing__schemas__DeclineIn"
               }
             }
           }
@@ -8675,7 +9694,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/BlockIn"
+                "$ref": "#/components/schemas/app__domains__appointments__service__BlockIn"
               }
             }
           },
@@ -11720,26 +12739,6 @@
         ],
         "title": "BankSource"
       },
-      "BlockIn": {
-        "properties": {
-          "starts_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Starts At"
-          },
-          "ends_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Ends At"
-          }
-        },
-        "type": "object",
-        "required": [
-          "starts_at",
-          "ends_at"
-        ],
-        "title": "BlockIn"
-      },
       "BlockOut": {
         "properties": {
           "starts_at": {
@@ -11758,7 +12757,7 @@
             "title": "Id"
           },
           "source": {
-            "$ref": "#/components/schemas/BlockSource"
+            "$ref": "#/components/schemas/app__domains__appointments__models__BlockSource"
           }
         },
         "type": "object",
@@ -11769,14 +12768,6 @@
           "source"
         ],
         "title": "BlockOut"
-      },
-      "BlockSource": {
-        "type": "string",
-        "enum": [
-          "manual",
-          "google"
-        ],
-        "title": "BlockSource"
       },
       "BlockedRange": {
         "properties": {
@@ -11936,6 +12927,24 @@
           "source_label"
         ],
         "title": "Body_uploadProspectImport"
+      },
+      "Body_uploadTravelHostDocument": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HostDocumentKind"
+          },
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "file"
+        ],
+        "title": "Body_uploadTravelHostDocument"
       },
       "BookIn": {
         "properties": {
@@ -12922,6 +13931,18 @@
           "detail"
         ],
         "title": "CheckResult"
+      },
+      "CheckStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_review",
+          "valid",
+          "invalid",
+          "not_informed"
+        ],
+        "title": "CheckStatus",
+        "description": "Verification status of one document or check. Guests only ever see the badges."
       },
       "CheckoutIn": {
         "properties": {
@@ -14372,21 +15393,6 @@
         "type": "object",
         "title": "DecisionsIn"
       },
-      "DeclineIn": {
-        "properties": {
-          "reason": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 3,
-            "title": "Reason"
-          }
-        },
-        "type": "object",
-        "required": [
-          "reason"
-        ],
-        "title": "DeclineIn"
-      },
       "DestinationCard": {
         "properties": {
           "state": {
@@ -15718,6 +16724,285 @@
         ],
         "title": "HomeOut"
       },
+      "HostBlockOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Ends On"
+          },
+          "source": {
+            "$ref": "#/components/schemas/app__domains__travel__models__BlockSource"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "request_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Code"
+          },
+          "hold_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "starts_on",
+          "ends_on",
+          "source",
+          "platform",
+          "request_code",
+          "hold_until"
+        ],
+        "title": "HostBlockOut"
+      },
+      "HostCheck": {
+        "type": "string",
+        "enum": [
+          "identity",
+          "ownership",
+          "cnpj",
+          "cadastur"
+        ],
+        "title": "HostCheck",
+        "description": "What staff decide on (each maps to a status column on hosts)."
+      },
+      "HostChecksOut": {
+        "properties": {
+          "identity": {
+            "$ref": "#/components/schemas/CheckStatus"
+          },
+          "ownership": {
+            "$ref": "#/components/schemas/CheckStatus"
+          },
+          "cnpj": {
+            "$ref": "#/components/schemas/CheckStatus"
+          },
+          "cadastur": {
+            "$ref": "#/components/schemas/CheckStatus"
+          },
+          "creci": {
+            "$ref": "#/components/schemas/CheckStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "identity",
+          "ownership",
+          "cnpj",
+          "cadastur",
+          "creci"
+        ],
+        "title": "HostChecksOut",
+        "description": "What the host sees in the verification step. CRECI comes from the broker profile."
+      },
+      "HostDashboard": {
+        "properties": {
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "published_count": {
+            "type": "integer",
+            "title": "Published Count"
+          },
+          "occupancy_pct": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occupancy Pct"
+          },
+          "average_nightly_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Nightly Cents"
+          },
+          "unanswered_count": {
+            "type": "integer",
+            "title": "Unanswered Count"
+          },
+          "median_response_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Response Minutes"
+          },
+          "upcoming": {
+            "items": {
+              "$ref": "#/components/schemas/HostRequestOut"
+            },
+            "type": "array",
+            "title": "Upcoming"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stays_count",
+          "published_count",
+          "occupancy_pct",
+          "average_nightly_cents",
+          "unanswered_count",
+          "median_response_minutes",
+          "upcoming"
+        ],
+        "title": "HostDashboard"
+      },
+      "HostDocumentKind": {
+        "type": "string",
+        "enum": [
+          "identity",
+          "ownership",
+          "cnpj_card",
+          "cadastur",
+          "operating_license",
+          "management_contract"
+        ],
+        "title": "HostDocumentKind"
+      },
+      "HostDocumentOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HostDocumentKind"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "filename",
+          "size_bytes",
+          "uploaded_at"
+        ],
+        "title": "HostDocumentOut"
+      },
+      "HostIn": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "display_name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Display Name"
+          },
+          "whatsapp": {
+            "type": "string",
+            "title": "Whatsapp"
+          },
+          "cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnpj"
+          },
+          "cadastur_number": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Number"
+          },
+          "cadastur_expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Expires On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "display_name",
+          "whatsapp"
+        ],
+        "title": "HostIn"
+      },
       "HostKind": {
         "type": "string",
         "enum": [
@@ -15773,6 +17058,514 @@
           "creci"
         ],
         "title": "HostOut"
+      },
+      "HostPrivateOut": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "whatsapp_e164": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp E164"
+          },
+          "cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnpj"
+          },
+          "cadastur_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Number"
+          },
+          "cadastur_expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Expires On"
+          },
+          "creci": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creci"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/HostChecksOut"
+          },
+          "required": {
+            "items": {
+              "$ref": "#/components/schemas/HostCheck"
+            },
+            "type": "array",
+            "title": "Required"
+          },
+          "missing_documents": {
+            "items": {
+              "$ref": "#/components/schemas/HostDocumentKind"
+            },
+            "type": "array",
+            "title": "Missing Documents"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/HostDocumentOut"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "verified_host",
+              "inn_cadastur",
+              "owner",
+              "manager",
+              "partner"
+            ],
+            "title": "Source Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "display_name",
+          "whatsapp_e164",
+          "cnpj",
+          "cadastur_number",
+          "cadastur_expires_on",
+          "creci",
+          "checks",
+          "required",
+          "missing_documents",
+          "documents",
+          "submitted_at",
+          "review_reason",
+          "verified",
+          "source_kind"
+        ],
+        "title": "HostPrivateOut"
+      },
+      "HostRequestOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "stay_code": {
+            "type": "string",
+            "title": "Stay Code"
+          },
+          "stay_title": {
+            "type": "string",
+            "title": "Stay Title"
+          },
+          "guest_name": {
+            "type": "string",
+            "title": "Guest Name"
+          },
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          },
+          "nights": {
+            "type": "integer",
+            "title": "Nights"
+          },
+          "adults": {
+            "type": "integer",
+            "title": "Adults"
+          },
+          "children": {
+            "type": "integer",
+            "title": "Children"
+          },
+          "total_cents": {
+            "type": "integer",
+            "title": "Total Cents"
+          },
+          "deposit_cents": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Cents"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RequestStatus"
+          },
+          "status_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "responded_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Responded At"
+          },
+          "hold_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hold Until"
+          },
+          "conversation_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Conversation Id"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/RequestChecks"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "stay_code",
+          "stay_title",
+          "guest_name",
+          "checkin",
+          "checkout",
+          "nights",
+          "adults",
+          "children",
+          "total_cents",
+          "deposit_cents",
+          "status",
+          "status_reason",
+          "created_at",
+          "responded_at",
+          "hold_until",
+          "conversation_id",
+          "checks",
+          "is_demo"
+        ],
+        "title": "HostRequestOut"
+      },
+      "HostStayOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StayStatus"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TravelPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "details": {
+            "$ref": "#/components/schemas/StayIn"
+          },
+          "rate_periods": {
+            "items": {
+              "$ref": "#/components/schemas/RatePeriodOut"
+            },
+            "type": "array",
+            "title": "Rate Periods"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/HostBlockOut"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "feeds": {
+            "items": {
+              "$ref": "#/components/schemas/IcalFeedOut"
+            },
+            "type": "array",
+            "title": "Feeds"
+          },
+          "ical_export_path": {
+            "type": "string",
+            "title": "Ical Export Path"
+          },
+          "publish_blockers": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "host_unverified",
+                "host_whatsapp_missing",
+                "base_rate_missing",
+                "description_missing",
+                "publishing_paused"
+              ]
+            },
+            "type": "array",
+            "title": "Publish Blockers"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "status",
+          "published_at",
+          "destination",
+          "region",
+          "details",
+          "rate_periods",
+          "blocks",
+          "feeds",
+          "ical_export_path",
+          "publish_blockers",
+          "is_demo"
+        ],
+        "title": "HostStayOut"
+      },
+      "HostStaySummary": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StayStatus"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "open_requests": {
+            "type": "integer",
+            "title": "Open Requests"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "status",
+          "destination",
+          "open_requests"
+        ],
+        "title": "HostStaySummary"
+      },
+      "IcalFeedIn": {
+        "properties": {
+          "platform": {
+            "$ref": "#/components/schemas/IcalPlatform"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 12,
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "url"
+        ],
+        "title": "IcalFeedIn"
+      },
+      "IcalFeedOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/IcalPlatform"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IcalStatus"
+          },
+          "last_read_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Read At"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "url",
+          "status",
+          "last_read_at",
+          "error"
+        ],
+        "title": "IcalFeedOut"
+      },
+      "IcalPlatform": {
+        "type": "string",
+        "enum": [
+          "airbnb",
+          "booking",
+          "other"
+        ],
+        "title": "IcalPlatform"
+      },
+      "IcalStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "ok",
+          "error"
+        ],
+        "title": "IcalStatus"
       },
       "ImportJobOut": {
         "properties": {
@@ -20789,6 +22582,26 @@
         ],
         "title": "PropertyStatus"
       },
+      "ProposeDatesIn": {
+        "properties": {
+          "checkin": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkin"
+          },
+          "checkout": {
+            "type": "string",
+            "format": "date",
+            "title": "Checkout"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checkin",
+          "checkout"
+        ],
+        "title": "ProposeDatesIn"
+      },
       "ProspectAssignIn": {
         "properties": {
           "prospect_ids": {
@@ -22300,6 +24113,109 @@
         "title": "PublicStats",
         "description": "``priced`` false: the group is below MARKET_MIN_PRICE_GROUP, only the count is public."
       },
+      "PublishOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StayStatus"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/DestinationRef"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TravelPlaceRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "details": {
+            "$ref": "#/components/schemas/StayIn"
+          },
+          "rate_periods": {
+            "items": {
+              "$ref": "#/components/schemas/RatePeriodOut"
+            },
+            "type": "array",
+            "title": "Rate Periods"
+          },
+          "blocks": {
+            "items": {
+              "$ref": "#/components/schemas/HostBlockOut"
+            },
+            "type": "array",
+            "title": "Blocks"
+          },
+          "feeds": {
+            "items": {
+              "$ref": "#/components/schemas/IcalFeedOut"
+            },
+            "type": "array",
+            "title": "Feeds"
+          },
+          "ical_export_path": {
+            "type": "string",
+            "title": "Ical Export Path"
+          },
+          "publish_blockers": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "host_unverified",
+                "host_whatsapp_missing",
+                "base_rate_missing",
+                "description_missing",
+                "publishing_paused"
+              ]
+            },
+            "type": "array",
+            "title": "Publish Blockers"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          },
+          "first_publication": {
+            "type": "boolean",
+            "title": "First Publication"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "status",
+          "published_at",
+          "destination",
+          "region",
+          "details",
+          "rate_periods",
+          "blocks",
+          "feeds",
+          "ical_export_path",
+          "publish_blockers",
+          "is_demo",
+          "first_publication"
+        ],
+        "title": "PublishOut"
+      },
       "Purpose": {
         "type": "string",
         "enum": [
@@ -22615,6 +24531,96 @@
         ],
         "title": "RateKind"
       },
+      "RatePeriodIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RateKind"
+          },
+          "nightly_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000000.0,
+                "minimum": 1000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nightly Cents"
+          },
+          "package_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000000.0,
+                "minimum": 1000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Package Cents"
+          },
+          "starts_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ends On"
+          },
+          "weekdays": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weekdays"
+          },
+          "min_nights": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Min Nights",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "title": "RatePeriodIn"
+      },
       "RatePeriodOut": {
         "properties": {
           "name": {
@@ -22701,6 +24707,23 @@
           "min_nights"
         ],
         "title": "RatePeriodOut"
+      },
+      "RatesIn": {
+        "properties": {
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/RatePeriodIn"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Periods"
+          }
+        },
+        "type": "object",
+        "required": [
+          "periods"
+        ],
+        "title": "RatesIn"
       },
       "ReachOnlyIn": {
         "properties": {
@@ -23141,6 +25164,29 @@
         ],
         "title": "ReportStatus"
       },
+      "RequestChecks": {
+        "properties": {
+          "dates_free": {
+            "type": "boolean",
+            "title": "Dates Free"
+          },
+          "within_capacity": {
+            "type": "boolean",
+            "title": "Within Capacity"
+          },
+          "minimum_ok": {
+            "type": "boolean",
+            "title": "Minimum Ok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dates_free",
+          "within_capacity",
+          "minimum_ok"
+        ],
+        "title": "RequestChecks"
+      },
       "RequestStatus": {
         "type": "string",
         "enum": [
@@ -23201,6 +25247,23 @@
         ],
         "title": "RequestSummary",
         "description": "The \"pedido enviado\" page: no guest data, only the stay and the dates."
+      },
+      "RespondOut": {
+        "properties": {
+          "request": {
+            "$ref": "#/components/schemas/HostRequestOut"
+          },
+          "response_minutes": {
+            "type": "integer",
+            "title": "Response Minutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request",
+          "response_minutes"
+        ],
+        "title": "RespondOut"
       },
       "RevealIn": {
         "properties": {
@@ -25323,6 +27386,226 @@
         ],
         "title": "StayDetail"
       },
+      "StayIn": {
+        "properties": {
+          "destination_state": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Destination State"
+          },
+          "destination_slug": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Destination Slug"
+          },
+          "region_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region Slug"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StayKind"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 5,
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000,
+            "title": "Description",
+            "default": ""
+          },
+          "capacity": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 1.0,
+            "title": "Capacity"
+          },
+          "bedrooms": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Bedrooms"
+          },
+          "bathrooms": {
+            "type": "integer",
+            "maximum": 40.0,
+            "minimum": 0.0,
+            "title": "Bathrooms"
+          },
+          "parking": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Parking",
+            "default": 0
+          },
+          "beach_distance_m": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 100000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beach Distance M"
+          },
+          "amenities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Amenities"
+          },
+          "checkin_time": {
+            "type": "string",
+            "title": "Checkin Time",
+            "default": "14:00"
+          },
+          "checkout_time": {
+            "type": "string",
+            "title": "Checkout Time",
+            "default": "11:00"
+          },
+          "max_pets": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Max Pets",
+            "default": 0
+          },
+          "parties_allowed": {
+            "type": "boolean",
+            "title": "Parties Allowed",
+            "default": false
+          },
+          "quiet_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet From"
+          },
+          "quiet_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet To"
+          },
+          "cleaning_fee_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cleaning Fee Cents"
+          },
+          "deposit_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Cents"
+          },
+          "deposit_return_days": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 60.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deposit Return Days"
+          },
+          "tourism_tax_cents": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tourism Tax Cents"
+          },
+          "cancellation_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CancellationPolicy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "condo_statement": {
+            "$ref": "#/components/schemas/CondoStatement",
+            "default": "not_informed"
+          },
+          "condo_statement_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condo Statement On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination_state",
+          "destination_slug",
+          "kind",
+          "title",
+          "capacity",
+          "bedrooms",
+          "bathrooms"
+        ],
+        "title": "StayIn",
+        "description": "Create (all required fields) or update (PATCH: only what is sent)."
+      },
       "StayKind": {
         "type": "string",
         "enum": [
@@ -25525,6 +27808,15 @@
         ],
         "title": "StayResults"
       },
+      "StayStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "published",
+          "paused"
+        ],
+        "title": "StayStatus"
+      },
       "Step": {
         "properties": {
           "key": {
@@ -25658,6 +27950,159 @@
           "stats"
         ],
         "title": "StreetRow"
+      },
+      "SubmittedOut": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "whatsapp_e164": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp E164"
+          },
+          "cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnpj"
+          },
+          "cadastur_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Number"
+          },
+          "cadastur_expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Expires On"
+          },
+          "creci": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creci"
+          },
+          "checks": {
+            "$ref": "#/components/schemas/HostChecksOut"
+          },
+          "required": {
+            "items": {
+              "$ref": "#/components/schemas/HostCheck"
+            },
+            "type": "array",
+            "title": "Required"
+          },
+          "missing_documents": {
+            "items": {
+              "$ref": "#/components/schemas/HostDocumentKind"
+            },
+            "type": "array",
+            "title": "Missing Documents"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/HostDocumentOut"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "verified_host",
+              "inn_cadastur",
+              "owner",
+              "manager",
+              "partner"
+            ],
+            "title": "Source Kind"
+          },
+          "docs_count": {
+            "type": "integer",
+            "title": "Docs Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "display_name",
+          "whatsapp_e164",
+          "cnpj",
+          "cadastur_number",
+          "cadastur_expires_on",
+          "creci",
+          "checks",
+          "required",
+          "missing_documents",
+          "documents",
+          "submitted_at",
+          "review_reason",
+          "verified",
+          "source_kind",
+          "docs_count"
+        ],
+        "title": "SubmittedOut"
       },
       "SubscriptionOut": {
         "properties": {
@@ -26746,6 +29191,34 @@
         "title": "YearCount",
         "description": "Sales in a calendar year: a count, never prices or dates."
       },
+      "app__domains__appointments__models__BlockSource": {
+        "type": "string",
+        "enum": [
+          "manual",
+          "google"
+        ],
+        "title": "BlockSource"
+      },
+      "app__domains__appointments__service__BlockIn": {
+        "properties": {
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ends At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "starts_at",
+          "ends_at"
+        ],
+        "title": "BlockIn"
+      },
       "app__domains__backoffice__moderation__QueueItem": {
         "properties": {
           "listing_id": {
@@ -26829,6 +29302,21 @@
         "title": "QueueItem",
         "description": "A line of \"Precisa de você\": a queue that waits for someone, with a link target."
       },
+      "app__domains__billing__schemas__DeclineIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "DeclineIn"
+      },
       "app__domains__interest__schemas__PropertyKind": {
         "type": "string",
         "enum": [
@@ -26849,6 +29337,50 @@
           "land"
         ],
         "title": "PropertyKind"
+      },
+      "app__domains__travel__models__BlockSource": {
+        "type": "string",
+        "enum": [
+          "casvitta",
+          "ical",
+          "owner"
+        ],
+        "title": "BlockSource"
+      },
+      "app__domains__travel__schemas__BlockIn": {
+        "properties": {
+          "starts_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Starts On"
+          },
+          "ends_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Ends On"
+          }
+        },
+        "type": "object",
+        "required": [
+          "starts_on",
+          "ends_on"
+        ],
+        "title": "BlockIn"
+      },
+      "app__domains__travel__schemas__DeclineIn": {
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "DeclineIn"
       }
     }
   }

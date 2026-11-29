@@ -91,8 +91,8 @@ SOURCE_KINDS: dict[HostKind, SourceKind] = {
 
 def host_verified(host: Host, broker: BrokerProfile | None, today: date) -> bool:
     """Whether the host's badges are earned. Pousadas and hotels need a valid, unexpired Cadastur
-    and CNPJ (Lei 11.771); brokers a verified CRECI (rule 1); managers a valid CNPJ; owners a
-    checked identity and ownership."""
+    and CNPJ (Lei 11.771); brokers a verified CRECI (rule 1); managers a valid CNPJ and the
+    responsible person's identity; owners a checked identity and ownership."""
     valid = CheckStatus.VALID
     if host.kind == HostKind.BROKER:
         return broker is not None and broker.creci_verified_at is not None
@@ -100,7 +100,7 @@ def host_verified(host: Host, broker: BrokerProfile | None, today: date) -> bool
         cadastur_current = host.cadastur_expires_on is None or host.cadastur_expires_on >= today
         return host.cnpj_status == valid and host.cadastur_status == valid and cadastur_current
     if host.kind == HostKind.MANAGER:
-        return host.cnpj_status == valid
+        return host.cnpj_status == valid and host.identity_status == valid
     return host.identity_status == valid and host.ownership_status == valid
 
 
@@ -625,12 +625,16 @@ def peak_state(item: Loaded, window: tuple[date, date]) -> tuple[AvailabilitySta
             item.blocks, end, end + margin
         )
         return ("last_dates" if crowded else "available"), None
+    # "Livre a partir de dd/mm": the earliest day from which the stay is free through the end
+    # of the window (or for at least one night once the window is over).
     day = start
     horizon = start + timedelta(days=FREE_FROM_HORIZON_DAYS)
     while day < horizon:
-        if is_free(item.blocks, day, day + timedelta(days=1)):
+        until = max(end, day + timedelta(days=1))
+        clashing = [b_end for b_start, b_end in item.blocks if b_start < until and b_end > day]
+        if not clashing:
             return "free_from", day
-        day += timedelta(days=1)
+        day = max(clashing)
     return "unavailable", None
 
 

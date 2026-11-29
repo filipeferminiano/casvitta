@@ -86,6 +86,9 @@ Pages showing a statement with `verified_at = null` stay behind `TRAVEL_PUBLIC` 
 | `travel_reminder_d7` | D-7 | destination, check-in date, link |
 | `travel_reminder_d2` | D-2 | check-in time, arrival-instructions link |
 | `travel_reminder_d1_after` | D+1 | stay code, link to report a problem / review |
+| `travel_request_accepted` | Host accepted: dates held 24 h (to guest) | stay code, check-in, check-out |
+| `travel_request_declined` | Host declined (to guest) | stay code |
+| `travel_request_new_dates` | Host proposed other dates (to guest) | stay code, check-in, check-out |
 
 Each reminder ends with "Responda SAIR para não receber mais". Partner offers inside reminders would make them **marketing** (Meta recategorizes mixed content) — keep reminders utility-only and put partner offers on the linked Minha viagem page. Opt-in: explicit checkbox on the confirmation page, stored as a consent (purpose `trip_reminders`). Pricing: per message since 01/07/2025; utility inside the 24 h window is billable since 01/10/2026.
 
