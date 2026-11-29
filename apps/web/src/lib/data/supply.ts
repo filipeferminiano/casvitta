@@ -125,3 +125,83 @@ export function useRecomputeTargets() {
     onSuccess: () => invalidate(client),
   });
 }
+
+// ------------------------------------------------------------------ BO35 · Fontes e execuções
+
+export type SupplySource = components['schemas']['SourceOut'];
+export type SupplySourcePage = components['schemas']['SourcePage'];
+export type SupplySourceDetail = components['schemas']['SourceDetail'];
+export type SupplyRun = components['schemas']['RunOut'];
+export type SupplyBudget = components['schemas']['BudgetOut'];
+export type PlatformRank = components['schemas']['PlatformRankOut'];
+export type SourceFilters = { q: string; platform?: string; status?: string; offset: number };
+export const SOURCES_PAGE = 100;
+
+export function useSupplySources(filters: SourceFilters) {
+  return useQuery({
+    queryKey: [ROOT, 'sources', filters] as const,
+    queryFn: async () =>
+      unwrap(
+        await staffApi.GET('/v1/staff/supply/sources', {
+          params: {
+            query: {
+              q: filters.q || undefined,
+              platform: filters.platform,
+              status: filters.status,
+              limit: SOURCES_PAGE,
+              offset: filters.offset,
+            },
+          },
+        }),
+      ),
+    placeholderData: (previous) => previous,
+  });
+}
+
+export function useSupplySource(id: string | null) {
+  return useQuery({
+    queryKey: [ROOT, 'source', id ?? ''] as const,
+    enabled: id !== null,
+    queryFn: async () =>
+      unwrap(
+        await staffApi.GET('/v1/staff/supply/sources/{source_id}', {
+          params: { path: { source_id: id ?? '' } },
+        }),
+      ),
+  });
+}
+
+export function useSupplyRuns() {
+  return useQuery({
+    queryKey: [ROOT, 'runs'] as const,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/supply/runs')),
+  });
+}
+
+export function useSupplyBudget() {
+  return useQuery({
+    queryKey: [ROOT, 'budget'] as const,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/supply/budget')),
+  });
+}
+
+export function usePlatformRanking() {
+  return useQuery({
+    queryKey: [ROOT, 'platforms'] as const,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/supply/platforms')),
+  });
+}
+
+export function useSwitchSource() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: { id: string; enabled: boolean; reason: string }) =>
+      unwrap(
+        await staffApi.PATCH('/v1/staff/supply/sources/{source_id}', {
+          params: { path: { source_id: input.id } },
+          body: { enabled: input.enabled, reason: input.reason },
+        }),
+      ),
+    onSuccess: () => invalidate(client),
+  });
+}

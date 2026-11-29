@@ -73,6 +73,7 @@ export const PERMISSIONS: Permission[] = [
   'mcp.connect',
   'supply.view',
   'supply.manage',
+  'supply.admin',
 ];
 
 /** Read-only permissions: Leitura holds only these (see READ_ONLY_PERMISSIONS in the API). */

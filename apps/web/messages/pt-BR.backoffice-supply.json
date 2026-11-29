@@ -5,13 +5,15 @@
         "supply": "Oferta"
       },
       "items": {
-        "supplyTargets": "Ruas-alvo"
+        "supplyTargets": "Ruas-alvo",
+        "supplySources": "Fontes e execuções"
       }
     },
     "permissions": {
       "rows": {
         "supply_view": "Ver ruas-alvo, fila de oferta e execuções",
-        "supply_manage": "Adicionar e pausar ruas-alvo, enviar o CSV do Search Console"
+        "supply_manage": "Adicionar e pausar ruas-alvo, enviar o CSV do Search Console",
+        "supply_admin": "Ligar e desligar fontes e portais da coleta"
       }
     },
     "supply": {
@@ -159,6 +161,141 @@
       "noAccessTitle": "Sem acesso",
       "noAccessBody": "Seu perfil não acessa Ruas-alvo. Fale com um administrador se precisar.",
       "footnote": "Lacuna: rua com pelo menos {count, plural, one {# impressão} other {# impressões}} em 28 dias e menos de 3 imóveis de clientes no ar. Indexados não contam. Ordem: maior prioridade primeiro; pausadas no fim."
+    },
+    "supplySources": {
+      "breadcrumb": "{group} · bo/oferta/fontes",
+      "title": "Fontes e execuções",
+      "description": "Saúde de cada site de imobiliária e de cada coleta.",
+      "loading": "Carregando as fontes…",
+      "errorTitle": "Erro ao carregar",
+      "errorBody": "Não foi possível carregar as fontes agora. Tente de novo em alguns minutos.",
+      "retry": "Tentar de novo",
+      "sourcesTitle": "Fontes",
+      "search": "Buscar domínio ou imobiliária",
+      "platformFilter": "Plataforma",
+      "platformAll": "Todas as plataformas",
+      "platformNone": "(não detectada)",
+      "statusLabel": "Situação",
+      "status": {
+        "all": "Todas ({count})",
+        "ok": "OK ({count})",
+        "robots": "Bloqueado pelo robots.txt ({count})",
+        "blocked": "Bloqueou o robô ({count})",
+        "failing": "Falhando ({count})",
+        "off": "Desligadas ({count})"
+      },
+      "table": {
+        "caption": "Sites de imobiliárias sondados",
+        "domain": "Domínio",
+        "agency": "Imobiliária",
+        "platform": "Plataforma",
+        "robots": "robots.txt",
+        "structured": "Dados estruturados",
+        "sitemaps": "Sitemaps",
+        "portal": "Anúncios nos portais",
+        "collected": "Anúncios coletados",
+        "lastProbe": "Última sonda",
+        "health": "Saúde",
+        "switch": "Ligada",
+        "yes": "Sim",
+        "openDetail": "Ver detalhe de {domain}",
+        "openSite": "Abrir {domain} em nova aba",
+        "noAgency": "Sem ficha",
+        "page": "{from}–{to} de {total}",
+        "previous": "Anteriores",
+        "next": "Próximas",
+        "turnOff": "Desligar",
+        "turnOn": "Ligar",
+        "offReason": "Desligada: {reason}",
+        "siteLink": "↗ site"
+      },
+      "robots": {
+        "unknown": "Não verificado",
+        "allowed": "Permitido",
+        "disallowed": "Bloqueado pelo robots.txt",
+        "blocked": "Bloqueou o robô"
+      },
+      "health": {
+        "unknown": "Sem dados",
+        "ok": "OK",
+        "degraded": "Degradada",
+        "failing": "Falhando"
+      },
+      "detail": {
+        "title": "{domain}",
+        "agencyLink": "Abrir a ficha da imobiliária",
+        "signalsTitle": "Como detectamos a plataforma",
+        "generator": "Gerador do site",
+        "assetHosts": "De onde vêm os arquivos do site",
+        "jsonLd": "Tipos de dados estruturados (JSON-LD)",
+        "none": "Nenhum",
+        "sitemapsTitle": "Sitemaps ({count})",
+        "noSitemaps": "O robots.txt não lista sitemaps.",
+        "portalTitle": "Anúncios nos portais por rua-alvo (contagem interna)",
+        "noPortal": "Nenhum anúncio desta imobiliária visto nos portais ainda.",
+        "collectedNote": "Os anúncios do próprio site entram com a coleta (SUP-3)."
+      },
+      "switchDialog": {
+        "offTitle": "Desligar {domain}",
+        "onTitle": "Ligar {domain}",
+        "offDescription": "A fonte sai da coleta até alguém ligar de novo.",
+        "reason": "Motivo",
+        "reasonHelp": "Obrigatório · fica na auditoria",
+        "cancel": "Cancelar",
+        "close": "Fechar"
+      },
+      "budget": {
+        "title": "Orçamento de hoje",
+        "used": "{used} de {cap} páginas",
+        "reserved": "Reservado para rechecagem ({share})",
+        "pages": "{count} páginas",
+        "perHost": "Limite por site",
+        "label": "Páginas usadas hoje"
+      },
+      "platforms": {
+        "title": "Plataformas dos sites",
+        "platform": "Plataforma",
+        "agencies": "Imobiliárias",
+        "share": "Parte",
+        "cumulative": "Acumulado",
+        "parser": "Parser",
+        "build": "Construir",
+        "basis": "Parte pelo número de imobiliárias até haver contagem dos portais; depois, por anúncios nas ruas-alvo. Construímos parsers até cobrir 70 %.",
+        "empty": "Nenhum site sondado ainda."
+      },
+      "portals": {
+        "title": "Portais (só contagem interna)",
+        "noParser": "Sem parser ainda",
+        "note": "Os interruptores dos portais ficam no servidor de coleta (SCRAPER_PORTAL_<NOME>_ENABLED). Nada de portal aparece no site."
+      },
+      "runs": {
+        "title": "Execuções",
+        "caption": "Coletas e sondas, mais recentes primeiro",
+        "source": "Fonte",
+        "when": "Início · fim",
+        "operator": "Operador",
+        "pages": "Páginas",
+        "robots": "Puladas (robots)",
+        "stopped": "Parou por",
+        "rows": "Lidas · criadas · revisar",
+        "status": "Status",
+        "probe": "Sonda de sites · {count} sites",
+        "statusOk": "OK",
+        "statusDegraded": "Degradada · nada importado",
+        "statusFailed": "Falhou",
+        "statusRunning": "Rodando",
+        "stoppedReason": {
+          "blocked": "bloqueio",
+          "captcha": "CAPTCHA",
+          "budget": "limite diário"
+        },
+        "emptyTitle": "Nenhuma execução ainda",
+        "emptyBody": "As fontes aparecem aqui depois da primeira coleta nas ruas-alvo."
+      },
+      "degraded": {
+        "title": "Degradada",
+        "body": "Execução de {when} · {source}: nada importado. {reason}. O site provavelmente mudou de layout."
+      }
     }
   }
 }

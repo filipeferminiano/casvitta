@@ -14,6 +14,7 @@ import {
   Landmark,
   LayoutGrid,
   MapPinned,
+  Plug,
   Receipt,
   Search,
   Settings,
@@ -46,6 +47,7 @@ export const BO_PATHS = {
   prospectingQueue: '/prospeccao',
   prospectingImport: '/prospeccao/importacao',
   supplyTargets: '/oferta/ruas',
+  supplySources: '/oferta/fontes',
 } as const;
 
 export type BoModule = keyof typeof BO_PATHS;
@@ -63,6 +65,7 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   prospectingQueue: Search,
   prospectingImport: Upload,
   supplyTargets: MapPinned,
+  supplySources: Plug,
 };
 
 const SEGMENT: Record<string, BoModule> = {
@@ -88,7 +91,9 @@ export function StaffShell({ children }: { children: ReactNode }) {
         ? 'prospectingImport'
         : 'prospectingQueue'
       : segment === 'oferta'
-        ? 'supplyTargets'
+        ? subsegment === 'fontes'
+          ? 'supplySources'
+          : 'supplyTargets'
         : segment
           ? (SEGMENT[segment] ?? 'overview')
           : 'overview';
@@ -120,7 +125,13 @@ export function StaffShell({ children }: { children: ReactNode }) {
     },
     // Oferta shows only the screens already built (Fila, Fontes e Analytics come with SUP-3+).
     ...(me?.modules.includes('supply') && can(me, 'supply.view')
-      ? [{ key: 'supply', label: t('groups.supply'), items: [item('supplyTargets')] }]
+      ? [
+          {
+            key: 'supply',
+            label: t('groups.supply'),
+            items: [item('supplyTargets'), item('supplySources')],
+          },
+        ]
       : []),
     ...(me?.modules.includes('prospecting') && can(me, 'prospecting.view')
       ? [

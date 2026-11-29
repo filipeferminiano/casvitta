@@ -190,3 +190,7 @@ Build prompt `docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md` and design brief `doc
 - **BO32 · order:** paused streets go to the end, then highest priority first, as the mockup's footnote says (the API sorts that way).
 - **BO32 · "Páginas que somaram"** lists our real routes (`/imoveis/{venda|aluguel}/…/{rua}`, `/rua/…`, `/preco-m2/…`); the mockup's `/rua/…/venda/apartamento` style paths don't exist.
 - **Demonstrativo badge** shows only on demo records (rule 7), not on every screen as in the exports.
+- **BO35 · extra columns** asked by the owner (29/11): imobiliária links to its prospect 360, plus dados estruturados (JSON-LD), sitemaps, anúncios nos portais (internal count) and anúncios coletados (SUP-3); a detail panel shows how the platform was detected, the sitemaps and the portal stock per target street. A "Plataformas dos sites" panel shows the ranking and the 70 % parser cut.
+- **BO35 · source switch** is a "Desligar"/"Ligar" button that opens the reason dialog (the reason is required), not an inline toggle.
+- **BO35 · portal switches** are read-only here: they are environment variables on the crawl host (`SCRAPER_PORTAL_<NAME>_ENABLED`), which holds no database credentials. Until a portal has a parser it shows "Sem parser ainda".
+- **BO35 · budget panel** shows pages used today, the re-check reserve and the per-site cap; "Rechecagens feitas hoje" and "Fila" arrive with the re-check frontier (SUP-3).
