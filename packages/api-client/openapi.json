@@ -6583,6 +6583,56 @@
         }
       }
     },
+    "/v1/staff/supply/targets/recompute": {
+      "post": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Recompute Targets",
+        "description": "What the nightly job does, now (after a CSV upload or a threshold change).",
+        "operationId": "recomputeSupplyTargets",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecomputeOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/staff/supply/demand": {
       "get": {
         "tags": [
@@ -16698,13 +16748,38 @@
       "ManualTargetIn": {
         "properties": {
           "street_id": {
-            "type": "string",
-            "format": "uuid",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Street Id"
           },
+          "page_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 600
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page Url"
+          },
           "transaction": {
-            "$ref": "#/components/schemas/TargetTransaction",
-            "default": "both"
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TargetTransaction"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "reason": {
             "type": "string",
@@ -16715,10 +16790,10 @@
         },
         "type": "object",
         "required": [
-          "street_id",
           "reason"
         ],
-        "title": "ManualTargetIn"
+        "title": "ManualTargetIn",
+        "description": "A street by id, or by the URL of one of our street pages (the transaction then comes\nfrom the URL unless given)."
       },
       "MappingIn": {
         "properties": {
@@ -21984,6 +22059,51 @@
           "code"
         ],
         "title": "ReauthCodeIn"
+      },
+      "RecomputeOut": {
+        "properties": {
+          "window_start": {
+            "type": "string",
+            "format": "date",
+            "title": "Window Start"
+          },
+          "window_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Window End"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          },
+          "unresolved_pages": {
+            "type": "integer",
+            "title": "Unresolved Pages"
+          },
+          "created": {
+            "type": "integer",
+            "title": "Created"
+          },
+          "updated": {
+            "type": "integer",
+            "title": "Updated"
+          },
+          "dropped": {
+            "type": "integer",
+            "title": "Dropped"
+          }
+        },
+        "type": "object",
+        "required": [
+          "window_start",
+          "window_end",
+          "pages",
+          "unresolved_pages",
+          "created",
+          "updated",
+          "dropped"
+        ],
+        "title": "RecomputeOut"
       },
       "RecordSide": {
         "properties": {

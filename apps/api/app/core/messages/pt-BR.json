@@ -176,5 +176,6 @@
   "prospecting.scrape_match_no_candidate": "Esta linha não tem uma ficha para juntar. Escolha Criar nova ou Ignorar.",
   "supply_demand_csv_invalid": "Não reconhecemos o arquivo. Exporte \"Páginas\" no Search Console (Desempenho › Páginas › Exportar › CSV) e envie o arquivo sem alterar as colunas.",
   "supply_demand_csv_empty": "O arquivo não tem nenhuma página. Confira o período escolhido no Search Console e exporte de novo.",
-  "supply_demand_csv_too_large": "O arquivo passa de 5 MB. Exporte um período menor."
+  "supply_demand_csv_too_large": "O arquivo passa de 5 MB. Exporte um período menor.",
+  "supply_target_page_unknown": "Não encontramos uma rua nesse endereço. Use o link de uma página de rua da Casvitta, como casvitta.com.br/rua/sao-paulo/vila-mariana/rua-domingos-de-morais."
 }

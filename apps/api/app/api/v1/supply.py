@@ -16,6 +16,7 @@ from pydantic import BaseModel
 from app.api.v1.staff_deps import SessionDep, SettingsDep, require_permission
 from app.core.errors import AppError
 from app.core.time import today_local
+from app.domains.staff import audit
 from app.domains.staff.audit import Actor
 from app.domains.staff.permissions import Permission
 from app.domains.supply import demand, targets
@@ -73,6 +74,45 @@ async def set_target_status(
 ) -> TargetRef:
     target = await targets.set_status(session, actor, settings, target_id, data)
     return TargetRef(id=target.id, status=target.status)
+
+
+class RecomputeOut(BaseModel):
+    window_start: date
+    window_end: date
+    pages: int
+    unresolved_pages: int
+    created: int
+    updated: int
+    dropped: int
+
+
+@router.post(
+    "/targets/recompute", response_model=RecomputeOut, operation_id="recomputeSupplyTargets"
+)
+async def recompute_targets(
+    actor: Manage, session: SessionDep, settings: SettingsDep
+) -> RecomputeOut:
+    """What the nightly job does, now (after a CSV upload or a threshold change)."""
+    result = await targets.recompute(session, settings)
+    audit.record(
+        session,
+        actor,
+        "supply.targets_recomputed",
+        "supply_targets",
+        None,
+        created=result.created,
+        dropped=result.dropped,
+    )
+    await session.commit()
+    return RecomputeOut(
+        window_start=result.window_start,
+        window_end=result.window_end,
+        pages=result.pages,
+        unresolved_pages=result.unresolved_pages,
+        created=result.created,
+        updated=result.updated,
+        dropped=result.dropped,
+    )
 
 
 @router.get("/demand", response_model=targets.DemandStatus, operation_id="getSupplyDemandStatus")

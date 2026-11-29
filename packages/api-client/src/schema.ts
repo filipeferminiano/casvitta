@@ -1790,6 +1790,26 @@ export interface paths {
         patch: operations["setSupplyTargetStatus"];
         trace?: never;
     };
+    "/v1/staff/supply/targets/recompute": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recompute Targets
+         * @description What the nightly job does, now (after a CSV upload or a threshold change).
+         */
+        post: operations["recomputeSupplyTargets"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/staff/supply/demand": {
         parameters: {
             query?: never;
@@ -5145,15 +5165,17 @@ export interface components {
             /** Source Label */
             source_label: string;
         };
-        /** ManualTargetIn */
+        /**
+         * ManualTargetIn
+         * @description A street by id, or by the URL of one of our street pages (the transaction then comes
+         *     from the URL unless given).
+         */
         ManualTargetIn: {
-            /**
-             * Street Id
-             * Format: uuid
-             */
-            street_id: string;
-            /** @default both */
-            transaction: components["schemas"]["TargetTransaction"];
+            /** Street Id */
+            street_id?: string | null;
+            /** Page Url */
+            page_url?: string | null;
+            transaction?: components["schemas"]["TargetTransaction"] | null;
             /** Reason */
             reason: string;
         };
@@ -6720,6 +6742,29 @@ export interface components {
         ReauthCodeIn: {
             /** Code */
             code: string;
+        };
+        /** RecomputeOut */
+        RecomputeOut: {
+            /**
+             * Window Start
+             * Format: date
+             */
+            window_start: string;
+            /**
+             * Window End
+             * Format: date
+             */
+            window_end: string;
+            /** Pages */
+            pages: number;
+            /** Unresolved Pages */
+            unresolved_pages: number;
+            /** Created */
+            created: number;
+            /** Updated */
+            updated: number;
+            /** Dropped */
+            dropped: number;
         };
         /** RecordSide */
         RecordSide: {
@@ -11512,6 +11557,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TargetRef"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recomputeSupplyTargets: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecomputeOut"];
                 };
             };
             /** @description Validation Error */

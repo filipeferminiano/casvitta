@@ -303,8 +303,12 @@ class TargetPage(BaseModel):
 
 
 class ManualTargetIn(BaseModel):
-    street_id: uuid.UUID
-    transaction: TargetTransaction = TargetTransaction.BOTH
+    """A street by id, or by the URL of one of our street pages (the transaction then comes
+    from the URL unless given)."""
+
+    street_id: uuid.UUID | None = None
+    page_url: str | None = Field(default=None, max_length=600)
+    transaction: TargetTransaction | None = None
     reason: str = Field(min_length=3, max_length=200)
 
 
@@ -372,21 +376,36 @@ async def list_targets(
     )
 
 
+async def _street_for(
+    session: AsyncSession, data: ManualTargetIn
+) -> tuple[uuid.UUID, TargetTransaction]:
+    if data.page_url:
+        ref = parse_page(data.page_url)
+        street_id = None
+        if ref is not None and ref.kind == "street":
+            street_id = (await MarketStreetResolver.load(session)).street_id(ref)
+        if ref is None or street_id is None:
+            raise AppError("supply_target_page_unknown", status_code=422)
+        return street_id, data.transaction or ref.transaction
+    if data.street_id is None or await session.get(MarketStreet, data.street_id) is None:
+        raise AppError("not_found", status_code=404)
+    return data.street_id, data.transaction or TargetTransaction.BOTH
+
+
 async def add_manual(
     session: AsyncSession, actor: Actor, settings: Settings, data: ManualTargetIn
 ) -> SupplyTarget:
-    if await session.get(MarketStreet, data.street_id) is None:
-        raise AppError("not_found", status_code=404)
+    street_id, transaction = await _street_for(session, data)
     target = await session.scalar(
         select(SupplyTarget).where(
-            SupplyTarget.street_id == data.street_id,
-            SupplyTarget.transaction == data.transaction,
+            SupplyTarget.street_id == street_id,
+            SupplyTarget.transaction == transaction,
         )
     )
     if target is None:
         target = SupplyTarget(
-            street_id=data.street_id,
-            transaction=data.transaction,
+            street_id=street_id,
+            transaction=transaction,
             impressions_28d=0,
             clicks_28d=0,
             client_live=0,
@@ -407,7 +426,7 @@ async def add_manual(
         "supply_targets",
         target.id,
         reason=data.reason,
-        transaction=data.transaction.value,
+        transaction=transaction.value,
     )
     await session.commit()
     return target
