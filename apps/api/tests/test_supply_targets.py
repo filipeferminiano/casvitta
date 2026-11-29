@@ -17,6 +17,7 @@ from app.core.settings import Settings
 from app.domains.accounts.models import AuditLog
 from app.domains.listings.models import Channel
 from app.domains.market_data.models import (
+    MarketBuilding,
     MarketCity,
     MarketNeighborhood,
     MarketSlugRedirect,
@@ -531,3 +532,60 @@ def test_production_never_syncs_the_fixture() -> None:
     assert demand.should_sync(prod) is False
     prod_on = Settings.model_construct(app_env="production", gsc_enabled=True)
     assert demand.should_sync(prod_on) is True
+
+
+async def _building(session: AsyncSession, places: Places) -> MarketBuilding:
+    building = MarketBuilding(
+        city_id=places.city.id,
+        neighborhood_id=places.vila_mariana.id,
+        street_id=places.domingos.id,
+        building_key="0001|R DOMINGOS DE MORAIS|1200",
+        street_number=1200,
+        name="Edifício na Rua Domingos de Morais, 1200",
+        slug="edificio-na-rua-domingos-de-morais-1200",
+    )
+    session.add(building)
+    await session.flush()
+    session.add(
+        MarketSlugRedirect(
+            city_id=places.city.id,
+            entity_type=SlugEntity.BUILDING,
+            entity_id=building.id,
+            parent_id=places.vila_mariana.id,
+            old_slug="edificio-domingos-1200",
+        )
+    )
+    await session.commit()
+    return building
+
+
+async def test_building_pages_count_for_their_street(session: AsyncSession) -> None:
+    places = await make_places(session)
+    await _building(session, places)
+    page = "/condominio/sao-paulo/vila-mariana/edificio-na-rua-domingos-de-morais-1200"
+    old = "/condominio/sao-paulo/vila-mariana/edificio-domingos-1200"
+    refs = [parse_page(page), parse_page(old)]
+    assert refs[0] == PageRef(
+        "building",
+        TargetTransaction.BOTH,
+        "sao-paulo",
+        "vila-mariana",
+        building="edificio-na-rua-domingos-de-morais-1200",
+    )
+    resolver = await MarketStreetResolver.load(session, [r for r in refs if r])
+    assert [resolver.street_id(r) for r in refs if r] == [places.domingos.id] * 2
+
+    csv_text = (
+        "Top pages,Clicks,Impressions,CTR,Position\n"
+        f"https://casvitta.com.br{page},2,40,5%,12\n"
+        "https://casvitta.com.br/rua/sao-paulo/vila-mariana/rua-domingos-de-morais,1,10,10%,7\n"
+    )
+    staff = await signed_actor(session)
+    await demand.import_pages_csv(session, staff, csv_text.encode(), period_end=TODAY)
+
+    await targets.recompute(session, Settings())
+
+    both = (await _targets(session))[(places.domingos.id, TargetTransaction.BOTH)]
+    assert both.impressions_28d == 50  # the building page and the street page
+    assert both.avg_position == 11.0  # impression-weighted: (40 x 12 + 10 x 7) / 50
+    assert page in both.priority_components["pages"]

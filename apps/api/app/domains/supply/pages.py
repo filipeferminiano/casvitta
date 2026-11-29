@@ -5,6 +5,7 @@ Routes, matching apps/web/src/app/(marketplace):
   /imoveis/{venda|aluguel}/{cidade}/{bairro}         neighborhood, sale or rent
   /rua/{cidade}/{bairro}/{rua}                       street, both
   /preco-m2/{cidade}/{bairro}[/{rua}]                neighborhood (or street), both
+  /condominio/{cidade}/{bairro}/{prédio}             building → its street, both
 Old slugs follow market_slug_redirects. The resolver is an interface, so street segments
 (SEO-2) replace market_streets in one adapter.
 """
@@ -12,6 +13,7 @@ Old slugs follow market_slug_redirects. The resolver is an interface, so street 
 from __future__ import annotations
 
 import uuid
+from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Literal, Protocol
 from urllib.parse import unquote, urlsplit
@@ -20,6 +22,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domains.market_data.models import (
+    MarketBuilding,
     MarketCity,
     MarketNeighborhood,
     MarketSlugRedirect,
@@ -33,11 +36,12 @@ TRANSACTIONS = {"venda": TargetTransaction.SALE, "aluguel": TargetTransaction.RE
 
 @dataclass(frozen=True, slots=True)
 class PageRef:
-    kind: Literal["street", "neighborhood"]
+    kind: Literal["street", "neighborhood", "building"]
     transaction: TargetTransaction
     city: str
     neighborhood: str
     street: str | None = None
+    building: str | None = None
 
 
 def normalize_path(url: str) -> str:
@@ -57,6 +61,8 @@ def parse_page(url_or_path: str) -> PageRef | None:
             return PageRef("street", TargetTransaction.BOTH, city, hood, street)
         case ["preco-m2", city, hood]:
             return PageRef("neighborhood", TargetTransaction.BOTH, city, hood)
+        case ["condominio", city, hood, building]:
+            return PageRef("building", TargetTransaction.BOTH, city, hood, building=building)
     return None
 
 
@@ -75,14 +81,20 @@ class MarketStreetResolver:
         neighborhoods: dict[tuple[uuid.UUID, str], uuid.UUID],
         streets: dict[tuple[uuid.UUID, str], uuid.UUID],
         redirects: dict[tuple[SlugEntity, uuid.UUID, str], uuid.UUID],
+        buildings: dict[tuple[uuid.UUID, str], uuid.UUID] | None = None,
     ) -> None:
         self.cities = cities
         self.neighborhoods = neighborhoods
         self.streets = streets
         self.redirects = redirects
+        # (neighborhood id, building slug, current or old) -> street id; only the buildings
+        # asked for in load(), since there are tens of thousands.
+        self.buildings = buildings or {}
 
     @classmethod
-    async def load(cls, session: AsyncSession) -> MarketStreetResolver:
+    async def load(
+        cls, session: AsyncSession, pages: Iterable[PageRef] = ()
+    ) -> MarketStreetResolver:
         cities = {
             slug: id_ for id_, slug in await session.execute(select(MarketCity.id, MarketCity.slug))
         }
@@ -111,7 +123,31 @@ class MarketStreetResolver:
                 )
             )
         }
-        return cls(cities, hoods, streets, redirects)
+        resolver = cls(cities, hoods, streets, redirects)
+        wanted = {r.building for r in pages if r.kind == "building" and r.building}
+        if wanted:
+            await resolver._load_buildings(session, wanted)
+        return resolver
+
+    async def _load_buildings(self, session: AsyncSession, slugs: set[str]) -> None:
+        for hood_id, slug, street_id in await session.execute(
+            select(
+                MarketBuilding.neighborhood_id, MarketBuilding.slug, MarketBuilding.street_id
+            ).where(MarketBuilding.slug.in_(slugs))
+        ):
+            self.buildings[(hood_id, slug)] = street_id
+        old = await session.execute(
+            select(
+                MarketSlugRedirect.parent_id, MarketSlugRedirect.old_slug, MarketBuilding.street_id
+            )
+            .join(MarketBuilding, MarketBuilding.id == MarketSlugRedirect.entity_id)
+            .where(
+                MarketSlugRedirect.entity_type == SlugEntity.BUILDING,
+                MarketSlugRedirect.old_slug.in_(slugs),
+            )
+        )
+        for hood_id, slug, street_id in old:
+            self.buildings.setdefault((hood_id, slug), street_id)
 
     def neighborhood_id(self, ref: PageRef) -> uuid.UUID | None:
         city_id = self.cities.get(ref.city)
@@ -122,10 +158,13 @@ class MarketStreetResolver:
         )
 
     def street_id(self, ref: PageRef) -> uuid.UUID | None:
-        if ref.street is None:
-            return None
+        """The street of a street page, or of a building page (the building's street)."""
         hood_id = self.neighborhood_id(ref)
         if hood_id is None:
+            return None
+        if ref.kind == "building" and ref.building:
+            return self.buildings.get((hood_id, ref.building))
+        if ref.street is None:
             return None
         return self.streets.get((hood_id, ref.street)) or self.redirects.get(
             (SlugEntity.STREET, hood_id, ref.street)

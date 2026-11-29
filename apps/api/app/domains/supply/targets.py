@@ -149,7 +149,7 @@ def street_demand(
     unresolved = 0
     for path, (impressions, clicks, weighted) in totals.items():
         ref = parse_page(path)
-        if ref is None or ref.kind != "street":
+        if ref is None or ref.kind == "neighborhood":
             continue  # neighborhood pages are kept in seo_page_demand, not targeted
         street_id = resolver.street_id(ref)
         if street_id is None:
@@ -224,10 +224,12 @@ async def recompute(
     config: PriorityConfig | None = None,
 ) -> RecomputeResult:
     config = config or load_config()
-    resolver = resolver or await MarketStreetResolver.load(session)
     end = await _window_end(session, settings)
     start = end - timedelta(days=WINDOW_DAYS - 1)
     totals = await page_totals(session, start, end)
+    if resolver is None:
+        refs = [ref for ref in map(parse_page, totals) if ref is not None]
+        resolver = await MarketStreetResolver.load(session, refs)
     demand, unresolved = street_demand(totals, resolver)
     live = await client_live_counts(session, resolver)
     existing = {
