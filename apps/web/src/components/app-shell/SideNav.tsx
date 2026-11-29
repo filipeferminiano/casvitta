@@ -2,14 +2,16 @@
 
 import { cn, LogoMark } from '@casvitta/ui';
 import Link from 'next/link';
-import { useSelectedLayoutSegment } from 'next/navigation';
+import { usePathname, useSelectedLayoutSegment } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
 import { useHome } from '@/lib/data/crm';
 import { useBroker, useNavCounts } from '@/lib/data/hooks';
+import { useHostProbe } from '@/lib/data/travel-host';
+import { travelEnabled } from '@/lib/data/travel';
 import { isLive } from '@/lib/live';
 
-import { footerNav, hrefFor, moduleNav, primaryNav, type NavItem } from './nav-items';
+import { footerNav, hrefFor, moduleNav, primaryNav, travelNav, type NavItem } from './nav-items';
 import { SignOutButton } from './SignOutButton';
 
 /**
@@ -37,8 +39,18 @@ export function SideNav() {
           ? counts?.conversations
           : 0;
 
+  const pathname = usePathname();
+  // Casvitta Viagens: only accounts with a host profile see the section.
+  const host = useHostProbe(travelEnabled()).data;
+  const isCurrent = (item: NavItem) =>
+    item.segment.includes('/')
+      ? pathname.startsWith(`/${item.segment}`)
+      : item.segment === 'viagens'
+        ? pathname === '/viagens'
+        : item.segment === active;
+
   const renderItem = (item: NavItem) => {
-    const current = item.segment === active;
+    const current = isCurrent(item);
     const Icon = item.icon;
     const count = countFor(item) ?? 0;
     return (
@@ -98,6 +110,14 @@ export function SideNav() {
           </h2>
           <ul className="flex flex-col">{moduleNav.map(renderItem)}</ul>
         </div>
+        {host ? (
+          <div className="flex flex-col gap-1">
+            <h2 className="px-3 pb-1 type-eyebrow">
+              <span className="sr-only lg:not-sr-only">{t('travelSection')}</span>
+            </h2>
+            <ul className="flex flex-col">{travelNav.map(renderItem)}</ul>
+          </div>
+        ) : null}
         <ul className="flex flex-col border-t border-line pt-4">{footerNav.map(renderItem)}</ul>
         <SignOutButton compact />
       </nav>

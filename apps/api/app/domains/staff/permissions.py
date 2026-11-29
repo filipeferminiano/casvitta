@@ -38,6 +38,9 @@ class Permission(StrEnum):
     PROSPECTING_ADMIN = "prospecting.admin"  # Acesso do Claude, limites, pesos, modo alcance
     PROSPECTING_EXPORT = "prospecting.export"  # Exportar os dados de um prospect (LGPD)
     MCP_CONNECT = "mcp.connect"  # Conectar o próprio Claude (MCP)
+    # Casvitta Viagens: the host verification queue (no mockup; TRAVEL_PLAN.md §6).
+    TRAVEL_HOSTS_VIEW = "travel.hosts.view"  # Ver anfitriões e a fila de verificação
+    TRAVEL_HOSTS_VERIFY = "travel.hosts.verify"  # Abrir documentos, aprovar e recusar
 
 
 P = Permission
@@ -72,11 +75,19 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
             P.REVEAL_CONTACTS,
             P.VIEW_AS_CUSTOMER,
             P.VIEW_AUDIT,
+            P.TRAVEL_HOSTS_VIEW,
+            P.TRAVEL_HOSTS_VERIFY,
         }
     ),
     StaffRole.COMMERCIAL: frozenset(
         _PROSPECTING_COMMERCIAL
-        | {P.HANDLE_CAPTURES, P.EXPORT_CONTACTS, P.REVEAL_CONTACTS, P.VIEW_AUDIT}
+        | {
+            P.HANDLE_CAPTURES,
+            P.EXPORT_CONTACTS,
+            P.REVEAL_CONTACTS,
+            P.VIEW_AUDIT,
+            P.TRAVEL_HOSTS_VIEW,
+        }
     ),
     StaffRole.FINANCE: frozenset(
         {
@@ -88,13 +99,15 @@ ROLE_PERMISSIONS: dict[StaffRole, frozenset[Permission]] = {
             P.MCP_CONNECT,
         }
     ),
-    StaffRole.READ_ONLY: frozenset({P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}),
+    StaffRole.READ_ONLY: frozenset(
+        {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT, P.TRAVEL_HOSTS_VIEW}
+    ),
 }
 
 # Permissions that only read. Leitura holds these and nothing else; "can write anything" checks
 # (notes on accounts) look past them.
 READ_ONLY_PERMISSIONS: frozenset[Permission] = frozenset(
-    {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT}
+    {P.PROSPECTING_VIEW, P.PROSPECTING_FUNNEL, P.MCP_CONNECT, P.TRAVEL_HOSTS_VIEW}
 )
 
 

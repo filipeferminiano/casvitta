@@ -665,3 +665,13 @@ class HostDashboard(BaseModel):
     unanswered_count: int
     median_response_minutes: int | None
     upcoming: list[HostRequestOut]
+
+
+class HostDestinationOut(BaseModel):
+    """Destinations a host can list in (with their regions), before and after the launch."""
+
+    state: str
+    slug: str
+    name: str
+    kind: DestinationKind
+    regions: list[TravelPlaceRef]

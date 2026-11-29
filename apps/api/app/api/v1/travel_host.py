@@ -23,6 +23,7 @@ from app.domains.travel.schemas import (
     BlockIn,
     DeclineIn,
     HostDashboard,
+    HostDestinationOut,
     HostDocumentOut,
     HostIn,
     HostPrivateOut,
@@ -35,6 +36,7 @@ from app.domains.travel.schemas import (
     RatesIn,
     RespondOut,
     StayIn,
+    TravelPlaceRef,
 )
 from app.integrations.registry import Integrations, get_integrations
 
@@ -113,6 +115,22 @@ async def submit(session: TenantSession) -> SubmittedOut:
     out = await hosting.host_out(session, host, today_local())
     await session.commit()
     return SubmittedOut(**out.model_dump(), docs_count=count)
+
+
+@router.get(
+    "/destinations", response_model=list[HostDestinationOut], operation_id="listHostDestinations"
+)
+async def destinations(session: TenantSession) -> list[HostDestinationOut]:
+    return [
+        HostDestinationOut(
+            state=d.state,
+            slug=d.slug,
+            name=d.name,
+            kind=d.kind,
+            regions=[TravelPlaceRef(slug=r.slug, name=r.name) for r in d.regions],
+        )
+        for d in await hosting.destinations(session)
+    ]
 
 
 # --- Stays --------------------------------------------------------------------------------------

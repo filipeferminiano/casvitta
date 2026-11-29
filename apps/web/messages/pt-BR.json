@@ -45,7 +45,11 @@
     "pipeline": "Funil",
     "attendanceGroup": "Atendimento",
     "myPage": "Minha página",
-    "plan": "Plano e uso"
+    "plan": "Plano e uso",
+    "travelSection": "Viagens",
+    "travelDashboard": "Painel",
+    "travelRequests": "Pedidos",
+    "travelStays": "Hospedagens"
   },
   "app": {
     "home": {
@@ -2743,7 +2747,9 @@
         "billing_manage": "Assinaturas, faturas e links de pagamento",
         "staff_manage": "Convidar equipe e mudar papéis",
         "audit_view": "Ver a auditoria",
-        "audit_export": "Exportar a auditoria"
+        "audit_export": "Exportar a auditoria",
+        "travel_hosts_view": "Ver anfitriões e a fila de verificação (Viagens)",
+        "travel_hosts_verify": "Abrir documentos de anfitriões, aprovar e recusar"
       }
     },
     "audit": {
@@ -5989,6 +5995,456 @@
     "legal": {
       "temporada_advance_rent": "Na locação por temporada, a lei permite receber o aluguel e os encargos adiantados, de uma só vez.",
       "condo_short_term": "Depende. Para o STJ, aluguel por temporada frequente, por plataformas, pode mudar a destinação residencial e precisar da aprovação de 2/3 dos condôminos. O tema ainda está em julgamento no STJ (Tema 1.443)."
+    },
+    "hosts": {
+      "metaTitle": "Anuncie sua hospedagem grátis | Casvitta Viagens",
+      "metaDescription": "Casas, chalés, apartamentos e pousadas: anuncie grátis para quem procura anfitrião verificado. Calendário sincronizado com Airbnb e Booking, pedidos pelo WhatsApp.",
+      "eyebrow": "Para anfitriões",
+      "title": "Anuncie sua hospedagem para quem procura viajar com segurança",
+      "lead": "Grátis para anunciar. Hóspedes que fogem de golpe procuram anfitrião verificado e o preço inteiro antes de combinar.",
+      "cta": "Anunciar minha hospedagem",
+      "how": "Ver como funciona",
+      "who": {
+        "title": "Quem pode anunciar",
+        "owner": {
+          "title": "Proprietário",
+          "text": "Uma casa ou apartamento seu, alugado por temporada.",
+          "check": "Verificação: documento e titularidade"
+        },
+        "inn_hotel": {
+          "title": "Pousada ou hotel",
+          "text": "Quartos com café, recepção e regras próprias.",
+          "check": "Verificação: CNPJ e Cadastur"
+        },
+        "manager": {
+          "title": "Gestora",
+          "text": "Vários imóveis de terceiros, com equipe de limpeza.",
+          "check": "Verificação: CNPJ e contrato com os donos"
+        },
+        "broker": {
+          "title": "Corretor",
+          "text": "Temporada como mais uma fonte de renda.",
+          "check": "Verificação: CRECI ativo"
+        }
+      },
+      "steps": {
+        "title": "Como funciona",
+        "1": {
+          "title": "Diga quem você é",
+          "text": "Proprietário, pousada, gestora ou corretor."
+        },
+        "2": {
+          "title": "Verificação",
+          "text": "Documentos conferidos em até 2 dias úteis."
+        },
+        "3": {
+          "title": "Calendário e preços",
+          "text": "Importe o calendário do Airbnb ou do Booking."
+        },
+        "4": {
+          "title": "Receba pedidos",
+          "text": "Pelo WhatsApp, com o código, as datas e os hóspedes."
+        }
+      },
+      "compare": {
+        "title": "Duas formas de receber",
+        "caption": "Pedidos pelo WhatsApp e reserva protegida",
+        "item": "",
+        "whatsapp": "Pedidos pelo WhatsApp",
+        "protected": "Reserva protegida · em breve",
+        "soon": "em breve",
+        "rows": {
+          "price": "Para anunciar",
+          "pays": "Como o hóspede paga",
+          "fee": "Taxa",
+          "calendar": "Calendário com Airbnb e Booking",
+          "reviews": "Avaliações de hóspedes"
+        },
+        "whatsappValues": {
+          "price": "Grátis",
+          "pays": "direto a você, por contrato",
+          "fee": "nenhuma",
+          "calendar": "sim (iCal)",
+          "reviews": "não"
+        }
+      }
+    },
+    "hostSignup": {
+      "metaTitle": "Cadastro de anfitrião | Casvitta Viagens",
+      "eyebrow": "Anunciar hospedagem",
+      "title": "Crie sua conta de anfitrião",
+      "lead": "Enviamos um link para o seu e-mail. Pelo link você continua o cadastro: quem você é, verificação, hospedagem, calendário e preços.",
+      "name": "Seu nome",
+      "email": "Seu e-mail",
+      "submit": "Receber o link",
+      "sending": "Enviando…",
+      "haveAccount": "Já tenho conta na Casvitta",
+      "signIn": "Entrar com meu e-mail",
+      "sentTitle": "Confira seu e-mail",
+      "sent": "Mandamos um link para {email}. Ele vale por 15 minutos. Abra neste mesmo aparelho para continuar o cadastro.",
+      "errors": {
+        "name": "Escreva seu nome, com pelo menos 2 letras.",
+        "email": "Confira o e-mail: ele precisa ter @ e domínio, como nome@exemplo.com.",
+        "generic": "Não conseguimos enviar o link. Tente de novo em instantes."
+      }
+    },
+    "host": {
+      "title": {
+        "dashboard": "Painel de viagens",
+        "requests": "Pedidos de reserva",
+        "stays": "Hospedagens",
+        "stay": "Temporada · calendário e preços",
+        "sync": "Sincronizar calendários",
+        "onboarding": "Cadastro de anfitrião"
+      },
+      "demo": "Demonstrativo",
+      "loading": "Carregando…",
+      "error": {
+        "title": "Não conseguimos carregar",
+        "text": "Os dados da sua conta continuam salvos. Tente de novo em instantes.",
+        "retry": "Tentar de novo"
+      },
+      "kinds": {
+        "owner": "Proprietário",
+        "inn_hotel": "Pousada ou hotel",
+        "manager": "Gestora",
+        "broker": "Corretor"
+      },
+      "onboarding": {
+        "steps": {
+          "who": "Quem é você",
+          "verification": "Verificação",
+          "stay": "Hospedagem",
+          "calendar": "Calendário",
+          "prices": "Preços",
+          "payout": "Recebimento"
+        },
+        "stepsLabel": "Etapas do cadastro",
+        "back": "Voltar",
+        "next": "Continuar",
+        "saving": "Salvando…",
+        "who": {
+          "title": "Quem é você",
+          "lead": "Isso define o que conferimos e o selo que o hóspede vê.",
+          "kind": "Você anuncia como",
+          "name": "Nome que o hóspede vê",
+          "nameHelp": "Seu nome, o nome da pousada ou da empresa.",
+          "whatsapp": "WhatsApp para os pedidos",
+          "whatsappHelp": "Os pedidos chegam aqui, com o código, as datas e os hóspedes.",
+          "cnpj": "CNPJ",
+          "cadastur": "Número do Cadastur",
+          "cadasturExpires": "Validade do Cadastur",
+          "brokerNote": "Usamos o CRECI do seu perfil de corretor, conferido pela Casvitta."
+        },
+        "verification": {
+          "title": "Verificação",
+          "lead": "Conferimos com fontes oficiais. Seus documentos não aparecem para hóspedes; só os selos.",
+          "caption": "Documentos e situação",
+          "document": "Documento",
+          "status": "Situação",
+          "checks": {
+            "identity": "Documento do responsável",
+            "ownership": "Titularidade do imóvel",
+            "cnpj": "CNPJ",
+            "cadastur": "Cadastur",
+            "creci": "CRECI"
+          },
+          "statuses": {
+            "pending": "Pendente",
+            "in_review": "Em análise",
+            "valid": "Conferido",
+            "invalid": "Recusado",
+            "not_informed": "Não informado"
+          },
+          "documents": {
+            "identity": "Documento do responsável (RG ou CNH)",
+            "ownership": "Comprovante de titularidade (escritura, IPTU ou contrato)",
+            "cnpj_card": "Cartão CNPJ",
+            "cadastur": "Certificado Cadastur",
+            "operating_license": "Alvará de funcionamento",
+            "management_contract": "Contrato com os donos dos imóveis"
+          },
+          "upload": "Enviar arquivo",
+          "uploadHelp": "PDF, JPG ou PNG, até 10 MB.",
+          "sent": "Enviado: {name}",
+          "submit": "Enviar para verificação",
+          "submitted": "Enviado em {date}. Conferimos em até 2 dias úteis.",
+          "reason": "Motivo da última análise: {reason}",
+          "preview": "O que o hóspede vê",
+          "innRule": "Sem Cadastur válido, pousadas e hotéis não podem publicar.",
+          "brokerStatus": "CRECI conferido pela Casvitta.",
+          "previewChecks": {
+            "owner": "“Documento e titularidade conferidos pela Casvitta.”",
+            "inn_hotel": "“CNPJ e Cadastur conferidos pela Casvitta.”",
+            "manager": "“CNPJ e documento do responsável conferidos pela Casvitta.”",
+            "broker": "“CRECI conferido pela Casvitta.”"
+          }
+        },
+        "stay": {
+          "title": "Hospedagem",
+          "lead": "Os dados que o hóspede vê. O endereço exato não aparece: só a região.",
+          "destination": "Destino",
+          "destinationPlaceholder": "Escolha o destino",
+          "region": "Região",
+          "regionNone": "Sem região",
+          "kind": "Tipo",
+          "kinds": {
+            "house": "Casa",
+            "chalet": "Chalé",
+            "apartment": "Apartamento",
+            "studio": "Studio",
+            "room": "Quarto de pousada ou hotel"
+          },
+          "titleField": "Título",
+          "titleHelp": "Como no anúncio: “Chalé com lareira e vista”.",
+          "description": "Descrição",
+          "descriptionHelp": "Pelo menos 40 letras. Conte o que o hóspede encontra.",
+          "capacity": "Hóspedes",
+          "bedrooms": "Quartos",
+          "bathrooms": "Banheiros",
+          "amenities": "O que tem",
+          "condo": "Condomínio e temporada",
+          "condoOptions": {
+            "not_applicable": "Não é condomínio",
+            "allows": "A convenção autoriza",
+            "forbids": "A convenção não autoriza",
+            "not_informed": "Prefiro não informar"
+          },
+          "condoOn": "Mês da assembleia ou convenção"
+        },
+        "calendar": {
+          "title": "Calendário",
+          "lead": "Evite reserva dupla: importe o calendário do Airbnb ou do Booking. Dá para fazer depois.",
+          "platform": "Plataforma",
+          "url": "Link de exportação (iCal) da plataforma",
+          "add": "Importar calendário",
+          "skip": "Fazer depois"
+        },
+        "prices": {
+          "title": "Preços",
+          "lead": "O preço por noite e as taxas. Temporadas e pacotes você ajusta depois no calendário.",
+          "base": "Diária padrão",
+          "minNights": "Mínimo de noites",
+          "weekend": "Diária de sexta e sábado (opcional)",
+          "cleaning": "Taxa de limpeza (opcional)",
+          "deposit": "Caução (opcional)",
+          "tourismTax": "Taxa de turismo (opcional)",
+          "tourismTaxHelp": "Se você não informar, a página mostra “Não informado”."
+        },
+        "payout": {
+          "title": "Recebimento",
+          "lead": "Como o hóspede paga você.",
+          "whatsapp": "Pedidos pelo WhatsApp",
+          "whatsappText": "O pedido chega no seu WhatsApp. Você envia o contrato de temporada e o hóspede paga o sinal direto a você. A Casvitta não recebe pagamentos de hospedagem.",
+          "protected": "Reserva protegida",
+          "protectedText": "O hóspede paga a um parceiro de pagamentos e você recebe depois do check-in.",
+          "soon": "Em breve",
+          "publish": "Publicar hospedagem",
+          "publishing": "Publicando…",
+          "published": "Sua hospedagem está no ar.",
+          "openPublic": "Ver página pública",
+          "blockersTitle": "Falta pouco para publicar",
+          "blockers": {
+            "host_unverified": "Aguardando a verificação dos seus documentos (até 2 dias úteis).",
+            "host_whatsapp_missing": "Informe o WhatsApp para os pedidos.",
+            "base_rate_missing": "Informe a diária padrão.",
+            "description_missing": "Escreva uma descrição com pelo menos 40 letras.",
+            "publishing_paused": "A publicação desta conta está pausada. Fale com a gente."
+          },
+          "goDashboard": "Ir para o painel"
+        }
+      },
+      "dashboard": {
+        "lead": "{count, plural, =0 {Nenhuma hospedagem publicada} one {# hospedagem publicada} other {# hospedagens publicadas}} · próximos 30 dias",
+        "occupancy": "Ocupação",
+        "occupancyCaption": "próximos 30 dias",
+        "average": "Diária média",
+        "averageCaption": "reservas com sinal registrado",
+        "unanswered": "Pedidos sem resposta",
+        "unansweredCaption": "responda em até 2 h",
+        "response": "Tempo de resposta",
+        "responseCaption": "mediana, 30 dias",
+        "responseValue": "{minutes} min",
+        "upcoming": "Próximas chegadas e pedidos",
+        "empty": "Os pedidos aparecem aqui quando alguém pede uma reserva numa hospedagem sua.",
+        "createStay": "Cadastrar hospedagem",
+        "noHost": "Complete o cadastro de anfitrião para publicar hospedagens.",
+        "continue": "Continuar o cadastro",
+        "calendar": "Calendário",
+        "requests": "Pedidos"
+      },
+      "requests": {
+        "lead": "Pedidos vindos das páginas de temporada. Você confirma, envia o contrato e registra o sinal.",
+        "caption": "Pedidos de reserva",
+        "who": "Quem",
+        "stay": "Hospedagem",
+        "dates": "Datas · hósp.",
+        "total": "Total",
+        "status": "Situação",
+        "when": "Quando",
+        "datesValue": "{start}–{end} · {guests}",
+        "statuses": {
+          "new": "Novo",
+          "contract_sent": "Contrato enviado",
+          "deposit_registered": "Sinal registrado",
+          "declined": "Recusado",
+          "conflict": "Conflito",
+          "expired": "Expirado"
+        },
+        "conflictWith": "Conflito: {platform}",
+        "empty": "Nenhum pedido ainda. Eles aparecem aqui quando alguém pede uma reserva numa hospedagem sua.",
+        "detail": {
+          "dates": "Datas",
+          "datesValue": "{start} a {end} · {nights, plural, one {# noite} other {# noites}}",
+          "guests": "Hóspedes",
+          "guestsValue": "{adults, plural, one {# adulto} other {# adultos}}{children, plural, =0 {} one {, # criança} other {, # crianças}}",
+          "total": "Total",
+          "deposit": "Caução",
+          "checks": {
+            "dates_free": "Datas livres no calendário e nos calendários sincronizados",
+            "dates_taken": "As datas não estão livres no calendário",
+            "within_capacity": "Hóspedes dentro do limite da hospedagem",
+            "over_capacity": "Mais hóspedes que o limite da hospedagem",
+            "minimum_ok": "Respeita o mínimo de noites e os pacotes",
+            "minimum_not_ok": "Não respeita o mínimo de noites ou os pacotes"
+          },
+          "onAccept": "Ao aceitar",
+          "onAcceptText": "As datas ficam reservadas por 24 h e o hóspede recebe pelo WhatsApp a confirmação para combinar o contrato e o sinal com você.",
+          "accept": "Aceitar e reservar as datas por 24 h",
+          "propose": "Propor outras datas",
+          "decline": "Recusar",
+          "declineReason": "Motivo (o hóspede não vê)",
+          "confirmDecline": "Recusar pedido",
+          "proposeCheckin": "Nova entrada",
+          "proposeCheckout": "Nova saída",
+          "sendProposal": "Enviar proposta",
+          "held": "Datas reservadas até {date} às {time}.",
+          "depositPrompt": "Recebeu o sinal? Registre aqui para confirmar a reserva.",
+          "noPayments": "A Casvitta não recebe pagamentos de hospedagem. O sinal é pago direto a quem assina o contrato.",
+          "conversation": "Abrir conversa",
+          "proposed": "Datas propostas: {start} a {end}.",
+          "cancel": "Cancelar",
+          "registerDeposit": "Registrar sinal"
+        }
+      },
+      "stays": {
+        "lead": "Suas hospedagens de temporada.",
+        "caption": "Hospedagens",
+        "code": "Código",
+        "titleCol": "Hospedagem",
+        "destination": "Destino",
+        "status": "Situação",
+        "open": "Pedidos abertos",
+        "statuses": {
+          "draft": "Rascunho",
+          "published": "No ar",
+          "paused": "Pausada"
+        },
+        "create": "Cadastrar hospedagem",
+        "empty": "Nenhuma hospedagem ainda. Cadastre a primeira para começar a receber pedidos."
+      },
+      "stay": {
+        "crumbs": "Hospedagens › {code} › Temporada",
+        "public": "Ver página pública",
+        "block": "Bloquear datas",
+        "blockStart": "Primeira noite",
+        "blockEnd": "Saída",
+        "blockSave": "Bloquear",
+        "sync": "Sincronizar calendários",
+        "publish": "Publicar",
+        "unpublish": "Pausar anúncio",
+        "monthLabel": "{month} {year}",
+        "prev": "Mês anterior",
+        "next": "Próximo mês",
+        "package": "pacote",
+        "legend": {
+          "casvitta": "Reserva Casvitta",
+          "hold": "Pedido aceito (24 h)",
+          "ical": "Calendário sincronizado",
+          "owner": "Bloqueio"
+        },
+        "sources": {
+          "casvitta": "Casvitta · {code}",
+          "hold": "Pedido {code} · 24 h",
+          "ical": "{platform}",
+          "owner": "Bloqueio do anfitrião"
+        },
+        "removeBlock": "Desbloquear",
+        "rates": {
+          "title": "Preços por período",
+          "add": "+ Período",
+          "period": "Período",
+          "dates": "Datas",
+          "value": "Valor",
+          "min": "Mínimo",
+          "remove": "Remover",
+          "save": "Salvar preços",
+          "saved": "Preços salvos.",
+          "default": "padrão",
+          "weekdays": "sex e sáb",
+          "kinds": {
+            "base": "Padrão",
+            "weekdays": "Dias da semana",
+            "season": "Temporada",
+            "package": "Pacote"
+          },
+          "name": "Nome",
+          "start": "Início",
+          "end": "Fim (saída)",
+          "price": "Valor (R$)",
+          "nightly": "{price}/noite",
+          "packagePrice": "{price} pacote"
+        },
+        "fees": {
+          "title": "Taxas e regras",
+          "save": "Salvar taxas",
+          "saved": "Taxas salvas."
+        },
+        "blockers": "Para publicar:"
+      },
+      "sync": {
+        "crumbs": "Hospedagens › {code} › Sincronizar",
+        "lead": "Evite reserva dupla com Airbnb, Booking e outras plataformas.",
+        "export": "Exportar para lá",
+        "exportHelp": "Copie e cole este link no Airbnb e no Booking (Calendário › Importar).",
+        "copy": "Copiar link",
+        "copied": "Link copiado",
+        "feeds": "Calendários importados",
+        "platforms": {
+          "airbnb": "Airbnb",
+          "booking": "Booking.com",
+          "other": "Outra plataforma"
+        },
+        "status": {
+          "pending": "Aguardando leitura",
+          "ok": "Sincronizado",
+          "error": "Falhou"
+        },
+        "lastRead": "última leitura {when}",
+        "errors": {
+          "http_404": "o link não foi encontrado (404)",
+          "not_a_calendar": "o link não é um calendário iCal",
+          "not_https": "o link precisa começar com https://",
+          "private_address": "o endereço não é público",
+          "too_large": "o calendário é grande demais",
+          "dns": "o endereço não existe"
+        },
+        "error": "Não conseguimos ler: {reason}. Copie de novo o link de exportação da plataforma.",
+        "remove": "Remover",
+        "add": "Importar calendário",
+        "syncNow": "Ler agora",
+        "empty": "Nenhum calendário importado ainda.",
+        "conflict": "Conflito de datas",
+        "conflictText": "{platform} tem uma reserva que choca com o pedido {code} ({start} a {end}). O pedido foi marcado como conflito e nada foi confirmado.",
+        "seeRequests": "Ver pedidos",
+        "how": "Como funciona",
+        "howItems": {
+          "1": "Copie o link de exportação da Casvitta e cole no Airbnb e no Booking",
+          "2": "Cole aqui o link de exportação de cada plataforma",
+          "3": "Lemos os calendários a cada 15 min; antes de aceitar um pedido, lemos de novo",
+          "4": "iCal sincroniza só datas ocupadas, não preços nem mensagens. Pode haver atraso de alguns minutos."
+        }
+      }
     }
   }
 }

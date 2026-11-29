@@ -61,6 +61,8 @@ EXPECTED: dict[Permission, set[StaffRole]] = {
     Permission.PROSPECTING_ADMIN: {ADM},
     Permission.PROSPECTING_EXPORT: {ADM},
     Permission.MCP_CONNECT: {ADM, COM, OPS, FIN, RO},
+    Permission.TRAVEL_HOSTS_VIEW: {ADM, COM, OPS, RO},
+    Permission.TRAVEL_HOSTS_VERIFY: {ADM, OPS},
 }
 
 # One probe route per permission: exercises the real dependency, role by role.

@@ -293,6 +293,18 @@ async def host_out(session: AsyncSession, host: Host, today: date) -> HostPrivat
 # --- Stays --------------------------------------------------------------------------------------
 
 
+async def destinations(session: AsyncSession) -> list[Destination]:
+    return list(
+        (
+            await session.scalars(
+                select(Destination)
+                .options(selectinload(Destination.regions))
+                .order_by(Destination.name)
+            )
+        ).all()
+    )
+
+
 async def _destination(session: AsyncSession, state: str, slug: str) -> Destination:
     destination = await session.scalar(
         select(Destination)

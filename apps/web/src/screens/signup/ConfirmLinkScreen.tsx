@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { confirmEmailLink, openAppWithSession } from '@/lib/data/signup';
+import { hostOnboardingUrl, takeHostIntent } from '@/lib/travel-host-intent';
 
 // Strict mode runs effects twice in development; a link works only once, so confirm once.
 let started = false;
@@ -40,6 +41,15 @@ export function ConfirmLinkScreen() {
       const result = await confirmEmailLink(token);
       if (!result.ok) {
         setState('invalid');
+        return;
+      }
+      // Casvitta Viagens: a host's sign-up or sign-in continues in the host onboarding.
+      if (takeHostIntent()) {
+        try {
+          window.location.assign(await hostOnboardingUrl(appOrigin()));
+        } catch {
+          setState('invalid');
+        }
         return;
       }
       if (result.intent === 'sign_up') {

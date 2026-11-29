@@ -10,7 +10,10 @@ import { bottomTabs, footerNav, moduleNav, primaryNav } from './nav-items';
 import { SideNav } from './SideNav';
 
 const segment = vi.hoisted(() => ({ current: 'leads' as string | null }));
-vi.mock('next/navigation', () => ({ useSelectedLayoutSegment: () => segment.current }));
+vi.mock('next/navigation', () => ({
+  useSelectedLayoutSegment: () => segment.current,
+  usePathname: () => `/${segment.current}`,
+}));
 
 const wrap = (ui: ReactNode) =>
   render(
@@ -85,5 +88,25 @@ describe('Broker OS navigation', () => {
       expect(page.default).toBeTypeOf('function');
       expect(appMessages[item.labelKey]?.emptyTitle).toBeTruthy();
     }
+  });
+
+  it('shows Viagens only to accounts with a host profile (a quiet probe, no redirect)', async () => {
+    const fetchMock = vi.fn(async () => new Response('{}', { status: 401 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const first = wrap(<SideNav />);
+    await waitFor(() =>
+      expect(fetchMock).toHaveBeenCalledWith('/api/v1/travel/host', expect.anything()),
+    );
+    expect(screen.queryByRole('heading', { name: 'Viagens' })).toBeNull();
+    first.unmount();
+
+    fetchMock.mockImplementation(async () => new Response('{}', { status: 200 }));
+    segment.current = 'viagens';
+    wrap(<SideNav />);
+    const nav = await screen.findByRole('link', { name: 'Pedidos' });
+    expect(nav).toHaveAttribute('href', '/viagens/pedidos');
+    expect(screen.getByRole('link', { name: 'Painel' })).toHaveAttribute('aria-current', 'page');
+    vi.unstubAllGlobals();
+    segment.current = 'leads';
   });
 });

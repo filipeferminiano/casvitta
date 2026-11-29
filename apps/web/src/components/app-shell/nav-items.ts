@@ -1,6 +1,9 @@
 import { isLive } from '@/lib/live';
 import {
+  BedDouble,
   Building2,
+  ClipboardList,
+  Plane,
   Columns3,
   CreditCard,
   Globe,
@@ -34,7 +37,10 @@ export type NavLabelKey =
   | 'contacts'
   | 'pipeline'
   | 'myPage'
-  | 'plan';
+  | 'plan'
+  | 'travelDashboard'
+  | 'travelRequests'
+  | 'travelStays';
 
 export type NavItem = {
   /** Route segment under app/(app)/app; also the visible path on app.casvitta.com.br. */
@@ -89,3 +95,13 @@ export const footerNav: NavItem[] = [
 export const bottomTabs: NavItem[] = isLive('crm')
   ? [CRM_NAV[0]!, CRM_NAV[1]!, CRM_NAV[2]!, CRM_NAV[4]!, CRM_NAV[5]!]
   : [DEMO_NAV[0]!, DEMO_NAV[2]!, DEMO_NAV[3]!, DEMO_NAV[4]!, moduleNav[0]!];
+
+/**
+ * Casvitta Viagens (hosts only): shown under "Viagens" when the account has a host profile.
+ * Segments are paths under /viagens; the side nav marks them by pathname.
+ */
+export const travelNav: NavItem[] = [
+  { segment: 'viagens', labelKey: 'travelDashboard', icon: Plane },
+  { segment: 'viagens/pedidos', labelKey: 'travelRequests', icon: ClipboardList },
+  { segment: 'viagens/hospedagens', labelKey: 'travelStays', icon: BedDouble },
+];

@@ -2211,6 +2211,31 @@
         }
       }
     },
+    "/v1/travel/destinations": {
+      "get": {
+        "tags": [
+          "travel-host"
+        ],
+        "summary": "Destinations",
+        "operationId": "listHostDestinations",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HostDestinationOut"
+                  },
+                  "type": "array",
+                  "title": "Response Listhostdestinations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/travel/stays": {
       "get": {
         "tags": [
@@ -16898,6 +16923,42 @@
         ],
         "title": "HostDashboard"
       },
+      "HostDestinationOut": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/DestinationKind"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/TravelPlaceRef"
+            },
+            "type": "array",
+            "title": "Regions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "slug",
+          "name",
+          "kind",
+          "regions"
+        ],
+        "title": "HostDestinationOut",
+        "description": "Destinations a host can list in (with their regions), before and after the launch."
+      },
       "HostDocumentKind": {
         "type": "string",
         "enum": [
@@ -21266,7 +21327,9 @@
           "prospecting.import",
           "prospecting.admin",
           "prospecting.export",
-          "mcp.connect"
+          "mcp.connect",
+          "travel.hosts.view",
+          "travel.hosts.verify"
         ],
         "title": "Permission"
       },

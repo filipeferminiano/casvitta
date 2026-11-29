@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -911,6 +911,8 @@ async def _seed_requests(session: AsyncSession, hosts: dict[str, Host]) -> None:
             responded_at=None if status == RequestStatus.NEW else now,
             is_demo=True,
         )
+        # Answered 38 min after it arrived (TB2's median); new ones arrived 12 min ago.
+        request.created_at = now - timedelta(minutes=38 if status != RequestStatus.NEW else 12)
         session.add(request)
         await session.flush()
         if status in (RequestStatus.CONTRACT_SENT, RequestStatus.DEPOSIT_REGISTERED):
