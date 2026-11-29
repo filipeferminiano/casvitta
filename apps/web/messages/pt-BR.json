@@ -1878,6 +1878,16 @@
         "priceM2": "Preço do m² por bairro de São Paulo a partir das guias de ITBI da Prefeitura: vendas reais, não preços de anúncio; bairros com poucas vendas não mostram número",
         "valuation": "Avaliação gratuita: faixa de valor a partir de vendas reais parecidas registradas na Prefeitura; é estimativa, não laudo",
         "itbi": "Calculadora do ITBI pago pelo comprador na transferência do imóvel em São Paulo"
+      },
+      "travel": {
+        "title": "Viajar (Casvitta Viagens)",
+        "home": "Casvitta Viagens",
+        "homeText": "casas, chalés, apartamentos e pousadas para temporada no Brasil, de anfitriões verificados, com o preço total na tela",
+        "destination": "Onde ficar em {name}",
+        "safety": "Como alugar temporada sem cair em golpe",
+        "safetyText": "sinais de alerta, o que a Casvitta confere e quatro passos para reservar",
+        "verified": "Todo anfitrião é verificado antes de aparecer: CRECI para corretores, CNPJ e Cadastur para pousadas e hotéis, CNPJ para gestoras, documento e titularidade para proprietários.",
+        "payments": "A reserva é combinada direto com o anfitrião pelo WhatsApp, com contrato de temporada. A Casvitta não recebe pagamentos de hospedagem."
       }
     },
     "facts": {

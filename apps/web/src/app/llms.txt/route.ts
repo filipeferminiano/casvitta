@@ -4,9 +4,10 @@ import { PLANS, planOf } from '@/config/catalog';
 import { COMPANY, OFFERS } from '@/config/site';
 import { DEFAULT_LOCALE } from '@/i18n/request';
 import { MIN_DAILY_BUDGET_CENTS } from '@/lib/data/ads';
+import { destinationPath, getTravelHome, getTravelSitemap, travelEnabled } from '@/lib/data/travel';
 import { formatBRL, formatPhoneBR } from '@/lib/format';
 import { requestSite } from '@/lib/request-site';
-import { buildLlmsTxt, type LlmsCopy } from '@/lib/llms';
+import { buildLlmsTxt, type LlmsCopy, type LlmsSection } from '@/lib/llms';
 import { MARKET_CITY } from '@/screens/marketplace/tool-links';
 
 /**
@@ -22,6 +23,7 @@ export async function GET() {
   const agency = planOf('agency');
   const packs = OFFERS.ownerPacks;
   const [shortPack, longPack] = [packs[0]!, packs[packs.length - 1]!];
+  const travel = await travelSection(t);
   const copy: LlmsCopy = {
     summary: t('summary'),
     intro: t('intro'),
@@ -126,6 +128,7 @@ export async function GET() {
           { path: '/leilao', label: t('nav.auction'), description: t('sections.interest.auction') },
         ],
       },
+      ...(travel ? [travel] : []),
       {
         title: t('facts.title'),
         links: [],
@@ -153,4 +156,42 @@ export async function GET() {
       'Cache-Control': 'public, max-age=3600',
     },
   });
+}
+
+type T = Awaited<ReturnType<typeof getTranslations<'llms'>>>;
+
+/**
+ * Casvitta Viagens, once live: the home, the safety guide and only the destinations whose pages
+ * are indexable (the same list as /sitemaps/viajar.xml).
+ */
+async function travelSection(t: T): Promise<LlmsSection | null> {
+  if (!travelEnabled()) return null;
+  const [sitemap, home] = await Promise.all([
+    getTravelSitemap().catch(() => null),
+    getTravelHome().catch(() => null),
+  ]);
+  if (!sitemap || !home) return null;
+  const names = new Map(home.destinations.map((d) => [`${d.state}/${d.slug}`, d.name]));
+  return {
+    title: t('sections.travel.title'),
+    links: [
+      {
+        path: '/viajar',
+        label: t('sections.travel.home'),
+        description: t('sections.travel.homeText'),
+      },
+      ...sitemap.destinations.map((d) => ({
+        path: destinationPath(d),
+        label: t('sections.travel.destination', {
+          name: names.get(`${d.state}/${d.slug}`) ?? d.slug,
+        }),
+      })),
+      {
+        path: '/viajar/seguranca',
+        label: t('sections.travel.safety'),
+        description: t('sections.travel.safetyText'),
+      },
+    ],
+    notes: [t('sections.travel.verified'), t('sections.travel.payments')],
+  };
 }
