@@ -2,6 +2,7 @@
 SHELL := /bin/bash
 API := apps/api
 UV := uv --directory $(API)
+SCRAPERS := uv --directory tools/scrapers
 comma := ,
 
 .PHONY: deploy-web deploy-api indexnow setup infra-up infra-down dev check test e2e lint typecheck format storybook api\:gen db\:migrate db\:seed
@@ -9,6 +10,7 @@ comma := ,
 setup: ## Install JS and Python dependencies
 	pnpm install
 	$(UV) sync
+	$(SCRAPERS) sync
 
 infra-up: ## Start Postgres 16 and Redis
 	docker compose -f infra/docker-compose.yml up -d --wait
@@ -25,15 +27,19 @@ dev: ## Run API (8000) and web (3000)
 lint:
 	$(UV) run ruff check .
 	$(UV) run ruff format --check .
+	$(SCRAPERS) run ruff check .
+	$(SCRAPERS) run ruff format --check .
 	pnpm exec prettier --check .
 	pnpm lint
 
 typecheck:
 	$(UV) run mypy app
+	$(SCRAPERS) run mypy
 	pnpm typecheck
 
 test:
 	$(UV) run pytest
+	$(SCRAPERS) run pytest
 	pnpm test
 
 check: lint typecheck test ## ruff, mypy, pytest, prettier, eslint, tsc, vitest

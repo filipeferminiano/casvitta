@@ -1,0 +1,32 @@
+# Crawl host only (CLAUDE.md §8.3). Run on the crawl machine, never on the API/worker hosts:
+#   docker compose -f infra/crawler/compose.yml --env-file infra/crawler/.env up -d --build
+# Own network, no published ports except the kit's form on the host's loopback.
+name: casvitta-crawler
+
+services:
+  crawler:
+    build:
+      context: ../..
+      dockerfile: infra/crawler/Dockerfile
+    env_file: .env
+    volumes:
+      - crawl-inbox:/data/crawl-inbox
+    networks: [crawl]
+    restart: 'no'
+
+  # The pinned third-party kit, from its own Dockerfile (never imported or patched).
+  maps-kit:
+    build:
+      context: ../../tools/google-maps-scraper-kit
+    ports:
+      - '127.0.0.1:8080:8080'
+    volumes:
+      - crawl-inbox:/data/crawl-inbox
+    networks: [crawl]
+    restart: unless-stopped
+
+volumes:
+  crawl-inbox:
+
+networks:
+  crawl:

@@ -19,8 +19,8 @@ The risks are recorded in CLAUDE.md §8.1 and accepted by the owner: it breaks G
 
 ## 1. Machine
 
-- Allowed for now: the owner's Mac (CLAUDE.md §8.3, "we can run locally first"). Later: a dedicated crawl machine or container, on an IP Casvitta's production does not use.
-- Never on the API or worker hosts. Never where Google Ads tokens or the Places API key are set (check the `.env`: `GOOGLE_*` empty).
+- Production crawls run on the crawl host (`infra/crawler/`, see its README): its own machine and outbound IP, no API secrets. Small local test runs on a developer machine are fine.
+- Not on the API or worker hosts, so a Google block never reaches Casvitta's Google Ads or Places accounts.
 - The kit's Chrome uses a throwaway profile (`gmskit-chrome-*` in the temp folder): it is never signed into a Google account. Don't change that.
 - Proxies only from `SCRAPER_PROXIES` in the crawl host's secrets, passed with `--proxy`; never in the kit's own config.
 
