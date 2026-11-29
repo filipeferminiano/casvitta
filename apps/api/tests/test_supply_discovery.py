@@ -320,3 +320,102 @@ async def test_frontiers_and_platform_ranking(session: AsyncSession, tmp_path: P
     # Probed 40 days ago: due again; probed today: skipped.
     again = await frontier.probe_list(session, SETTINGS)
     assert [r["domain"] for r in again] == ["pequena.com.br"]
+
+
+# ------------------------------------------------------------------ BO35 staff API
+
+from collections.abc import AsyncIterator  # noqa: E402
+
+from httpx import AsyncClient  # noqa: E402
+
+from app.domains.accounts.models import AuditLog  # noqa: E402
+from app.domains.staff.models import StaffRole  # noqa: E402
+from app.integrations.registry import Integrations  # noqa: E402
+from tests.staff_helpers import make_client, signed_in_as, staff_settings  # noqa: E402
+from tests.test_supply_targets import MODULES  # noqa: E402
+
+BASE = "/v1/staff/supply"
+
+
+@pytest.fixture
+async def api(make_session, integrations: Integrations) -> AsyncIterator[AsyncClient]:  # type: ignore[no-untyped-def]
+    async with make_client(
+        make_session, integrations, staff_settings(backoffice_modules=MODULES)
+    ) as client:
+        yield client
+
+
+async def test_bo35_sources_runs_budget_and_switch(
+    api: AsyncClient, integrations: Integrations, session: AsyncSession, tmp_path: Path
+) -> None:
+    places = await make_places(session)
+    cedro = await _agency(session, "Imobiliária Cedro", creci="12345")
+    session.add_all(_observation(places.domingos, cedro, f"C{i}") for i in range(3))
+    await session.commit()
+    box = FilesystemCrawlInbox(tmp_path)
+    probe = [
+        {
+            "domain": "imobcedro.com.br",
+            "prospect_id": str(cedro.id),
+            "status": "ok",
+            "platform": "builder-a.com",
+            "signals": {"generator": None, "asset_hosts": {"builder-a.com": 4}},
+            "has_json_ld": True,
+            "sitemap_urls": ["https://imobcedro.com.br/sitemap.xml"],
+        },
+        {"domain": "fechada.com.br", "status": "robots_disallowed"},
+    ]
+    write_run(tmp_path, probe, source="agency_site_probe")
+    await inbox.import_ready(session, box, IMPORTERS, SETTINGS)
+
+    await signed_in_as(api, integrations, session, StaffRole.OPERATIONS)
+    page = (await api.get(f"{BASE}/sources")).json()
+    by_domain = {s["domain"]: s for s in page["items"]}
+    cedro_row = by_domain["imobcedro.com.br"]
+    assert cedro_row["agency_name"] == "Imobiliária Cedro"
+    assert (cedro_row["platform"], cedro_row["has_json_ld"], cedro_row["sitemaps"]) == (
+        "builder-a.com",
+        True,
+        1,
+    )
+    assert cedro_row["portal_listings"] == 3
+    assert page["statuses"]["robots"] == 1 and page["statuses"]["all"] == 2
+    assert {"platform": "builder-a.com", "sources": 1} in page["platforms"]
+    only_robots = (await api.get(f"{BASE}/sources", params={"status": "robots"})).json()
+    assert [s["domain"] for s in only_robots["items"]] == ["fechada.com.br"]
+    found = (await api.get(f"{BASE}/sources", params={"q": "cedro"})).json()
+    assert [s["domain"] for s in found["items"]] == ["imobcedro.com.br"]
+
+    detail = (await api.get(f"{BASE}/sources/{cedro_row['id']}")).json()
+    assert detail["portal_streets"] == [
+        {
+            "street_name": "Rua Domingos de Morais",
+            "neighborhood_name": "Vila Mariana",
+            "listings": 3,
+        }
+    ]
+    assert detail["signals"]["asset_hosts"] == {"builder-a.com": 4}
+
+    runs = (await api.get(f"{BASE}/runs")).json()
+    assert runs[0]["source"] == "agency_site_probe" and runs[0]["status"] == "ok"
+    assert runs[0]["pages_fetched"] == 2
+    budget = (await api.get(f"{BASE}/budget")).json()
+    assert budget["daily_cap"] == SETTINGS.crawl_pages_per_day
+    assert budget["recheck_reserved"] == int(SETTINGS.crawl_pages_per_day * 0.4)
+
+    # Kill switch: Admin only, with a reason, audited.
+    denied = await api.patch(
+        f"{BASE}/sources/{cedro_row['id']}", json={"enabled": False, "reason": "pedido"}
+    )
+    assert denied.status_code == 403
+    await signed_in_as(api, integrations, session, StaffRole.ADMIN)
+    off = await api.patch(
+        f"{BASE}/sources/{cedro_row['id']}",
+        json={"enabled": False, "reason": "imobiliária pediu para não coletar"},
+    )
+    assert off.json() == {"id": cedro_row["id"], "enabled": False}
+    after = (await api.get(f"{BASE}/sources", params={"status": "off"})).json()
+    assert after["items"][0]["disabled_reason"] == "imobiliária pediu para não coletar"
+    actions = set(await session.scalars(select(AuditLog.action)))
+    assert "supply.source_switched" in actions
+    assert (await api.get(f"{BASE}/platforms")).status_code == 200

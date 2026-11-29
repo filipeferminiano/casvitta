@@ -41,6 +41,7 @@ class Permission(StrEnum):
     # Indexed supply (BO32-BO39), matrix in docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md §10.
     SUPPLY_VIEW = "supply.view"  # Ruas-alvo, fila, fontes e execuções
     SUPPLY_MANAGE = "supply.manage"  # Adicionar e pausar ruas-alvo, importar o CSV
+    SUPPLY_ADMIN = "supply.admin"  # Ligar e desligar fontes e portais (kill switches)
 
 
 P = Permission

@@ -64,6 +64,7 @@ EXPECTED: dict[Permission, set[StaffRole]] = {
     # Indexed supply (docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md §10): finance sees counts only.
     Permission.SUPPLY_VIEW: {ADM, COM, OPS, RO},
     Permission.SUPPLY_MANAGE: {ADM, COM, OPS},
+    Permission.SUPPLY_ADMIN: {ADM},
 }
 
 # One probe route per permission: exercises the real dependency, role by role.

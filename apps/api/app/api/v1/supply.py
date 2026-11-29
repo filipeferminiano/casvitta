@@ -19,7 +19,7 @@ from app.core.time import today_local
 from app.domains.staff import audit
 from app.domains.staff.audit import Actor
 from app.domains.staff.permissions import Permission
-from app.domains.supply import demand, targets
+from app.domains.supply import demand, sources, targets
 from app.domains.supply.models import TargetStatus
 
 
@@ -30,6 +30,7 @@ def _module_on(settings: SettingsDep) -> None:
 
 View = Annotated[Actor, Depends(require_permission(Permission.SUPPLY_VIEW))]
 Manage = Annotated[Actor, Depends(require_permission(Permission.SUPPLY_MANAGE))]
+SupplyAdmin = Annotated[Actor, Depends(require_permission(Permission.SUPPLY_ADMIN))]
 
 router = APIRouter(prefix="/staff/supply", tags=["supply"], dependencies=[Depends(_module_on)])
 
@@ -169,3 +170,65 @@ async def import_demand_csv(  # noqa: PLR0917
         period_end=result.period_end,
         period_days=result.period_days,
     )
+
+
+# ------------------------------------------------------------------ BO35 · Fontes e execuções
+
+
+@router.get("/sources", response_model=sources.SourcePage, operation_id="listSupplySources")
+async def list_sources(  # noqa: PLR0917
+    actor: View,
+    session: SessionDep,
+    settings: SettingsDep,
+    q: Annotated[str | None, Query(max_length=120)] = None,
+    platform: Annotated[str | None, Query(max_length=60)] = None,
+    status: Annotated[str | None, Query(max_length=12)] = None,
+    limit: Annotated[int, Query(ge=1, le=500)] = 100,
+    offset: Annotated[int, Query(ge=0)] = 0,
+) -> sources.SourcePage:
+    return await sources.list_sources(
+        session, settings, q=q, platform=platform, status=status, limit=limit, offset=offset
+    )
+
+
+@router.get(
+    "/sources/{source_id}", response_model=sources.SourceDetail, operation_id="getSupplySource"
+)
+async def get_source(
+    source_id: uuid.UUID, actor: View, session: SessionDep, settings: SettingsDep
+) -> sources.SourceDetail:
+    return await sources.get_source(session, settings, source_id)
+
+
+class SourceRef(BaseModel):
+    id: uuid.UUID
+    enabled: bool
+
+
+@router.patch("/sources/{source_id}", response_model=SourceRef, operation_id="switchSupplySource")
+async def switch_source(
+    source_id: uuid.UUID, data: sources.SourceSwitchIn, actor: SupplyAdmin, session: SessionDep
+) -> SourceRef:
+    source = await sources.switch_source(session, actor, source_id, data)
+    return SourceRef(id=source.id, enabled=source.enabled)
+
+
+@router.get("/runs", response_model=list[sources.RunOut], operation_id="listSupplyRuns")
+async def list_runs(
+    actor: View, session: SessionDep, limit: Annotated[int, Query(ge=1, le=200)] = 50
+) -> list[sources.RunOut]:
+    return await sources.list_runs(session, limit)
+
+
+@router.get("/budget", response_model=sources.BudgetOut, operation_id="getSupplyBudget")
+async def get_budget(actor: View, session: SessionDep, settings: SettingsDep) -> sources.BudgetOut:
+    return await sources.budget(session, settings)
+
+
+@router.get(
+    "/platforms", response_model=list[sources.PlatformRankOut], operation_id="listSupplyPlatforms"
+)
+async def list_platforms(
+    actor: View, session: SessionDep, settings: SettingsDep
+) -> list[sources.PlatformRankOut]:
+    return await sources.platforms(session, settings)

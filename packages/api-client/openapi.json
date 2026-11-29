@@ -6805,6 +6805,422 @@
         }
       }
     },
+    "/v1/staff/supply/sources": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "List Sources",
+        "operationId": "listSupplySources",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 60
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Platform"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 12
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/sources/{source_id}": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Get Source",
+        "operationId": "getSupplySource",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Switch Source",
+        "operationId": "switchSupplySource",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceSwitchIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRef"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/runs": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "List Runs",
+        "operationId": "listSupplyRuns",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunOut"
+                  },
+                  "title": "Response Listsupplyruns"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/budget": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "Get Budget",
+        "operationId": "getSupplyBudget",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BudgetOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/supply/platforms": {
+      "get": {
+        "tags": [
+          "supply"
+        ],
+        "summary": "List Platforms",
+        "operationId": "listSupplyPlatforms",
+        "parameters": [
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlatformRankOut"
+                  },
+                  "title": "Response Listsupplyplatforms"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/properties": {
       "get": {
         "tags": [
@@ -12271,6 +12687,39 @@
         "type": "object",
         "title": "BrokerProfileUpdate",
         "description": "Signup steps and Configurações. Changing the CRECI sends it back to staff review."
+      },
+      "BudgetOut": {
+        "properties": {
+          "pages_today": {
+            "type": "integer",
+            "title": "Pages Today"
+          },
+          "daily_cap": {
+            "type": "integer",
+            "title": "Daily Cap"
+          },
+          "recheck_share": {
+            "type": "number",
+            "title": "Recheck Share"
+          },
+          "recheck_reserved": {
+            "type": "integer",
+            "title": "Recheck Reserved"
+          },
+          "per_host_cap": {
+            "type": "integer",
+            "title": "Per Host Cap"
+          }
+        },
+        "type": "object",
+        "required": [
+          "pages_today",
+          "daily_cap",
+          "recheck_share",
+          "recheck_reserved",
+          "per_host_cap"
+        ],
+        "title": "BudgetOut"
       },
       "BuildingPage": {
         "properties": {
@@ -19124,7 +19573,8 @@
           "prospecting.export",
           "mcp.connect",
           "supply.view",
-          "supply.manage"
+          "supply.manage",
+          "supply.admin"
         ],
         "title": "Permission"
       },
@@ -19337,6 +19787,62 @@
         ],
         "title": "PlanUsageOut"
       },
+      "PlatformCount": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "sources": {
+            "type": "integer",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "sources"
+        ],
+        "title": "PlatformCount"
+      },
+      "PlatformRankOut": {
+        "properties": {
+          "platform": {
+            "type": "string",
+            "title": "Platform"
+          },
+          "agencies": {
+            "type": "integer",
+            "title": "Agencies"
+          },
+          "est_listings": {
+            "type": "integer",
+            "title": "Est Listings"
+          },
+          "share": {
+            "type": "number",
+            "title": "Share"
+          },
+          "cumulative": {
+            "type": "number",
+            "title": "Cumulative"
+          },
+          "build_parser": {
+            "type": "boolean",
+            "title": "Build Parser"
+          }
+        },
+        "type": "object",
+        "required": [
+          "platform",
+          "agencies",
+          "est_listings",
+          "share",
+          "cumulative",
+          "build_parser"
+        ],
+        "title": "PlatformRankOut"
+      },
       "PortalOut": {
         "properties": {
           "url": {
@@ -19349,6 +19855,29 @@
           "url"
         ],
         "title": "PortalOut"
+      },
+      "PortalStreet": {
+        "properties": {
+          "street_name": {
+            "type": "string",
+            "title": "Street Name"
+          },
+          "neighborhood_name": {
+            "type": "string",
+            "title": "Neighborhood Name"
+          },
+          "listings": {
+            "type": "integer",
+            "title": "Listings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "street_name",
+          "neighborhood_name",
+          "listings"
+        ],
+        "title": "PortalStreet"
       },
       "PortfolioSize": {
         "type": "string",
@@ -22759,6 +23288,16 @@
         ],
         "title": "ReviewIn"
       },
+      "RobotsStatus": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "allowed",
+          "disallowed",
+          "blocked"
+        ],
+        "title": "RobotsStatus"
+      },
       "Role": {
         "type": "string",
         "enum": [
@@ -22768,6 +23307,135 @@
           "assistant"
         ],
         "title": "Role"
+      },
+      "RunOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ScrapeRunKind"
+          },
+          "operator": {
+            "type": "string",
+            "title": "Operator"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "pages_fetched": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages Fetched"
+          },
+          "pages_skipped_robots": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pages Skipped Robots"
+          },
+          "stopped_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stopped Reason"
+          },
+          "rows_read": {
+            "type": "integer",
+            "title": "Rows Read"
+          },
+          "rows_created": {
+            "type": "integer",
+            "title": "Rows Created"
+          },
+          "rows_review": {
+            "type": "integer",
+            "title": "Rows Review"
+          },
+          "outcomes": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Outcomes"
+          },
+          "scope": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Scope"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "kind",
+          "operator",
+          "status",
+          "error",
+          "started_at",
+          "finished_at",
+          "pages_fetched",
+          "pages_skipped_robots",
+          "stopped_reason",
+          "rows_read",
+          "rows_created",
+          "rows_review",
+          "outcomes",
+          "scope"
+        ],
+        "title": "RunOut"
       },
       "SaleEventOut": {
         "properties": {
@@ -23109,6 +23777,15 @@
           "reason"
         ],
         "title": "ScrapeMatchOut"
+      },
+      "ScrapeRunKind": {
+        "type": "string",
+        "enum": [
+          "prospecting",
+          "supply",
+          "discovery"
+        ],
+        "title": "ScrapeRunKind"
       },
       "ScrapeRunOut": {
         "properties": {
@@ -23751,6 +24428,165 @@
         ],
         "title": "SnapshotOut"
       },
+      "SourceDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "agency_prospect_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Prospect Id"
+          },
+          "agency_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Name"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "robots_status": {
+            "$ref": "#/components/schemas/RobotsStatus"
+          },
+          "health": {
+            "$ref": "#/components/schemas/SourceHealth"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "disabled_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disabled Reason"
+          },
+          "has_json_ld": {
+            "type": "boolean",
+            "title": "Has Json Ld"
+          },
+          "sitemaps": {
+            "type": "integer",
+            "title": "Sitemaps"
+          },
+          "portal_listings": {
+            "type": "integer",
+            "title": "Portal Listings"
+          },
+          "indexed_listings": {
+            "type": "integer",
+            "title": "Indexed Listings"
+          },
+          "last_probe_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Probe At"
+          },
+          "last_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run At"
+          },
+          "signals": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Signals"
+          },
+          "sitemap_urls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sitemap Urls"
+          },
+          "portal_streets": {
+            "items": {
+              "$ref": "#/components/schemas/PortalStreet"
+            },
+            "type": "array",
+            "title": "Portal Streets"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "agency_prospect_id",
+          "agency_name",
+          "platform",
+          "robots_status",
+          "health",
+          "enabled",
+          "disabled_reason",
+          "has_json_ld",
+          "sitemaps",
+          "portal_listings",
+          "indexed_listings",
+          "last_probe_at",
+          "last_run_at",
+          "signals",
+          "sitemap_urls",
+          "portal_streets"
+        ],
+        "title": "SourceDetail"
+      },
+      "SourceHealth": {
+        "type": "string",
+        "enum": [
+          "unknown",
+          "ok",
+          "degraded",
+          "failing"
+        ],
+        "title": "SourceHealth"
+      },
       "SourceInfo": {
         "properties": {
           "refreshed_at": {
@@ -23803,6 +24639,209 @@
         ],
         "title": "SourceInfo",
         "description": "'Fonte: Prefeitura de São Paulo — guias de ITBI · Atualizado em dd/MM/yyyy'."
+      },
+      "SourceOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "domain": {
+            "type": "string",
+            "title": "Domain"
+          },
+          "agency_prospect_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Prospect Id"
+          },
+          "agency_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agency Name"
+          },
+          "platform": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Platform"
+          },
+          "robots_status": {
+            "$ref": "#/components/schemas/RobotsStatus"
+          },
+          "health": {
+            "$ref": "#/components/schemas/SourceHealth"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "disabled_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Disabled Reason"
+          },
+          "has_json_ld": {
+            "type": "boolean",
+            "title": "Has Json Ld"
+          },
+          "sitemaps": {
+            "type": "integer",
+            "title": "Sitemaps"
+          },
+          "portal_listings": {
+            "type": "integer",
+            "title": "Portal Listings"
+          },
+          "indexed_listings": {
+            "type": "integer",
+            "title": "Indexed Listings"
+          },
+          "last_probe_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Probe At"
+          },
+          "last_run_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Run At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "domain",
+          "agency_prospect_id",
+          "agency_name",
+          "platform",
+          "robots_status",
+          "health",
+          "enabled",
+          "disabled_reason",
+          "has_json_ld",
+          "sitemaps",
+          "portal_listings",
+          "indexed_listings",
+          "last_probe_at",
+          "last_run_at"
+        ],
+        "title": "SourceOut"
+      },
+      "SourcePage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "platforms": {
+            "items": {
+              "$ref": "#/components/schemas/PlatformCount"
+            },
+            "type": "array",
+            "title": "Platforms"
+          },
+          "statuses": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Statuses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "platforms",
+          "statuses"
+        ],
+        "title": "SourcePage"
+      },
+      "SourceRef": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "enabled"
+        ],
+        "title": "SourceRef"
+      },
+      "SourceSwitchIn": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "reason"
+        ],
+        "title": "SourceSwitchIn"
       },
       "StaffBankListing": {
         "properties": {
