@@ -16,7 +16,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
@@ -342,7 +342,13 @@ async def list_targets(
         )
     total = await session.scalar(select(func.count()).select_from(query.subquery())) or 0
     rows = await session.execute(
-        query.order_by(SupplyTarget.priority.desc(), SupplyTarget.id).limit(limit).offset(offset)
+        query.order_by(
+            case((SupplyTarget.status == TargetStatus.PAUSED, 1), else_=0),
+            SupplyTarget.priority.desc(),
+            SupplyTarget.id,
+        )
+        .limit(limit)
+        .offset(offset)
     )
     items = [
         TargetOut(

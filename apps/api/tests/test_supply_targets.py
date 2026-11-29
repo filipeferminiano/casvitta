@@ -448,6 +448,7 @@ async def test_staff_add_pause_and_import_with_audit(
     assert sale["status"] == "active" and sale["gap"] is True
     assert by_street[("avenida-ibirapuera", "sale")]["status"] == "paused"
     assert page["items"][0]["street_slug"] == "rua-domingos-de-morais"  # highest priority first
+    assert page["items"][-1]["status"] == "paused"  # paused last, whatever their priority
 
     actions = set(await session.scalars(select(AuditLog.action).where(AuditLog.entity.like("s%"))))
     assert {
