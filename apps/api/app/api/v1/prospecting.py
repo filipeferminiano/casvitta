@@ -16,7 +16,16 @@ from pydantic import BaseModel, ValidationError
 from app.api.v1.staff_deps import SessionDep, SettingsDep, require_permission
 from app.core.crypto import FieldCipher
 from app.core.errors import AppError
-from app.domains.prospecting import contacts, enrichment, importer, profile, queue, scorer, work
+from app.domains.prospecting import (
+    contacts,
+    enrichment,
+    importer,
+    profile,
+    queue,
+    scorer,
+    scrape_import,
+    work,
+)
 from app.domains.prospecting.importer import (
     DecisionsIn,
     DuplicateOut,
@@ -352,3 +361,44 @@ async def review_enrichment(
 async def rescore_prospect(prospect_id: uuid.UUID, actor: Admin, session: SessionDep) -> None:
     await scorer.rescore_one(session, actor, prospect_id)
     await session.commit()
+
+
+# ------------------------------------------------------------------ crawls (BO21, CLAUDE.md §8.5)
+
+
+@router.get(
+    "/scrape-runs",
+    response_model=list[scrape_import.ScrapeRunOut],
+    operation_id="listProspectScrapeRuns",
+)
+async def list_scrape_runs(actor: View, session: SessionDep) -> list[scrape_import.ScrapeRunOut]:
+    return await scrape_import.list_runs(session)
+
+
+@router.get(
+    "/scrape-matches",
+    response_model=list[scrape_import.ScrapeMatchOut],
+    operation_id="listProspectScrapeMatches",
+)
+async def list_scrape_matches(
+    actor: View,
+    session: SessionDep,
+    cipher: CipherDep,
+    run_id: Annotated[uuid.UUID | None, Query()] = None,
+) -> list[scrape_import.ScrapeMatchOut]:
+    return await scrape_import.pending_matches(session, cipher, run_id)
+
+
+@router.post(
+    "/scrape-matches/{match_id}/decision",
+    status_code=204,
+    operation_id="decideProspectScrapeMatch",
+)
+async def decide_scrape_match(
+    match_id: uuid.UUID,
+    payload: scrape_import.ScrapeDecisionIn,
+    actor: ReviewMatches,
+    session: SessionDep,
+    cipher: CipherDep,
+) -> None:
+    await scrape_import.resolve_match(session, cipher, match_id, payload.decision, actor)

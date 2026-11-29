@@ -14,6 +14,8 @@ import {
   House,
   Landmark,
   LayoutGrid,
+  MapPinned,
+  Plug,
   Receipt,
   Search,
   Settings,
@@ -47,6 +49,8 @@ export const BO_PATHS = {
   prospectingQueue: '/prospeccao',
   prospectingImport: '/prospeccao/importacao',
   travelHosts: '/anfitrioes',
+  supplyTargets: '/oferta/ruas',
+  supplySources: '/oferta/fontes',
 } as const;
 
 export type BoModule = keyof typeof BO_PATHS;
@@ -64,6 +68,8 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   prospectingQueue: Search,
   prospectingImport: Upload,
   travelHosts: BedDouble,
+  supplyTargets: MapPinned,
+  supplySources: Plug,
 };
 
 const SEGMENT: Record<string, BoModule> = {
@@ -89,9 +95,13 @@ export function StaffShell({ children }: { children: ReactNode }) {
       ? subsegment === 'importacao'
         ? 'prospectingImport'
         : 'prospectingQueue'
-      : segment
-        ? (SEGMENT[segment] ?? 'overview')
-        : 'overview';
+      : segment === 'oferta'
+        ? subsegment === 'fontes'
+          ? 'supplySources'
+          : 'supplyTargets'
+        : segment
+          ? (SEGMENT[segment] ?? 'overview')
+          : 'overview';
   const me = useStaffMe().data;
   const overview = useOverview().data;
   const travel = Boolean(me?.modules.includes('travel') && can(me, 'travel.hosts.view'));
@@ -121,6 +131,16 @@ export function StaffShell({ children }: { children: ReactNode }) {
       label: t('groups.operation'),
       items: [item('creci'), item('captures'), item('moderation'), item('bankListings')],
     },
+    // Oferta shows only the screens already built (Fila, Fontes e Analytics come with SUP-3+).
+    ...(me?.modules.includes('supply') && can(me, 'supply.view')
+      ? [
+          {
+            key: 'supply',
+            label: t('groups.supply'),
+            items: [item('supplyTargets'), item('supplySources')],
+          },
+        ]
+      : []),
     ...(me?.modules.includes('prospecting') && can(me, 'prospecting.view')
       ? [
           {

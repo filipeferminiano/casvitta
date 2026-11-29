@@ -68,8 +68,12 @@ from app.domains.prospecting.models import (
     ProspectSuppression,
     ProspectTask,
     ScoreRun,
+    ScrapeMatch,
+    ScrapeRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
+from app.domains.supply.discovery.models import PortalStockObservation
+from app.domains.supply.models import SeoPageDemand, SupplySource, SupplyTarget
 from app.domains.travel.models import (
     BookingRequest,
     Destination,
@@ -142,6 +146,7 @@ __all__ = [
     "Person",
     "PipelineStage",
     "PlanChangeRequest",
+    "PortalStockObservation",
     "Property",
     "PropertyAlert",
     "PropertyAlertConsent",
@@ -158,12 +163,17 @@ __all__ = [
     "ProspectTask",
     "ProspectingSetting",
     "ScoreRun",
+    "ScrapeMatch",
+    "ScrapeRun",
+    "SeoPageDemand",
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",
     "Stay",
     "StayCalendarBlock",
     "StayRatePeriod",
+    "SupplySource",
+    "SupplyTarget",
     "Task",
     "User",
     "Workspace",

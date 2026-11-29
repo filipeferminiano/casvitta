@@ -121,6 +121,52 @@ class Settings(BaseSettings):
     # Reading companies' own websites for the CRECI number they publish (never the portals, never
     # CRECI-SP's search). Off by default: the sandbox serves a fixture.
     prospect_web_fetch_enabled: bool = False
+    # Crawled data (CLAUDE.md §8.5): raw files wait in scrape_dir until import, at most
+    # scrape_retention_days; each source imports at most its daily cap of rows.
+    scrape_dir: str = "../../data/scrapes"
+    scrape_retention_days: int = 7
+    scrape_maps_daily_cap: int = 5_000
+    scrape_legal_basis: str = (
+        "Prospecção B2B por legítimo interesse: dados públicos de empresas no Google Maps; "
+        "opt-out em toda mensagem"
+    )
+    # Indexed supply (CLAUDE.md §8.3-8.5, docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md). The crawl
+    # host writes runs (JSONL + images + manifest.json) to the crawl inbox; the API imports them.
+    # "filesystem" reads crawl_inbox_dir (dev, tests and local crawls); a bucket adapter follows.
+    crawl_inbox_backend: Literal["filesystem"] = "filesystem"
+    crawl_inbox_dir: str = "../../data/scrapes/crawl-inbox"
+    # Work lists for the crawl host (frontier files); the crawler reads, never the database.
+    crawl_outbox_dir: str = "../../data/scrapes/crawl-outbox"
+    discovery_window_days: int = 60  # portal observations that count as current stock
+    supply_legal_basis: str = (
+        "Anúncios publicados pela própria imobiliária no seu site; decisão do titular de 29/11/2026"
+    )
+    # Any street with demand is a target (owner, 29/11/2026: > 0 impressions in 28 days).
+    target_min_impressions_28d: int = Field(default=1, ge=1)
+    target_listings_per_street: int = 12
+    supply_publish_scope: Literal["target_streets", "all"] = "target_streets"
+    publish_min_quality: int = Field(default=70, ge=0, le=100)
+    review_min_quality: int = Field(default=50, ge=0, le=100)
+    agency_trust_approvals: int = 10
+    listing_recheck_hours: int = 72
+    crawl_pages_per_day: int = 5_000
+    crawl_pages_per_host_per_day: int = 300
+    recheck_capacity_share: float = Field(default=0.4, ge=0.0, le=1.0)
+    unmonetized_lead_ttl_days: int = 30
+    unpaid_leads_window_days: int = 60
+    unpaid_leads_proposal_threshold: int = 5
+    lead_resale_to_other_agencies_enabled: bool = False
+    exploration_impressions: int = 200
+    # Search Console demand (SUP-1). Off = the fictitious fixture. Page totals are kept 16 months
+    # (backfill on the first run); query-level rows only seo_query_demand_retention_days.
+    gsc_enabled: bool = False
+    gsc_property: str = "sc-domain:casvitta.com.br"
+    gsc_backfill_months: int = Field(default=16, ge=1, le=16)
+    gsc_lag_days: int = Field(default=3, ge=1)  # newest complete ("final") day = today - lag
+    seo_query_demand_retention_days: int = 90
+    supply_demand_csv_max_bytes: int = 5_000_000
+    gsc_service_account_json: SecretStr | None = None
+    street_view_api_key: SecretStr | None = None
     # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
     prospect_score_retry_hour: int = 12
     # Owner requests go back to the queue when the broker does not accept within this time.

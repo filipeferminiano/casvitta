@@ -1,0 +1,12 @@
+{
+  "_note": "Fictitious daily Search Console demand for dev and tests. One entry per page and day.",
+  "origin": "https://casvitta.com.br",
+  "pages": [
+    {"path": "/imoveis/venda/sao-paulo/vila-mariana/rua-domingos-de-morais", "impressions": 40, "clicks": 2, "position": 6.2, "queries": [["apartamento rua domingos de morais", 25, 1]]},
+    {"path": "/rua/sao-paulo/vila-mariana/rua-domingos-de-morais", "impressions": 12, "clicks": 1, "position": 9.0, "queries": []},
+    {"path": "/imoveis/aluguel/sao-paulo/vila-mariana/rua-domingos-de-morais", "impressions": 5, "clicks": 0, "position": 18.5, "queries": []},
+    {"path": "/imoveis/venda/sao-paulo/moema/avenida-ibirapuera", "impressions": 3, "clicks": 0, "position": 32.0, "queries": []},
+    {"path": "/imoveis/venda/sao-paulo/vila-mariana", "impressions": 60, "clicks": 3, "position": 11.0, "queries": []},
+    {"path": "/preco-m2/sao-paulo/vila-mariana", "impressions": 20, "clicks": 1, "position": 7.5, "queries": []}
+  ]
+}

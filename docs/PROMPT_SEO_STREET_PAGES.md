@@ -53,9 +53,10 @@ Every residential street segment gets a page. Each page decides its own robots a
 - Gate status is recomputed after every ingestion and listing change; a page that drops below the gate becomes noindex (never deleted, so links don't break).
 - Rollout control: `STREET_INDEX_WAVES=1` (only wave 1 neighborhoods from SEO-1 seed) and `STREET_INDEX_MAX_NEW_PER_WEEK=500`. New indexable pages go into the sitemap in that order: (a) before (b) before (c), most sales first. Record `indexable_since` so we can compare cohorts in Search Console.
 
-## 6. Listings on public pages (CLAUDE.md §4.1 and §4.2 apply)
-- Only listings from our `listings` table with channel marketplace, status live, an owner authorization that covers that transaction and is not expired, and a broker with validated CRECI. Each card shows the CRECI.
-- Crawled or third-party listings are never shown, counted or summarized on a public page, not even as "X anúncios em outros sites". The crawl is an internal sales tool only.
+## 6. Listings on public pages (CLAUDE.md §4.1 and §8.5 apply)
+- Client listings: our `listings` table with channel marketplace, status live, and a broker with validated CRECI. Each card shows the CRECI.
+- Indexed listings: only those that meet every CLAUDE.md §8.5 gate, read through `domains/supply/public.py`. Each card names the agency and its CRECI-J.
+- Only client listings and indexed listings that meet CLAUDE.md §8.5 are shown or counted. Portal and Google content is never shown, counted or summarized.
 - Until listings exist, the listing section shows an empty state with the alert form, not placeholders or fake cards. Demo data (`is_demo`) never appears on these pages.
 
 ## 7. Pages (apps/web, (marketplace) route group, SSR + ISR on data refresh)
@@ -78,7 +79,7 @@ Copy in pt-BR from the message catalog; template sentences filled with numbers; 
 - IPTU reader: header assertions, encoding, decimal parsing, taxpayer name/CPF/CNPJ columns dropped before persistence (fixture), idempotent re-ingest.
 - Street identity: two "Rua São José" in different neighborhoods stay separate; one long street in two neighborhoods → two segments + one parent; SQL join and its rate report.
 - Aggregates: stock counts, kind mix, building grouping by condo code, turnover only above both thresholds, 36-month sales window.
-- Gates: each of a/b/c alone makes the hub indexable; none → noindex and absent from sitemap; sale/rental pages need ≥ 3 listings of their transaction; expired authorization or missing CRECI removes a listing and can flip a page to noindex; demo listings never counted; crawled listings never reachable from public code (no import path from the crawl module to the web API used by these pages); weekly rollout cap respected.
+- Gates: each of a/b/c alone makes the hub indexable; none → noindex and absent from sitemap; sale/rental pages need ≥ 3 listings of their transaction; missing CRECI (or CRECI-J for indexed listings) removes a listing and can flip a page to noindex; demo listings never counted; public code reads `indexed_listings` only through `supply.public`, and portal data has no path to a public response; weekly rollout cap respected.
 - Frontend: stories for every state (no sales, sales below threshold, no listings, listings); titles differ by page type; noindex pages absent from sitemaps.
 - Playwright: neighborhood → street hub → rental page (empty state) → submit rent alert → row exists with consent; with seeded authorized listings the rental page shows cards with CRECI and becomes indexable.
 

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "run_id": "6f1c1a52-0f6e-4d55-9a37-1b5a0f0d2c11",
+  "kind": "supply",
+  "source": "agency_site",
+  "tool": "casvitta_crawl",
+  "tool_version": "0.1.0",
+  "operator": "claude_code",
+  "scope": { "domains": ["imobiliaria-ficticia.example"] },
+  "parameters": {},
+  "started_at": "2026-11-29T15:00:00+00:00",
+  "finished_at": "2026-11-29T15:05:00+00:00",
+  "stopped_reason": null,
+  "pages_fetched": 2,
+  "pages_skipped_robots": 0,
+  "files": [
+    {
+      "path": "records-0001.jsonl",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "bytes": 120,
+      "kind": "records",
+      "records": 1
+    }
+  ]
+}

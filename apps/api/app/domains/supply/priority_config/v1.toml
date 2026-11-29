@@ -1,0 +1,18 @@
+# Supply priority weights, version 1 (docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md §3).
+# A new version is a new file; targets record which version scored them.
+version = 1
+
+[position_weight]
+# [highest average position in the band, weight]; positions past the last band get `beyond`.
+bands = [[3.0, 0.7], [10.0, 1.0], [20.0, 0.8], [40.0, 0.4]]
+beyond = 0.1
+no_data = 1.0  # manual targets without Search Console data
+
+[gap]
+floor = 0.1  # full streets still get refreshes
+
+[crawlability]
+platform_parser = 1.0
+json_ld = 0.8
+llm_only = 0.5
+blocked = 0.0

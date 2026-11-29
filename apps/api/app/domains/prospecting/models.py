@@ -435,7 +435,7 @@ class EnrichmentRecord(UUIDPrimaryKey, Base):
     __table_args__ = (Index("ix_enrichment_prospect_field", "prospect_id", "field"),)
 
     prospect_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("prospects.id", ondelete="CASCADE"))
-    source: Mapped[str] = mapped_column(String(40))  # receita, places, manual, creci_manual
+    source: Mapped[str] = mapped_column(String(40))  # receita, places, manual, google_maps…
     source_label: Mapped[str | None] = mapped_column(String(80))  # "ZAP (manual)"
     field: Mapped[str] = mapped_column(String(40))
     value: Mapped[Any] = mapped_column(JSONB())
@@ -451,6 +451,100 @@ class EnrichmentRecord(UUIDPrimaryKey, Base):
     created_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("staff_users.id", ondelete="SET NULL")
     )
+    scrape_run_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("scrape_runs.id", ondelete="SET NULL"), index=True
+    )
+
+
+class ScrapeRunStatus(StrEnum):
+    RUNNING = "running"
+    OK = "ok"
+    DEGRADED = "degraded"  # fill rates fell: nothing imported (CLAUDE.md §8.5)
+    FAILED = "failed"
+
+
+class ScrapeRunKind(StrEnum):
+    PROSPECTING = "prospecting"  # businesses for the prospect base (Maps kit, websites, CRECI)
+    SUPPLY = "supply"  # agency-website listings for indexed supply
+    DISCOVERY = "discovery"  # portal stock counts: who has listings on which street
+
+
+class ScrapeRun(UUIDPrimaryKey, Base):
+    """One crawl run and its import (CLAUDE.md §8.4): what ran, by whom, and what it changed."""
+
+    __tablename__ = "scrape_runs"
+    __table_args__ = (Index("ix_scrape_runs_source_started", "source", "started_at"),)
+
+    source: Mapped[str] = mapped_column(String(40))  # google_maps, agency_site, portal_<name>
+    kind: Mapped[ScrapeRunKind] = mapped_column(
+        str_enum(ScrapeRunKind, 16), default=ScrapeRunKind.PROSPECTING
+    )
+    # What the run covered (target streets, agency domains); free shape per source.
+    scope: Mapped[dict[str, Any]] = mapped_column(JSONB(), default=dict)
+    # sha256 of the crawl-inbox manifest: a run arriving twice is imported once.
+    manifest_sha256: Mapped[str | None] = mapped_column(String(64), unique=True)
+    tool: Mapped[str] = mapped_column(String(80))
+    tool_version: Mapped[str | None] = mapped_column(String(80))  # tag and commit
+    query: Mapped[str | None] = mapped_column(String(500))
+    area: Mapped[str | None] = mapped_column(String(200))
+    parameters: Mapped[dict[str, Any]] = mapped_column(JSONB(), default=dict)
+    operator: Mapped[str] = mapped_column(String(80))  # staff id or "claude_code"
+    kit_job_id: Mapped[str | None] = mapped_column(String(64))
+    file_name: Mapped[str | None] = mapped_column(String(200))
+    file_sha256: Mapped[str | None] = mapped_column(String(64))
+    legal_basis: Mapped[str] = mapped_column(String(500))
+    status: Mapped[ScrapeRunStatus] = mapped_column(
+        str_enum(ScrapeRunStatus, 16), default=ScrapeRunStatus.RUNNING
+    )
+    error: Mapped[str | None] = mapped_column(String(300))
+    rows_read: Mapped[int] = mapped_column(Integer, default=0)
+    rows_created: Mapped[int] = mapped_column(Integer, default=0)
+    rows_matched: Mapped[int] = mapped_column(Integer, default=0)
+    rows_review: Mapped[int] = mapped_column(Integer, default=0)
+    rows_skipped: Mapped[int] = mapped_column(Integer, default=0)
+    outcomes: Mapped[dict[str, int]] = mapped_column(JSONB(), default=dict)
+    fill_rates: Mapped[dict[str, float]] = mapped_column(JSONB(), default=dict)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    file_deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ScrapeMatchDecision(StrEnum):
+    SAME = "same"  # "É este": the facts go to the candidate
+    DIFFERENT = "different"  # "Não é": a new prospect
+    IGNORE = "ignore"  # drop the row
+
+
+class ScrapeMatch(UUIDPrimaryKey, Base):
+    """A crawled row that looks like an existing prospect but not surely: staff decide.
+
+    `place_ciphertext` holds the row (it has a phone) encrypted, and is emptied on decision.
+    """
+
+    __tablename__ = "scrape_matches"
+    __table_args__ = (UniqueConstraint("run_id", "line", name="uq_scrape_match_line"),)
+
+    run_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("scrape_runs.id", ondelete="CASCADE"), index=True
+    )
+    line: Mapped[int] = mapped_column(Integer)
+    name: Mapped[str] = mapped_column(String(200))
+    neighborhood: Mapped[str | None] = mapped_column(String(120))
+    place_ciphertext: Mapped[bytes] = mapped_column(LargeBinary)
+    candidate_prospect_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("prospects.id", ondelete="CASCADE"), index=True
+    )
+    confidence: Mapped[float] = mapped_column(Float)
+    reason: Mapped[str] = mapped_column(String(24))  # name_neighborhood
+    decision: Mapped[ScrapeMatchDecision | None] = mapped_column(str_enum(ScrapeMatchDecision, 16))
+    decided_by_staff_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("staff_users.id", ondelete="SET NULL")
+    )
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    prospect_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("prospects.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class ScoreRunStatus(StrEnum):

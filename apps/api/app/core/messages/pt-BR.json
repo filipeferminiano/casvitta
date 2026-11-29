@@ -189,5 +189,11 @@
   "travel.request_not_open": "Este pedido já foi respondido.",
   "travel.request_conflict": "As datas foram ocupadas em outro calendário. O pedido ficou como conflito e nada foi confirmado.",
   "travel.request_not_accepted": "Aceite o pedido antes de registrar o sinal. Se as 24 h passaram, as datas foram liberadas.",
-  "travel.check_not_required": "Essa verificação não se aplica a este tipo de anfitrião."
+  "travel.check_not_required": "Essa verificação não se aplica a este tipo de anfitrião.",
+  "prospecting.scrape_match_decided": "Esta linha da varredura já foi decidida. Atualize a página.",
+  "prospecting.scrape_match_no_candidate": "Esta linha não tem uma ficha para juntar. Escolha Criar nova ou Ignorar.",
+  "supply_demand_csv_invalid": "Não reconhecemos o arquivo. Exporte \"Páginas\" no Search Console (Desempenho › Páginas › Exportar › CSV) e envie o arquivo sem alterar as colunas.",
+  "supply_demand_csv_empty": "O arquivo não tem nenhuma página. Confira o período escolhido no Search Console e exporte de novo.",
+  "supply_demand_csv_too_large": "O arquivo passa de 5 MB. Exporte um período menor.",
+  "supply_target_page_unknown": "Não encontramos uma rua nesse endereço. Use o link de uma página de rua da Casvitta, como casvitta.com.br/rua/sao-paulo/vila-mariana/rua-domingos-de-morais."
 }

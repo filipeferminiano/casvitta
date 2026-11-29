@@ -6,7 +6,7 @@ Mockups covered: `docs/mockups/travel/00`–`11` (all boards except `12-english-
 
 ## 0. Decisions needed before TR-A
 
-1. **Branch base (decided 28/11/2026).** `feat/travel` starts from `release/caixa` (what runs in production) in its own worktree, so the uncommitted scrape work on `research/caixa-data` stays untouched. Travel migrations are numbered from `0040` and descend from `0031`; the scrape branch's `0032` also descends from `0031`, so whichever merges second adds an Alembic merge revision.
+1. **Branch base (decided 28/11/2026).** `feat/travel` starts from `release/caixa` (what runs in production) in its own worktree, so the uncommitted scrape work on `research/caixa-data` stays untouched. Travel migrations are numbered from `0040`. `feat/supply` (crawler and supply work, migrations `0032`–`0035`) was merged into `feat/travel` on 29/11/2026, and `0040` now descends from `0035`.
 2. **No payments in this milestone (owner, 28/11/2026).** Revenue is affiliate commissions only. Protected booking (TR-F checkout, Minha viagem, payouts, problems, reviews, server-side `purchase`/`refund`) and host featured packages (AF6) are **deferred**. No escrow port, no payment partner. The payment-partner research stays in `docs/research/travel-sources.md` for later.
 3. **Thresholds** (config, §5 below) — accept or change.
 

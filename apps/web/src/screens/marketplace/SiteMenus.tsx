@@ -5,7 +5,7 @@ import { ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { NavLink, NavMenu } from '@/lib/site-nav';
 
@@ -117,16 +117,35 @@ const clickOnly = {
 };
 
 /**
- * Desktop header menus: open on click and keyboard (Radix NavigationMenu), Esc closes, one open
- * at a time. The panel drops under the whole header (the header is the positioning context).
+ * Desktop header menus: open on click and keyboard (Radix NavigationMenu), Esc or a click outside
+ * closes, one open at a time. The panel drops under the whole header (the header is the
+ * positioning context). The full-width band around the card is click-through, so a click beside
+ * the card reaches the page and closes the menu.
  */
 export function DesktopMenus({ menus }: { menus: NavMenu[] }) {
   const t = useTranslations('marketplace.menus');
+  const [value, setValue] = useState('');
+  const rootRef = useRef<HTMLElement>(null);
+
+  // Backstop for Radix's own outside dismissal: capture phase, so page elements that stop
+  // pointerdown propagation still close the menu.
+  useEffect(() => {
+    if (!value) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setValue('');
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, [value]);
+
   return (
     <NavigationMenu.Root
+      ref={rootRef}
       aria-label={t('label')}
       className="static hidden lg:block"
       delayDuration={150}
+      value={value}
+      onValueChange={setValue}
     >
       <NavigationMenu.List className="flex gap-1">
         {menus.map((menu) =>
@@ -153,7 +172,7 @@ export function DesktopMenus({ menus }: { menus: NavMenu[] }) {
               </NavigationMenu.Trigger>
               <NavigationMenu.Content {...clickOnly}>
                 <div className="mx-auto max-w-7xl px-4 md:px-8 xl:px-20">
-                  <div className="mt-2 flex max-w-4xl flex-col gap-4 rounded-card border border-line bg-panel px-7 py-6 shadow-[0_8px_24px_rgba(15,30,61,.08)]">
+                  <div className="pointer-events-auto mt-2 flex max-w-4xl flex-col gap-4 rounded-card border border-line bg-panel px-7 py-6 shadow-[0_8px_24px_rgba(15,30,61,.08)]">
                     <div
                       className="grid gap-8"
                       style={{
@@ -176,7 +195,7 @@ export function DesktopMenus({ menus }: { menus: NavMenu[] }) {
         )}
       </NavigationMenu.List>
       {/* Outside the List (which Radix wraps in a relative box): drops under the whole header. */}
-      <div className="absolute inset-x-0 top-full z-40">
+      <div className="pointer-events-none absolute inset-x-0 top-full z-40">
         <NavigationMenu.Viewport />
       </div>
     </NavigationMenu.Root>

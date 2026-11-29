@@ -284,6 +284,37 @@
         "prices": "Preços e limites dos planos"
       },
       "new": "Novo"
+    },
+    "robot": {
+      "meta": {
+        "title": "CasvittaBot, o robô da Casvitta",
+        "description": "O que o CasvittaBot coleta, com que frequência visita os sites e como bloquear ou pedir a remoção dos seus anúncios."
+      },
+      "title": "CasvittaBot, o robô da Casvitta",
+      "lead": "Se você viu CasvittaBot nos registros do seu site, foi a Casvitta. Aqui está o que ele faz e como controlar o acesso.",
+      "whatTitle": "O que ele coleta",
+      "what": {
+        "listings": "Anúncios de imóveis publicados no site da própria imobiliária: tipo, preço, condomínio, IPTU, área, quartos, vagas, bairro, rua e fotos.",
+        "businesses": "Nome e contatos comerciais de empresas do mercado imobiliário, nas páginas de contato e de quem somos."
+      },
+      "notTitle": "O que ele não coleta",
+      "not": {
+        "login": "Nada que exija login, senha ou cadastro.",
+        "people": "Dados de compradores, proprietários ou inquilinos."
+      },
+      "showTitle": "O que mostramos ao público",
+      "show": "Nas páginas de rua da Casvitta, um anúncio indexado mostra os dados do imóvel, o nome e o CRECI-J da imobiliária, as fotos com o crédito \"Fotos: nome da imobiliária\" e a data da coleta. Não mostramos o texto do anúncio, o número do imóvel nem os contatos da imobiliária ou de corretores.",
+      "howTitle": "Como ele visita os sites",
+      "how": {
+        "pace": "Uma página por vez em cada site, com pelo menos 1 segundo entre os acessos, e um limite diário de páginas por site.",
+        "robots": "Segue o robots.txt dos sites das imobiliárias.",
+        "backoff": "Para quando o site pede para esperar (erro 429 ou 503) e não insiste quando é bloqueado."
+      },
+      "blockTitle": "Como bloquear",
+      "block": "Inclua estas linhas no robots.txt do seu site. O robô deixa de visitar o site na próxima leitura do arquivo.",
+      "removeTitle": "Como pedir a remoção dos seus anúncios",
+      "removeEmail": "Envie um e-mail para <email>{address}</email> com o endereço do seu site. Retiramos todos os anúncios da sua imobiliária em até 24 horas, e eles não voltam.",
+      "removeSoon": "O formulário de remoção chega em breve nesta página. Até lá, bloquear o robô pelo robots.txt impede novas coletas."
     }
   },
   "landing": {

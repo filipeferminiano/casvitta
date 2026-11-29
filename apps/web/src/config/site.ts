@@ -26,6 +26,8 @@ export const COMPANY = {
   whatsappE164: env(process.env.NEXT_PUBLIC_COMPANY_WHATSAPP, '+5511927408912'),
   /** Casvitta's own CRECI-J. Placeholder until registered. */
   creci: env(process.env.NEXT_PUBLIC_COMPANY_CRECI, '[NÚMERO]'),
+  /** Inbox for crawler removal requests (/robo); empty hides the e-mail line. */
+  robotContactEmail: env(process.env.NEXT_PUBLIC_ROBOT_CONTACT_EMAIL, ''),
 } as const;
 
 /**

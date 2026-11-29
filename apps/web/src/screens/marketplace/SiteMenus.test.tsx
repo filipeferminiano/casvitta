@@ -53,6 +53,22 @@ describe('site menus', () => {
     expect(buy).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('closes the open desktop menu on a click outside it', async () => {
+    const user = userEvent.setup();
+    wrap(
+      <>
+        <DesktopMenus menus={buildMenus(HOODS)} />
+        <p>Fora do menu</p>
+      </>,
+    );
+    const buy = screen.getByRole('button', { name: 'Comprar' });
+    await user.click(buy);
+    expect(buy).toHaveAttribute('aria-expanded', 'true');
+    await user.click(screen.getByText('Fora do menu'));
+    expect(buy).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('link', { name: 'Apartamentos à venda' })).not.toBeInTheDocument();
+  });
+
   it('names the tools menu "Ferramentas" and links the site map', async () => {
     const user = userEvent.setup();
     wrap(<DesktopMenus menus={buildMenus(HOODS)} />);

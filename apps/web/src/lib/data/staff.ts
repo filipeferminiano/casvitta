@@ -73,6 +73,9 @@ export const PERMISSIONS: Permission[] = [
   'mcp.connect',
   'travel.hosts.view',
   'travel.hosts.verify',
+  'supply.view',
+  'supply.manage',
+  'supply.admin',
 ];
 
 /** Read-only permissions: Leitura holds only these (see READ_ONLY_PERMISSIONS in the API). */
@@ -81,6 +84,7 @@ const READ_ONLY_PERMISSIONS: Permission[] = [
   'prospecting.funnel',
   'mcp.connect',
   'travel.hosts.view',
+  'supply.view',
 ];
 
 export function writesAnything(permissions: readonly Permission[]): boolean {
@@ -106,6 +110,8 @@ export const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'mcp.connect',
     'travel.hosts.view',
     'travel.hosts.verify',
+    'supply.view',
+    'supply.manage',
   ],
   commercial: [
     'captures.handle',
@@ -121,6 +127,8 @@ export const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'prospecting.review_matches',
     'mcp.connect',
     'travel.hosts.view',
+    'supply.view',
+    'supply.manage',
   ],
   finance: [
     'contacts.reveal',
@@ -130,7 +138,13 @@ export const ROLE_PERMISSIONS: Record<StaffRole, Permission[]> = {
     'prospecting.funnel',
     'mcp.connect',
   ],
-  read_only: ['prospecting.view', 'prospecting.funnel', 'mcp.connect', 'travel.hosts.view'],
+  read_only: [
+    'prospecting.view',
+    'prospecting.funnel',
+    'mcp.connect',
+    'travel.hosts.view',
+    'supply.view',
+  ],
 };
 
 const ROOT = 'staff';

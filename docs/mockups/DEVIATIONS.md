@@ -2,19 +2,19 @@
 
 The mockups are the visual target; CLAUDE.md and DESIGN_SYSTEM.md win on conflicts. Decided:
 
-| Mockup | Implementation | Why |
-|---|---|---|
-| "Ads Studio" as a label (nav, cards, titles, "Ativar Ads Studio") | "Anúncios" everywhere in the UI and in URLs (`/anuncios/...`) | "Ads Studio" is an internal name only |
-| Budget presets R$ 15 / 25 / 40 | Suggestions R$ 20 / 30 (recomendado) / 50 plus a free amount, minimum R$ 20/day; max spend follows (R$ 30 × 14 dias = R$ 420) | Minimum daily budget is R$ 20, chosen freely by the client |
-| Times as `14:03` | `14h03` (and `14h` on the hour) | Time format rule, chat included |
-| Dashboard at `/app`, store at `/app/loja`, landing at `/landing/...` | Dashboard at `/inicio`, store at `/modulos` on `app.` host; landing pages on `{slug}.` subdomains | Routes already established in Milestone 0 |
-| Chat bubbles: lead dark on the right, AI/broker white on the left | Lead white on the left (radius 4/10/10/10); outgoing (AI or broker) `ink-900` on the right (radius 10/4/10/10) | DESIGN_SYSTEM §6 ChatThread |
-| "Sugestão" badge on AI suggestions (lead detail) | "Feito por IA" badge | Every AI-generated text carries "Feito por IA" (CLAUDE.md §4.3) |
-| Buyer chat: first AI message has no self-introduction (25) | "Sou o assistente virtual da Ana Ribeiro" in the first message | CLAUDE.md §4.3 |
-| "Assistente com IA" badge on the Q&A box (13) | "Feito por IA" | CLAUDE.md §4.3 |
-| "Ads Studio" in "O que vem no plano" (54) and the signup steps (55) | "Anúncios" | "Ads Studio" is an internal name only |
-| Featured listings include the Perdizes apartment (51, 53) | Perdizes (Rua Cardoso de Almeida) is left out of the marketplace | It has no owner authorization; nothing is published without one (CLAUDE.md §4.2) |
-| Investor example card without a broker (58) | Card shows the broker name and CRECI | Every published listing shows the responsible broker's CRECI (CLAUDE.md §4.1) |
+| Mockup                                                               | Implementation                                                                                                                | Why                                                                              |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| "Ads Studio" as a label (nav, cards, titles, "Ativar Ads Studio")    | "Anúncios" everywhere in the UI and in URLs (`/anuncios/...`)                                                                 | "Ads Studio" is an internal name only                                            |
+| Budget presets R$ 15 / 25 / 40                                       | Suggestions R$ 20 / 30 (recomendado) / 50 plus a free amount, minimum R$ 20/day; max spend follows (R$ 30 × 14 dias = R$ 420) | Minimum daily budget is R$ 20, chosen freely by the client                       |
+| Times as `14:03`                                                     | `14h03` (and `14h` on the hour)                                                                                               | Time format rule, chat included                                                  |
+| Dashboard at `/app`, store at `/app/loja`, landing at `/landing/...` | Dashboard at `/inicio`, store at `/modulos` on `app.` host; landing pages on `{slug}.` subdomains                             | Routes already established in Milestone 0                                        |
+| Chat bubbles: lead dark on the right, AI/broker white on the left    | Lead white on the left (radius 4/10/10/10); outgoing (AI or broker) `ink-900` on the right (radius 10/4/10/10)                | DESIGN_SYSTEM §6 ChatThread                                                      |
+| "Sugestão" badge on AI suggestions (lead detail)                     | "Feito por IA" badge                                                                                                          | Every AI-generated text carries "Feito por IA" (CLAUDE.md §4.3)                  |
+| Buyer chat: first AI message has no self-introduction (25)           | "Sou o assistente virtual da Ana Ribeiro" in the first message                                                                | CLAUDE.md §4.3                                                                   |
+| "Assistente com IA" badge on the Q&A box (13)                        | "Feito por IA"                                                                                                                | CLAUDE.md §4.3                                                                   |
+| "Ads Studio" in "O que vem no plano" (54) and the signup steps (55)  | "Anúncios"                                                                                                                    | "Ads Studio" is an internal name only                                            |
+| Featured listings include the Perdizes apartment (51, 53)            | Perdizes (Rua Cardoso de Almeida) is left out of the marketplace                                                              | It has no owner authorization; nothing is published without one (CLAUDE.md §4.2) |
+| Investor example card without a broker (58)                          | Card shows the broker name and CRECI                                                                                          | Every published listing shows the responsible broker's CRECI (CLAUDE.md §4.1)    |
 
 ## Known differences from Milestone 0.5 (mock data)
 
@@ -73,7 +73,6 @@ Every public page type is reachable from the home within a fixed number of click
 - **Home (51, 52).** A "Preços e ferramentas" link row under the financing simulator; not in the mockups.
 - **Property page (13).** The breadcrumb is a real trail ("Comprar › São Paulo › Vila Mariana › Apartamento"): the neighborhood opens its listings page when one is published (else the search filtered by it), and rentals start with "Alugar".
 - **Audience pages (landing-pages/01–03).** A visible "Início › page" breadcrumb above the hero; the owners form also links to "Quanto vale meu imóvel?".
-
 
 ## CRM, plan catalog and Destaques (Nov 2026)
 
@@ -214,3 +213,16 @@ Owner decision (28/11/2026): no payments in this milestone. Revenue is partner c
 - **TB3 · iCal export:** the link is `casvitta.com.br/ical/{token}.ics` with an opaque token, not `cv-u124.ics`: a stay code is guessable. Only our own dates go out (Casvitta requests and host blocks), never the dates imported from other platforms. "Stays" (a channel manager) is not offered.
 - **VG11 · dashboard:** "Reserva protegida", "Repasses" and "Avaliações" are not shown (payments deferred). Diária média comes from requests with a deposit registered; ocupação covers the next 30 days of published stays.
 - **Host verification queue (no mockup):** Viagens › Anfitriões (`/anfitrioes` on the backoffice host) follows BO2: tabs Em análise, Verificados, Recusados, Todos (with counts and the nav badge); the queue lists only hosts who sent their verification, oldest first; the detail panel shows WhatsApp, CNPJ with what the Receita open data says (or that the loaded base does not cover it), Cadastur and validity, CRECI from the broker profile, each required check with Aprovar/Recusar (a refusal needs a reason the host sees), the documents, the stays and the history. Documents open in a new tab through the API and every opening is audited; there is no public URL for them. Brokers are verified in the CRECI queue. Permissions: `travel.hosts.view` (Admin, Operações, Comercial, Leitura) and `travel.hosts.verify` (Admin, Operações). The group shows with the `travel` backoffice module.
+## Indexed supply (BO32–BO39, M1–M4, A1/A3/A4)
+
+Build prompt `docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md` and design brief `docs/prompts/PROMPT_DESIGN_SUPPLY.md`. Where the mockups differ, the docs win:
+
+- **BO32 · threshold** is `TARGET_MIN_IMPRESSIONS_28D`, 1 by default since 29/11/2026 (owner: any street with impressions), not the mockups' 300.
+- **BO32 · Lacuna** is only "≥ the threshold in 28 days and < 3 client listings" (brief §3.6). The mockup also marks manual streets without demand (Rua Apinajés, 0 impressions) and its footnote says "(ou adicionada pela equipe)"; in code a manual street shows Lacuna only when it also has the demand.
+- **BO32 · order:** paused streets go to the end, then highest priority first, as the mockup's footnote says (the API sorts that way).
+- **BO32 · "Páginas que somaram"** lists our real routes (`/imoveis/{venda|aluguel}/…/{rua}`, `/rua/…`, `/preco-m2/…`); the mockup's `/rua/…/venda/apartamento` style paths don't exist.
+- **Demonstrativo badge** shows only on demo records (rule 7), not on every screen as in the exports.
+- **BO35 · extra columns** asked by the owner (29/11): imobiliária links to its prospect 360, plus dados estruturados (JSON-LD), sitemaps, anúncios nos portais (internal count) and anúncios coletados (SUP-3); a detail panel shows how the platform was detected, the sitemaps and the portal stock per target street. A "Plataformas dos sites" panel shows the ranking and the 70 % parser cut.
+- **BO35 · source switch** is a "Desligar"/"Ligar" button that opens the reason dialog (the reason is required), not an inline toggle.
+- **BO35 · portal switches** are read-only here: they are environment variables on the crawl host (`SCRAPER_PORTAL_<NAME>_ENABLED`), which holds no database credentials. Until a portal has a parser it shows "Sem parser ainda".
+- **BO35 · budget panel** shows pages used today, the re-check reserve and the per-site cap; "Rechecagens feitas hoje" and "Fila" arrive with the re-check frontier (SUP-3).

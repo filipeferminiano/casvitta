@@ -1,12 +1,11 @@
 """travel destinations, regions, events and peak dates
 
-Platform-level reference tables for Casvitta Viagens. Numbered from 0040 on purpose: branch
-research/caixa-data holds an unmerged 0032 (scrape runs), and both descend from 0031. Whichever
-merges second adds an Alembic merge revision. Reference rows come from
+Platform-level reference tables for Casvitta Viagens. Numbered from 0040 (room for the supply
+migrations 0032–0035, which come first since feat/supply was merged). Reference rows come from
 `python -m app.domains.travel.reference` (idempotent), not from this migration.
 
 Revision ID: 0040
-Revises: 0031
+Revises: 0035
 Create Date: 2026-11-28 21:49:24.098823+00:00
 """
 
@@ -17,7 +16,7 @@ from alembic import op
 from sqlalchemy.dialects import postgresql
 
 revision: str = "0040"
-down_revision: str | None = "0031"
+down_revision: str | None = "0035"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

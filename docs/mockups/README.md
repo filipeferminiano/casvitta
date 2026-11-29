@@ -119,3 +119,10 @@ See `docs/mockups/crm/README.md` (CRM, automations, conversational agents, saved
 ## Casvitta Viagens (travel, vacation rentals, partner affiliates)
 
 See `docs/mockups/travel/README.md` (boards 00–12) and the backoffice affiliate screens BO24–BO30 in `docs/mockups/backoffice/README.md`. Build prompt: `docs/prompts/PROMPT_TRAVEL_BUILD.md`; plan and owner decisions: `docs/plans/TRAVEL_PLAN.md`.
+## Broker prospecting CRM (staff)
+
+See `docs/mockups/backoffice/README.md` (BO17–BO22). Handoff to write the build prompt: `docs/prompts/HANDOFF_PROSPECTING_DESIGN.md`.
+
+## Indexed supply (public screens and backoffice)
+
+See `docs/mockups/supply/README.md` (M1–M4, A1, A3, A4) and `docs/mockups/backoffice/README.md` (BO32–BO39). Build prompt: `docs/prompts/PROMPT_SUPPLY_CRAWLER_BUILD.md`; design brief: `docs/prompts/PROMPT_DESIGN_SUPPLY.md`.
