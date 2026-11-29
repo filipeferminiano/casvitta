@@ -3133,6 +3133,261 @@
         }
       }
     },
+    "/v1/staff/travel/hosts": {
+      "get": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Hosts",
+        "operationId": "listStaffTravelHosts",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "in_review",
+                "verified",
+                "rejected",
+                "all"
+              ],
+              "type": "string",
+              "default": "in_review",
+              "title": "Tab"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostQueue"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/travel/hosts/{host_id}": {
+      "get": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Host",
+        "operationId": "getStaffTravelHost",
+        "parameters": [
+          {
+            "name": "host_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Host Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffHostDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/travel/hosts/{host_id}/documents/{document_id}": {
+      "get": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Document",
+        "operationId": "openStaffTravelHostDocument",
+        "parameters": [
+          {
+            "name": "host_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Host Id"
+            }
+          },
+          {
+            "name": "document_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Document Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/staff/travel/hosts/{host_id}/checks": {
+      "post": {
+        "tags": [
+          "staff"
+        ],
+        "summary": "Decide",
+        "operationId": "decideStaffTravelHostCheck",
+        "parameters": [
+          {
+            "name": "host_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Host Id"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckDecisionIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StaffHostDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/public/property-alerts": {
       "post": {
         "tags": [
@@ -13910,6 +14165,39 @@
         ],
         "title": "Channel"
       },
+      "CheckDecisionIn": {
+        "properties": {
+          "check": {
+            "$ref": "#/components/schemas/HostCheck"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "valid",
+              "invalid"
+            ],
+            "title": "Status"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "check",
+          "status"
+        ],
+        "title": "CheckDecisionIn"
+      },
       "CheckResult": {
         "properties": {
           "key": {
@@ -14052,6 +14340,86 @@
           "neighborhoods"
         ],
         "title": "CityIndexPage"
+      },
+      "CnpjLookup": {
+        "properties": {
+          "found": {
+            "type": "boolean",
+            "title": "Found"
+          },
+          "legal_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legal Name"
+          },
+          "trade_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trade Name"
+          },
+          "registration_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registration Status"
+          },
+          "cnae": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnae"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uf"
+          }
+        },
+        "type": "object",
+        "required": [
+          "found"
+        ],
+        "title": "CnpjLookup",
+        "description": "What the Receita open data says (loaded by app.jobs.receita_cnpj; may not cover the city)."
       },
       "CollectionIn": {
         "properties": {
@@ -17267,6 +17635,113 @@
           "source_kind"
         ],
         "title": "HostPrivateOut"
+      },
+      "HostQueue": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/HostQueueItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "counts"
+        ],
+        "title": "HostQueue"
+      },
+      "HostQueueItem": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "verified_host",
+              "inn_cadastur",
+              "owner",
+              "manager",
+              "partner"
+            ],
+            "title": "Source Kind"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "waiting_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiting Hours"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CheckStatus"
+            },
+            "type": "object",
+            "title": "Checks"
+          },
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "kind",
+          "source_kind",
+          "submitted_at",
+          "waiting_hours",
+          "verified",
+          "checks",
+          "stays_count",
+          "is_demo"
+        ],
+        "title": "HostQueueItem"
       },
       "HostRequestOut": {
         "properties": {
@@ -26360,6 +26835,48 @@
         "title": "SourceInfo",
         "description": "'Fonte: Prefeitura de São Paulo — guias de ITBI · Atualizado em dd/MM/yyyy'."
       },
+      "StaffAuditEntry": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "actor": {
+            "type": "string",
+            "title": "Actor"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "actor",
+          "reason",
+          "details",
+          "occurred_at"
+        ],
+        "title": "StaffAuditEntry"
+      },
       "StaffBankListing": {
         "properties": {
           "id": {
@@ -26759,6 +27276,279 @@
           "email"
         ],
         "title": "StaffEmailLinkIn"
+      },
+      "StaffHostDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HostKind"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "verified_host",
+              "inn_cadastur",
+              "owner",
+              "manager",
+              "partner"
+            ],
+            "title": "Source Kind"
+          },
+          "submitted_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Submitted At"
+          },
+          "waiting_hours": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waiting Hours"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "checks": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CheckStatus"
+            },
+            "type": "object",
+            "title": "Checks"
+          },
+          "stays_count": {
+            "type": "integer",
+            "title": "Stays Count"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
+          },
+          "whatsapp_e164": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Whatsapp E164"
+          },
+          "cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cnpj"
+          },
+          "cnpj_lookup": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CnpjLookup"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cadastur_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Number"
+          },
+          "cadastur_expires_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cadastur Expires On"
+          },
+          "creci": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creci"
+          },
+          "creci_verified_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Creci Verified At"
+          },
+          "required": {
+            "items": {
+              "$ref": "#/components/schemas/HostCheck"
+            },
+            "type": "array",
+            "title": "Required"
+          },
+          "review_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Reason"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/StaffHostDocument"
+            },
+            "type": "array",
+            "title": "Documents"
+          },
+          "stays": {
+            "items": {
+              "$ref": "#/components/schemas/StaffHostStay"
+            },
+            "type": "array",
+            "title": "Stays"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/StaffAuditEntry"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "display_name",
+          "kind",
+          "source_kind",
+          "submitted_at",
+          "waiting_hours",
+          "verified",
+          "checks",
+          "stays_count",
+          "is_demo",
+          "whatsapp_e164",
+          "cnpj",
+          "cnpj_lookup",
+          "cadastur_number",
+          "cadastur_expires_on",
+          "creci",
+          "creci_verified_at",
+          "required",
+          "review_reason",
+          "documents",
+          "stays",
+          "history"
+        ],
+        "title": "StaffHostDetail"
+      },
+      "StaffHostDocument": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/HostDocumentKind"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Uploaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "uploaded_at"
+        ],
+        "title": "StaffHostDocument"
+      },
+      "StaffHostStay": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "$ref": "#/components/schemas/StayStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "status"
+        ],
+        "title": "StaffHostStay"
       },
       "StaffInviteIn": {
         "properties": {

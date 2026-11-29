@@ -1028,6 +1028,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/staff/travel/hosts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hosts */
+        get: operations["listStaffTravelHosts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/travel/hosts/{host_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Host */
+        get: operations["getStaffTravelHost"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/travel/hosts/{host_id}/documents/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Document */
+        get: operations["openStaffTravelHostDocument"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/travel/hosts/{host_id}/checks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide */
+        post: operations["decideStaffTravelHostCheck"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/property-alerts": {
         parameters: {
             query?: never;
@@ -4313,6 +4381,17 @@ export interface components {
          * @enum {string}
          */
         Channel: "marketplace" | "bio_page" | "landing" | "meta" | "google";
+        /** CheckDecisionIn */
+        CheckDecisionIn: {
+            check: components["schemas"]["HostCheck"];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "valid" | "invalid";
+            /** Reason */
+            reason?: string | null;
+        };
         /** CheckResult */
         CheckResult: {
             /**
@@ -4359,6 +4438,26 @@ export interface components {
             neighborhoods_with_price: number;
             /** Neighborhoods */
             neighborhoods: components["schemas"]["NeighborhoodRow"][];
+        };
+        /**
+         * CnpjLookup
+         * @description What the Receita open data says (loaded by app.jobs.receita_cnpj; may not cover the city).
+         */
+        CnpjLookup: {
+            /** Found */
+            found: boolean;
+            /** Legal Name */
+            legal_name?: string | null;
+            /** Trade Name */
+            trade_name?: string | null;
+            /** Registration Status */
+            registration_status?: string | null;
+            /** Cnae */
+            cnae?: string | null;
+            /** City */
+            city?: string | null;
+            /** Uf */
+            uf?: string | null;
         };
         /** CollectionIn */
         CollectionIn: {
@@ -5383,6 +5482,45 @@ export interface components {
              * @enum {string}
              */
             source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+        };
+        /** HostQueue */
+        HostQueue: {
+            /** Items */
+            items: components["schemas"]["HostQueueItem"][];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+        };
+        /** HostQueueItem */
+        HostQueueItem: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            kind: components["schemas"]["HostKind"];
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+            /** Submitted At */
+            submitted_at: string | null;
+            /** Waiting Hours */
+            waiting_hours: number | null;
+            /** Verified */
+            verified: boolean;
+            /** Checks */
+            checks: {
+                [key: string]: components["schemas"]["CheckStatus"];
+            };
+            /** Stays Count */
+            stays_count: number;
+            /** Is Demo */
+            is_demo: boolean;
         };
         /** HostRequestOut */
         HostRequestOut: {
@@ -8230,6 +8368,24 @@ export interface components {
              */
             is_demo: boolean;
         };
+        /** StaffAuditEntry */
+        StaffAuditEntry: {
+            /** Action */
+            action: string;
+            /** Actor */
+            actor: string;
+            /** Reason */
+            reason: string | null;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+            /**
+             * Occurred At
+             * Format: date-time
+             */
+            occurred_at: string;
+        };
         /** StaffBankListing */
         StaffBankListing: {
             /**
@@ -8350,6 +8506,87 @@ export interface components {
         StaffEmailLinkIn: {
             /** Email */
             email: string;
+        };
+        /** StaffHostDetail */
+        StaffHostDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Display Name */
+            display_name: string;
+            kind: components["schemas"]["HostKind"];
+            /**
+             * Source Kind
+             * @enum {string}
+             */
+            source_kind: "verified_host" | "inn_cadastur" | "owner" | "manager" | "partner";
+            /** Submitted At */
+            submitted_at: string | null;
+            /** Waiting Hours */
+            waiting_hours: number | null;
+            /** Verified */
+            verified: boolean;
+            /** Checks */
+            checks: {
+                [key: string]: components["schemas"]["CheckStatus"];
+            };
+            /** Stays Count */
+            stays_count: number;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Whatsapp E164 */
+            whatsapp_e164: string | null;
+            /** Cnpj */
+            cnpj: string | null;
+            cnpj_lookup: components["schemas"]["CnpjLookup"] | null;
+            /** Cadastur Number */
+            cadastur_number: string | null;
+            /** Cadastur Expires On */
+            cadastur_expires_on: string | null;
+            /** Creci */
+            creci: string | null;
+            /** Creci Verified At */
+            creci_verified_at: string | null;
+            /** Required */
+            required: components["schemas"]["HostCheck"][];
+            /** Review Reason */
+            review_reason: string | null;
+            /** Documents */
+            documents: components["schemas"]["StaffHostDocument"][];
+            /** Stays */
+            stays: components["schemas"]["StaffHostStay"][];
+            /** History */
+            history: components["schemas"]["StaffAuditEntry"][];
+        };
+        /** StaffHostDocument */
+        StaffHostDocument: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["HostDocumentKind"];
+            /** Filename */
+            filename: string;
+            /** Content Type */
+            content_type: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Uploaded At
+             * Format: date-time
+             */
+            uploaded_at: string;
+        };
+        /** StaffHostStay */
+        StaffHostStay: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            status: components["schemas"]["StayStatus"];
         };
         /** StaffInviteIn */
         StaffInviteIn: {
@@ -11107,6 +11344,141 @@ export interface operations {
                 };
                 content: {
                     "text/calendar": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listStaffTravelHosts: {
+        parameters: {
+            query?: {
+                tab?: "in_review" | "verified" | "rejected" | "all";
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HostQueue"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getStaffTravelHost: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                host_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffHostDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    openStaffTravelHostDocument: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                host_id: string;
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decideStaffTravelHostCheck: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                host_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckDecisionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffHostDetail"];
                 };
             };
             /** @description Validation Error */

@@ -188,5 +188,6 @@
   "travel.publish_blocked": "Ainda não dá para publicar. Veja o que falta na lista.",
   "travel.request_not_open": "Este pedido já foi respondido.",
   "travel.request_conflict": "As datas foram ocupadas em outro calendário. O pedido ficou como conflito e nada foi confirmado.",
-  "travel.request_not_accepted": "Aceite o pedido antes de registrar o sinal. Se as 24 h passaram, as datas foram liberadas."
+  "travel.request_not_accepted": "Aceite o pedido antes de registrar o sinal. Se as 24 h passaram, as datas foram liberadas.",
+  "travel.check_not_required": "Essa verificação não se aplica a este tipo de anfitrião."
 }

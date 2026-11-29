@@ -47,6 +47,7 @@ export default defineConfig({
         // Casvitta Viagens with its demo content (travel.spec.ts).
         TRAVEL_PUBLIC: 'true',
         TRAVEL_INCLUDE_DEMO: 'true',
+        BACKOFFICE_MODULES: 'overview,creci,captures,accounts,team,travel',
       },
       reuseExistingServer: !process.env.CI,
       timeout: 120_000,

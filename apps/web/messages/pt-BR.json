@@ -2621,7 +2621,8 @@
         "operation": "Operação",
         "clients": "Clientes",
         "system": "Sistema",
-        "social": "Casvitta Social"
+        "social": "Casvitta Social",
+        "travel": "Viagens"
       },
       "items": {
         "overview": "Visão geral",
@@ -2631,7 +2632,8 @@
         "accounts": "Corretores e imobiliárias",
         "revenue": "Receita e assinaturas",
         "team": "Equipe e auditoria",
-        "pages": "Páginas e domínios"
+        "pages": "Páginas e domínios",
+        "travelHosts": "Anfitriões"
       },
       "countLabel": "{count} na fila",
       "environment": {
@@ -3493,6 +3495,85 @@
       "cancel": "Cancelar",
       "error": "Não conseguimos concluir. Atualize a tela e tente de novo.",
       "privacy": "Os interessados que essa página recebeu são do corretor. A equipe não abre esses dados sem pedido de suporte registrado."
+    },
+    "travelHosts": {
+      "title": "Anfitriões",
+      "description": "Verificação de anfitriões de Casvitta Viagens: documentos, CNPJ, Cadastur e CRECI. Só anfitriões verificados aparecem nas buscas e recebem pedidos.",
+      "subject": "os anfitriões",
+      "loading": "Carregando o anfitrião…",
+      "tabs": {
+        "in_review": "Em análise",
+        "verified": "Verificados",
+        "rejected": "Recusados",
+        "all": "Todos"
+      },
+      "columns": {
+        "name": "Anfitrião",
+        "kind": "Tipo",
+        "waiting": "Esperando",
+        "status": "Situação"
+      },
+      "kinds": {
+        "owner": "Proprietário",
+        "inn_hotel": "Pousada ou hotel",
+        "manager": "Gestora",
+        "broker": "Corretor"
+      },
+      "hours": "{hours, plural, one {# hora} other {# horas}}",
+      "verified": "Verificado",
+      "rejected": "Recusado",
+      "inReview": "Em análise",
+      "select": "Abrir {name}",
+      "empty": {
+        "in_review": "Nenhum anfitrião esperando verificação.",
+        "verified": "Nenhum anfitrião verificado ainda.",
+        "rejected": "Nenhuma verificação recusada.",
+        "all": "Nenhum anfitrião cadastrado ainda."
+      },
+      "submitted": "enviado em {date}",
+      "until": "válido até {date}",
+      "creciVerified": "conferido",
+      "fields": {
+        "whatsapp": "WhatsApp",
+        "cnpj": "CNPJ",
+        "cadastur": "Cadastur",
+        "creci": "CRECI"
+      },
+      "receita": "Receita (dados abertos): {name} · situação {status} · {city}.",
+      "receitaMissing": "CNPJ não encontrado na base da Receita carregada (cobre imobiliárias de São Paulo). Confira na consulta pública da Receita antes de aprovar.",
+      "checksTitle": "Verificações",
+      "checks": {
+        "identity": "Documento do responsável",
+        "ownership": "Titularidade do imóvel",
+        "cnpj": "CNPJ",
+        "cadastur": "Cadastur (consulta pública do Ministério do Turismo)"
+      },
+      "statuses": {
+        "pending": "Pendente",
+        "in_review": "Em análise",
+        "valid": "Conferido",
+        "invalid": "Recusado",
+        "not_informed": "Não informado"
+      },
+      "approve": "Aprovar",
+      "refuse": "Recusar",
+      "refuseTitle": "Recusar verificação",
+      "refuseHelp": "O anfitrião vê o motivo no cadastro e pode enviar outro documento.",
+      "reason": "Motivo",
+      "cancel": "Cancelar",
+      "lastReason": "Último motivo: {reason}",
+      "brokerNote": "Corretores usam a verificação de CRECI da fila de CRECI.",
+      "documentsTitle": "Documentos",
+      "open": "Abrir {name}",
+      "noAccess": "Só quem verifica abre documentos",
+      "noDocuments": "Nenhum documento enviado.",
+      "auditNote": "Cada abertura de documento fica registrada na auditoria.",
+      "staysTitle": "Hospedagens",
+      "historyTitle": "Histórico",
+      "actions": {
+        "opened": "abriu o documento ({check})",
+        "decided": "{check}: {status}"
+      }
     }
   },
   "audience": {

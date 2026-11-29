@@ -127,6 +127,8 @@ test('the demo broker host: requests, calendar and the iCal export', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Pedidos de reserva');
   await expect(page.getByText('Conflito: airbnb')).toBeVisible();
 
+  // Other specs add newer requests (they open first): pick Lucas's.
+  await page.getByRole('button', { name: 'Lucas M.' }).click();
   const panel = page.getByRole('region', { name: /Lucas M\. · CV-U124/ });
   await expect(panel.getByText('Datas livres no calendário')).toBeVisible();
   await panel.getByRole('button', { name: 'Aceitar e reservar as datas por 24 h' }).click();
@@ -152,4 +154,61 @@ test('the demo broker host: requests, calendar and the iCal export', async ({ pa
   expect(text).toContain('BEGIN:VCALENDAR');
   expect(text).toContain('DTSTART;VALUE=DATE:20261227');
   expect(text).not.toContain('Lucas');
+});
+
+test('staff verifies the new owner in Viagens › Anfitriões, with a reason and an audit trail', async ({
+  page,
+  request,
+}) => {
+  const STAFF = 'equipe.e2e@casvitta.test';
+  const boot = await request.post(market('/api/v1/staff/bootstrap'), {
+    headers: { 'X-Admin-Token': 'e2e-admin-token' },
+    data: { email: STAFF, name: 'Equipe E2E' },
+  });
+  expect([201, 409]).toContain(boot.status());
+  const admin = (path: string) => `http://admin.localhost:${port}${path}`;
+  await page.goto(admin('/anfitrioes'));
+  await page.getByLabel('E-mail da equipe').fill(STAFF);
+  await page.getByRole('button', { name: 'Enviar link' }).click();
+  await expect(page.getByText('Confira seu e-mail')).toBeVisible();
+  let signIn: string | undefined;
+  for (let i = 0; i < 20 && !signIn; i++) {
+    const mails = (await (
+      await request.get(market(`/api/v1/dev/outbox?to=${encodeURIComponent(STAFF)}`))
+    ).json()) as { text: string }[];
+    signIn = mails.at(-1)?.text.match(/http:\/\/admin\.[^\s]+\/entrar\/confirmar#t=[\w-]+/)?.[0];
+    if (!signIn) await new Promise((r) => setTimeout(r, 250));
+  }
+  await page.goto(signIn!);
+  await expect(
+    page.getByRole('heading', { level: 1, name: /(Bom dia|Boa tarde|Boa noite)/ }),
+  ).toBeVisible();
+  await page.goto(admin('/anfitrioes'));
+  const nav = page.getByRole('navigation');
+  await expect(nav.getByRole('link', { name: /Anfitriões/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Abrir Marina S.' }).click();
+  const panel = page.getByRole('region', { name: 'Marina S.' });
+  await expect(panel.getByRole('link', { name: 'Abrir doc.pdf' }).first()).toBeVisible();
+
+  const identity = panel.getByRole('listitem').filter({ hasText: 'Documento do responsável' });
+  await identity.getByRole('button', { name: 'Aprovar' }).click();
+  await expect(identity.getByText('Conferido')).toBeVisible();
+  const ownership = panel.getByRole('listitem').filter({ hasText: 'Titularidade do imóvel' });
+  await ownership.getByRole('button', { name: 'Recusar' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Recusar verificação' });
+  await expect(dialog.getByRole('button', { name: 'Recusar' })).toBeDisabled(); // reason first
+  await dialog.getByLabel('Motivo').fill('Escritura ilegível');
+  await dialog.getByRole('button', { name: 'Recusar' }).click();
+  // A refused check moves the host to "Recusados", where the reason shows.
+  await page.getByRole('tab', { name: /Recusados/ }).click();
+  await page.getByRole('button', { name: 'Abrir Marina S.' }).click();
+  const refused = page.getByRole('region', { name: 'Marina S.' });
+  await expect(
+    refused
+      .getByRole('listitem')
+      .filter({ hasText: 'Titularidade do imóvel' })
+      .getByText('Recusado'),
+  ).toBeVisible();
+  await expect(refused.getByText('Último motivo: Escritura ilegível')).toBeVisible();
+  await expect(refused.getByText(/“Escritura ilegível”/)).toBeVisible(); // in the history
 });

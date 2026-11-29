@@ -7,6 +7,7 @@ import {
   type BackofficeNavItem,
 } from '@casvitta/ui/backoffice';
 import {
+  BedDouble,
   ClipboardList,
   FileText,
   Globe,
@@ -26,6 +27,7 @@ import { useTranslations } from 'next-intl';
 import { useState, type ReactNode } from 'react';
 
 import { can, signOutStaff, useOverview, useStaffMe } from '@/lib/data/staff';
+import { useStaffTravelHosts } from '@/lib/data/staff-travel';
 
 import { GlobalSearch } from './GlobalSearch';
 
@@ -44,6 +46,7 @@ export const BO_PATHS = {
   team: '/equipe',
   prospectingQueue: '/prospeccao',
   prospectingImport: '/prospeccao/importacao',
+  travelHosts: '/anfitrioes',
 } as const;
 
 export type BoModule = keyof typeof BO_PATHS;
@@ -60,6 +63,7 @@ const ICONS: Record<BoModule, BackofficeNavItem['icon']> = {
   team: Settings,
   prospectingQueue: Search,
   prospectingImport: Upload,
+  travelHosts: BedDouble,
 };
 
 const SEGMENT: Record<string, BoModule> = {
@@ -71,6 +75,7 @@ const SEGMENT: Record<string, BoModule> = {
   contas: 'accounts',
   receita: 'revenue',
   equipe: 'team',
+  anfitrioes: 'travelHosts',
 };
 
 export type QueueCounts = Partial<Record<BoModule, number>>;
@@ -89,8 +94,11 @@ export function StaffShell({ children }: { children: ReactNode }) {
         : 'overview';
   const me = useStaffMe().data;
   const overview = useOverview().data;
+  const travel = Boolean(me?.modules.includes('travel') && can(me, 'travel.hosts.view'));
+  const hostQueue = useStaffTravelHosts('in_review', travel).data;
   const counts: QueueCounts = {
     creci: overview?.tiles.creci_pending,
+    travelHosts: hostQueue?.counts.in_review,
     captures: overview?.queue.find((q) => q.key === 'owner_requests')?.count,
   };
   const [leaving, setLeaving] = useState(false);
@@ -122,6 +130,8 @@ export function StaffShell({ children }: { children: ReactNode }) {
           },
         ]
       : []),
+    // Casvitta Viagens: the host verification queue (affiliate screens arrive with TR-D2).
+    ...(travel ? [{ key: 'travel', label: t('groups.travel'), items: [item('travelHosts')] }] : []),
     { key: 'social', label: t('groups.social'), items: [item('pages')] },
     { key: 'clients', label: t('groups.clients'), items: [item('accounts'), item('revenue')] },
     { key: 'system', label: t('groups.system'), items: [item('team')] },
