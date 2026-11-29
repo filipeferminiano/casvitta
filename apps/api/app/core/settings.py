@@ -121,6 +121,15 @@ class Settings(BaseSettings):
     # Reading companies' own websites for the CRECI number they publish (never the portals, never
     # CRECI-SP's search). Off by default: the sandbox serves a fixture.
     prospect_web_fetch_enabled: bool = False
+    # Crawled data (CLAUDE.md §8.5): raw files wait in scrape_dir until import, at most
+    # scrape_retention_days; each source imports at most its daily cap of rows.
+    scrape_dir: str = "../../data/scrapes"
+    scrape_retention_days: int = 7
+    scrape_maps_daily_cap: int = 5_000
+    scrape_legal_basis: str = (
+        "Prospecção B2B por legítimo interesse: dados públicos de empresas no Google Maps; "
+        "opt-out em toda mensagem"
+    )
     # A failed nightly score run is tried again at this hour (São Paulo) by the second schedule.
     prospect_score_retry_hour: int = 12
     # Owner requests go back to the queue when the broker does not accept within this time.

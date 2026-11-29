@@ -68,6 +68,8 @@ from app.domains.prospecting.models import (
     ProspectSuppression,
     ProspectTask,
     ScoreRun,
+    ScrapeMatch,
+    ScrapeRun,
 )
 from app.domains.staff.models import StaffLoginToken, StaffSession, StaffUser
 
@@ -141,6 +143,8 @@ __all__ = [
     "ProspectTask",
     "ProspectingSetting",
     "ScoreRun",
+    "ScrapeMatch",
+    "ScrapeRun",
     "StaffLoginToken",
     "StaffSession",
     "StaffUser",

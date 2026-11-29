@@ -395,3 +395,47 @@ export async function revealProspectContact(id: string, contactPointId: string, 
     ),
   );
 }
+
+// ------------------------------------------------------------------ crawls (CLAUDE.md §8.5)
+
+export type ScrapeRun = components['schemas']['ScrapeRunOut'];
+export type ScrapeMatch = components['schemas']['ScrapeMatchOut'];
+export type ScrapeMatchDecision = components['schemas']['ScrapeMatchDecision'];
+
+const scrapeKeys = {
+  runs: [ROOT, 'scrape-runs'] as const,
+  matches: [ROOT, 'scrape-matches'] as const,
+};
+
+export function useScrapeRuns() {
+  return useQuery({
+    queryKey: scrapeKeys.runs,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/prospecting/scrape-runs')),
+  });
+}
+
+export function useScrapeMatches() {
+  return useQuery({
+    queryKey: scrapeKeys.matches,
+    queryFn: async () => unwrap(await staffApi.GET('/v1/staff/prospecting/scrape-matches')),
+  });
+}
+
+export function useDecideScrapeMatch() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, decision }: { id: string; decision: ScrapeMatchDecision }) =>
+      unwrap(
+        await staffApi.POST('/v1/staff/prospecting/scrape-matches/{match_id}/decision', {
+          params: { path: { match_id: id } },
+          body: { decision },
+        }),
+      ),
+    onSettled: () =>
+      Promise.all([
+        client.invalidateQueries({ queryKey: scrapeKeys.matches }),
+        client.invalidateQueries({ queryKey: scrapeKeys.runs }),
+        client.invalidateQueries({ queryKey: [ROOT, 'queue'] }),
+      ]),
+  });
+}

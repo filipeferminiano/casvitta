@@ -430,6 +430,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/bank-listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Bank Listings */
+        get: operations["listBankListings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/bank-listings/cities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Cities */
+        get: operations["listBankListingCities"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/public/bank-listings/{source}/{external_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Bank Listing */
+        get: operations["getBankListing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/bank-listings/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff Summary */
+        get: operations["getStaffBankSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/bank-listings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Staff List */
+        get: operations["listStaffBankListings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/property-alerts": {
         parameters: {
             query?: never;
@@ -1613,6 +1698,57 @@ export interface paths {
         put?: never;
         /** Rescore Prospect */
         post: operations["rescoreProspect"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/scrape-runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Scrape Runs */
+        get: operations["listProspectScrapeRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/scrape-matches": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Scrape Matches */
+        get: operations["listProspectScrapeMatches"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/staff/prospecting/scrape-matches/{match_id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Decide Scrape Match */
+        post: operations["decideProspectScrapeMatch"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3109,6 +3245,195 @@ export interface components {
             /** Paused */
             paused: boolean;
         };
+        /** BankCity */
+        BankCity: {
+            /** State */
+            state: string;
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+            /** Estimates Available */
+            estimates_available: boolean;
+        };
+        /** BankListingCard */
+        BankListingCard: {
+            source: components["schemas"]["BankSource"];
+            /** External Id */
+            external_id: string;
+            status: components["schemas"]["BankListingStatus"];
+            modality: components["schemas"]["SaleModality"];
+            property_type: components["schemas"]["BankPropertyType"];
+            /** State */
+            state: string;
+            /** City Name */
+            city_name: string;
+            /** City Slug */
+            city_slug: string;
+            neighborhood: components["schemas"]["BankPlaceRef"] | null;
+            /** Neighborhood Raw */
+            neighborhood_raw: string | null;
+            /** Address */
+            address: string;
+            /** List Price Cents */
+            list_price_cents: number;
+            /** Min Price 1St Cents */
+            min_price_1st_cents: number | null;
+            /** Min Price 2Nd Cents */
+            min_price_2nd_cents: number | null;
+            /** Appraisal Cents */
+            appraisal_cents: number;
+            /** Area M2 */
+            area_m2: string | null;
+            /** Area Land M2 */
+            area_land_m2: string | null;
+            /** Bedrooms */
+            bedrooms: number | null;
+            /** Parking */
+            parking: number | null;
+            /** Financing Accepted */
+            financing_accepted: boolean | null;
+            next_event: components["schemas"]["SaleEventOut"] | null;
+            estimate: components["schemas"]["EstimateOut"] | null;
+            /** Compared Price Cents */
+            compared_price_cents: number | null;
+            /** Price Vs Estimate */
+            price_vs_estimate: ("below_range" | "within_range" | "above_range") | null;
+            /** No Estimate Reason */
+            no_estimate_reason: ("not_covered" | "kind_not_valued" | "no_area" | "few_sales" | "awaiting_detail" | "unmatched") | null;
+            /** Detail Url */
+            detail_url: string;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** BankListingDetail */
+        BankListingDetail: {
+            source: components["schemas"]["BankSource"];
+            /** External Id */
+            external_id: string;
+            status: components["schemas"]["BankListingStatus"];
+            modality: components["schemas"]["SaleModality"];
+            property_type: components["schemas"]["BankPropertyType"];
+            /** State */
+            state: string;
+            /** City Name */
+            city_name: string;
+            /** City Slug */
+            city_slug: string;
+            neighborhood: components["schemas"]["BankPlaceRef"] | null;
+            /** Neighborhood Raw */
+            neighborhood_raw: string | null;
+            /** Address */
+            address: string;
+            /** List Price Cents */
+            list_price_cents: number;
+            /** Min Price 1St Cents */
+            min_price_1st_cents: number | null;
+            /** Min Price 2Nd Cents */
+            min_price_2nd_cents: number | null;
+            /** Appraisal Cents */
+            appraisal_cents: number;
+            /** Area M2 */
+            area_m2: string | null;
+            /** Area Land M2 */
+            area_land_m2: string | null;
+            /** Bedrooms */
+            bedrooms: number | null;
+            /** Parking */
+            parking: number | null;
+            /** Financing Accepted */
+            financing_accepted: boolean | null;
+            next_event: components["schemas"]["SaleEventOut"] | null;
+            estimate: components["schemas"]["EstimateOut"] | null;
+            /** Compared Price Cents */
+            compared_price_cents: number | null;
+            /** Price Vs Estimate */
+            price_vs_estimate: ("below_range" | "within_range" | "above_range") | null;
+            /** No Estimate Reason */
+            no_estimate_reason: ("not_covered" | "kind_not_valued" | "no_area" | "few_sales" | "awaiting_detail" | "unmatched") | null;
+            /** Detail Url */
+            detail_url: string;
+            /** Is Demo */
+            is_demo: boolean;
+            /** Area Total M2 */
+            area_total_m2: string | null;
+            /** Area Private M2 */
+            area_private_m2: string | null;
+            /** Accepts Fgts */
+            accepts_fgts: boolean | null;
+            /** Cash Only */
+            cash_only: boolean | null;
+            /** Occupancy */
+            occupancy?: null;
+            /** Condo Debt Rule */
+            condo_debt_rule: string | null;
+            /** Tax Debt Rule */
+            tax_debt_rule: string | null;
+            /** Events */
+            events: components["schemas"]["SaleEventOut"][];
+            /** Edital Url */
+            edital_url: string | null;
+            /** Photo Count */
+            photo_count: number | null;
+            /**
+             * First Seen On
+             * Format: date
+             */
+            first_seen_on: string;
+            /**
+             * Last Seen On
+             * Format: date
+             */
+            last_seen_on: string;
+            /** Delisted On */
+            delisted_on: string | null;
+            /** History */
+            history: components["schemas"]["HistoryItem"][];
+            market_source: components["schemas"]["MarketSourceOut"] | null;
+        };
+        /**
+         * BankListingEventKind
+         * @enum {string}
+         */
+        BankListingEventKind: "listed" | "price_changed" | "modality_changed" | "delisted" | "relisted";
+        /** BankListingPage */
+        BankListingPage: {
+            /** Items */
+            items: components["schemas"]["BankListingCard"][];
+            /** Total */
+            total: number;
+            /** Modality Counts */
+            modality_counts: components["schemas"]["CountOut"][];
+            /** List Generated On */
+            list_generated_on: string | null;
+            /** Estimates Available */
+            estimates_available: boolean;
+            market_source: components["schemas"]["MarketSourceOut"] | null;
+        };
+        /**
+         * BankListingStatus
+         * @enum {string}
+         */
+        BankListingStatus: "active" | "delisted";
+        /** BankPlaceRef */
+        BankPlaceRef: {
+            /** Slug */
+            slug: string;
+            /** Name */
+            name: string;
+        };
+        /**
+         * BankPropertyType
+         * @enum {string}
+         */
+        BankPropertyType: "apartment" | "house" | "land" | "commercial" | "rural" | "other";
+        /**
+         * BankSource
+         * @enum {string}
+         */
+        BankSource: "caixa";
         /** BlockIn */
         BlockIn: {
             /**
@@ -3817,6 +4142,13 @@ export interface components {
          * @enum {string}
          */
         ConversationChannel: "whatsapp" | "instagram" | "facebook" | "page";
+        /** CountOut */
+        CountOut: {
+            /** Key */
+            key: string;
+            /** Count */
+            count: number;
+        };
         /** CreciApproveIn */
         CreciApproveIn: {
             checklist: components["schemas"]["CreciChecklist"];
@@ -4113,6 +4445,33 @@ export interface components {
          */
         EnrichmentReview: "auto" | "confirmed" | "rejected";
         /**
+         * EstimateConfidence
+         * @enum {string}
+         */
+        EstimateConfidence: "alta" | "media" | "baixa";
+        /**
+         * EstimateOut
+         * @description Casvitta paid-price estimate (ITBI): only with confidence média or alta.
+         */
+        EstimateOut: {
+            /** Low Cents */
+            low_cents: number;
+            /** Center Cents */
+            center_cents: number;
+            /** High Cents */
+            high_cents: number;
+            confidence: components["schemas"]["EstimateConfidence"];
+            /** Comparables */
+            comparables: number;
+            /**
+             * Window End
+             * Format: date
+             */
+            window_end: string;
+            /** Area Band */
+            area_band: string | null;
+        };
+        /**
          * EventChannel
          * @enum {string}
          */
@@ -4251,6 +4610,19 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** HistoryItem */
+        HistoryItem: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            kind: components["schemas"]["BankListingEventKind"];
+            /** Before */
+            before: number | string | null;
+            /** After */
+            after: number | string | null;
         };
         /** HomeOut */
         HomeOut: {
@@ -4583,6 +4955,24 @@ export interface components {
             /** Registry High Cents */
             registry_high_cents: number | null;
         };
+        /** JobRunOut */
+        JobRunOut: {
+            /** Status */
+            status: string;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Error */
+            error: string | null;
+            /** Details */
+            details: {
+                [key: string]: unknown;
+            };
+        };
         /** LastContactOut */
         LastContactOut: {
             /**
@@ -4661,6 +5051,26 @@ export interface components {
              */
             default_uf: string;
         };
+        /**
+         * MarketSourceOut
+         * @description Where the estimate comes from (ITBI, Prefeitura de São Paulo).
+         */
+        MarketSourceOut: {
+            /** Refreshed At */
+            refreshed_at: string | null;
+            /** Data Through */
+            data_through: string | null;
+            /**
+             * Window End
+             * Format: date
+             */
+            window_end: string;
+        };
+        /**
+         * MatchLevel
+         * @enum {string}
+         */
+        MatchLevel: "building" | "neighborhood_street" | "street_unique" | "neighborhood" | "unmatched" | "not_covered";
         /**
          * MatchOn
          * @enum {string}
@@ -6390,6 +6800,21 @@ export interface components {
          * @enum {string}
          */
         Role: "owner" | "admin" | "broker" | "assistant";
+        /** SaleEventOut */
+        SaleEventOut: {
+            /** Label */
+            label: string;
+            /**
+             * Starts At
+             * Format: date-time
+             */
+            starts_at: string;
+        };
+        /**
+         * SaleModality
+         * @enum {string}
+         */
+        SaleModality: "direct_online" | "online" | "open_bid" | "auction_sfi" | "other";
         /** ScoreOut */
         ScoreOut: {
             /** P */
@@ -6451,6 +6876,107 @@ export interface components {
             /** Retry At */
             retry_at: string | null;
         };
+        /** ScrapeDecisionIn */
+        ScrapeDecisionIn: {
+            decision: components["schemas"]["ScrapeMatchDecision"];
+        };
+        /**
+         * ScrapeMatchDecision
+         * @enum {string}
+         */
+        ScrapeMatchDecision: "same" | "different" | "ignore";
+        /** ScrapeMatchOut */
+        ScrapeMatchOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Run Id
+             * Format: uuid
+             */
+            run_id: string;
+            /** Name */
+            name: string;
+            /** Neighborhood */
+            neighborhood: string | null;
+            /** Category */
+            category: string | null;
+            /** Phone Masked */
+            phone_masked: string | null;
+            /** Website */
+            website: string | null;
+            /** Candidate Prospect Id */
+            candidate_prospect_id: string | null;
+            /** Candidate Name */
+            candidate_name: string | null;
+            /** Candidate Neighborhoods */
+            candidate_neighborhoods: string[];
+            /** Confidence */
+            confidence: number;
+            /** Reason */
+            reason: string;
+        };
+        /** ScrapeRunOut */
+        ScrapeRunOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Source */
+            source: string;
+            /** Source Label */
+            source_label: string;
+            /** Tool */
+            tool: string;
+            /** Tool Version */
+            tool_version: string | null;
+            /** Query */
+            query: string | null;
+            /** Area */
+            area: string | null;
+            /** Operator */
+            operator: string;
+            status: components["schemas"]["ScrapeRunStatus"];
+            /** Error */
+            error: string | null;
+            /** Rows Read */
+            rows_read: number;
+            /** Rows Created */
+            rows_created: number;
+            /** Rows Matched */
+            rows_matched: number;
+            /** Rows Review */
+            rows_review: number;
+            /** Rows Skipped */
+            rows_skipped: number;
+            /** Outcomes */
+            outcomes: {
+                [key: string]: number;
+            };
+            /** Fill Rates */
+            fill_rates: {
+                [key: string]: number;
+            };
+            /** Pending Review */
+            pending_review: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** File Deleted At */
+            file_deleted_at: string | null;
+        };
+        /**
+         * ScrapeRunStatus
+         * @enum {string}
+         */
+        ScrapeRunStatus: "running" | "ok" | "degraded" | "failed";
         /** SearchHit */
         SearchHit: {
             /**
@@ -6614,6 +7140,24 @@ export interface components {
             /** Problem */
             problem: ("invalid" | "reserved" | "taken" | "same" | "too_many_changes") | null;
         };
+        /** SnapshotOut */
+        SnapshotOut: {
+            /**
+             * Snapshot On
+             * Format: date
+             */
+            snapshot_on: string;
+            /** Generated On */
+            generated_on: string | null;
+            /** Rows */
+            rows: number;
+            /** Applied */
+            applied: boolean;
+            /** Report */
+            report: {
+                [key: string]: unknown;
+            };
+        };
         /**
          * SourceInfo
          * @description 'Fonte: Prefeitura de São Paulo — guias de ITBI · Atualizado em dd/MM/yyyy'.
@@ -6630,6 +7174,82 @@ export interface components {
              * @default false
              */
             is_demo: boolean;
+        };
+        /** StaffBankListing */
+        StaffBankListing: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            source: components["schemas"]["BankSource"];
+            /** External Id */
+            external_id: string;
+            status: components["schemas"]["BankListingStatus"];
+            modality: components["schemas"]["SaleModality"];
+            property_type: components["schemas"]["BankPropertyType"];
+            /** State */
+            state: string;
+            /** City Name */
+            city_name: string;
+            /** Neighborhood Raw */
+            neighborhood_raw: string | null;
+            /** Address */
+            address: string;
+            match_level: components["schemas"]["MatchLevel"] | null;
+            neighborhood: components["schemas"]["BankPlaceRef"] | null;
+            /** List Price Cents */
+            list_price_cents: number;
+            /** Min Price 2Nd Cents */
+            min_price_2nd_cents: number | null;
+            /** Appraisal Cents */
+            appraisal_cents: number;
+            /** Estimate Center Cents */
+            estimate_center_cents: number | null;
+            estimate_confidence: components["schemas"]["EstimateConfidence"] | null;
+            /** Estimate Comparables */
+            estimate_comparables: number | null;
+            /** Area Suspect */
+            area_suspect: boolean;
+            /** Detail Fetched At */
+            detail_fetched_at: string | null;
+            /**
+             * Last Seen On
+             * Format: date
+             */
+            last_seen_on: string;
+            /** Is Demo */
+            is_demo: boolean;
+        };
+        /** StaffBankListingPage */
+        StaffBankListingPage: {
+            /** Items */
+            items: components["schemas"]["StaffBankListing"][];
+            /** Total */
+            total: number;
+        };
+        /** StaffBankSummary */
+        StaffBankSummary: {
+            /** Public Enabled */
+            public_enabled: boolean;
+            /** Active */
+            active: number;
+            /** Delisted */
+            delisted: number;
+            /** By Modality */
+            by_modality: components["schemas"]["CountOut"][];
+            /** By State */
+            by_state: components["schemas"]["CountOut"][];
+            /** Match Levels */
+            match_levels: components["schemas"]["CountOut"][];
+            /** Confidence */
+            confidence: components["schemas"]["CountOut"][];
+            /** Details Read */
+            details_read: number;
+            /** Snapshots */
+            snapshots: components["schemas"]["SnapshotOut"][];
+            /** Runs */
+            runs: components["schemas"]["JobRunOut"][];
         };
         /** StaffBootstrapIn */
         StaffBootstrapIn: {
@@ -7916,6 +8536,168 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ItbiPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listBankListings: {
+        parameters: {
+            query: {
+                state: string;
+                city: string;
+                neighborhood?: string | null;
+                modality?: components["schemas"]["SaleModality"] | null;
+                property_type?: components["schemas"]["BankPropertyType"] | null;
+                max_price_cents?: number | null;
+                financing?: boolean;
+                fgts?: boolean;
+                below_range?: boolean;
+                sort?: "recent" | "price" | "date";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankListingPage"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listBankListingCities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankCity"][];
+                };
+            };
+        };
+    };
+    getBankListing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                source: components["schemas"]["BankSource"];
+                external_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankListingDetail"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    getStaffBankSummary: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffBankSummary"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listStaffBankListings: {
+        parameters: {
+            query?: {
+                state?: string | null;
+                status?: components["schemas"]["BankListingStatus"] | null;
+                match_level?: components["schemas"]["MatchLevel"] | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffBankListingPage"];
                 };
             };
             /** @description Validation Error */
@@ -10311,6 +11093,105 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listProspectScrapeRuns: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScrapeRunOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    listProspectScrapeMatches: {
+        parameters: {
+            query?: {
+                run_id?: string | null;
+            };
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScrapeMatchOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    decideProspectScrapeMatch: {
+        parameters: {
+            query?: never;
+            header?: {
+                "x-admin-token"?: string | null;
+            };
+            path: {
+                match_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScrapeDecisionIn"];
+            };
+        };
         responses: {
             /** @description Successful Response */
             204: {

@@ -63,6 +63,37 @@ async def check_custom_domains(ctx: dict[str, Any]) -> int:
         return await check_all(session, integrations.domains, get_settings(), integrations.email)
 
 
+async def scrape_import_file(
+    _ctx: dict[str, Any], path: str, query: str | None = None, kit_job_id: str | None = None
+) -> dict[str, Any]:
+    """Imports one Google Maps kit CSV from SCRAPE_DIR into prospects (CLAUDE.md §8.5)."""
+    from app.core.crypto import FieldCipher  # noqa: PLC0415 - worker-only imports
+    from app.core.db import get_sessionmaker  # noqa: PLC0415
+    from app.domains.prospecting import scrape_import  # noqa: PLC0415
+    from app.integrations.scrapes.maps_kit import MapsKitCsv  # noqa: PLC0415
+
+    settings = get_settings()
+    target = scrape_import.in_scrape_dir(settings, path)
+    meta = scrape_import.RunMeta(operator="worker", query=query, kit_job_id=kit_job_id)
+    async with get_sessionmaker()() as session:
+        run = await scrape_import.import_file(
+            session, FieldCipher.from_settings(settings), settings, MapsKitCsv(), target, meta
+        )
+    return {"run": str(run.id), "status": run.status.value, "outcomes": run.outcomes}
+
+
+async def scrape_purge(ctx: dict[str, Any]) -> int:
+    """Daily: deletes raw crawl files past SCRAPE_RETENTION_DAYS."""
+    from pathlib import Path  # noqa: PLC0415 - worker-only imports
+
+    from app.core.db import get_sessionmaker  # noqa: PLC0415
+    from app.domains.prospecting import scrape_import  # noqa: PLC0415
+
+    settings = get_settings()
+    async with get_sessionmaker()() as session:
+        return await scrape_import.purge_files(session, settings, Path(settings.scrape_dir))
+
+
 async def startup(ctx: dict[str, Any]) -> None:
     settings = get_settings()
     configure_logging(settings.log_level, settings.log_json)
@@ -71,7 +102,17 @@ async def startup(ctx: dict[str, Any]) -> None:
 
 
 class WorkerSettings:
-    functions: ClassVar[list[Any]] = [ping, indexnow_submit, itbi_refresh, check_custom_domains]
-    cron_jobs: ClassVar[list[Any]] = [cron(check_custom_domains, hour={9}, minute={0})]
+    functions: ClassVar[list[Any]] = [
+        ping,
+        indexnow_submit,
+        itbi_refresh,
+        check_custom_domains,
+        scrape_import_file,
+        scrape_purge,
+    ]
+    cron_jobs: ClassVar[list[Any]] = [
+        cron(check_custom_domains, hour={9}, minute={0}),
+        cron(scrape_purge, hour={7}, minute={30}),
+    ]
     on_startup = startup
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

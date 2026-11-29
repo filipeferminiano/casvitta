@@ -49,6 +49,7 @@ import { formatNumber } from '@/lib/format';
 import { StaffApiError } from '@/lib/staff-api';
 
 import { formatDayTime } from '../format';
+import { ScrapeMatches, ScrapeRuns } from './ScrapeRuns';
 
 /** BO21 · Importar base CRECI (docs/mockups/backoffice/21-prospecting-import, -states). */
 
@@ -126,6 +127,8 @@ export function ImportScreen() {
         <>
           {canImport ? <FileStep onUploaded={(created) => open(created.id)} /> : null}
           <History onOpen={open} />
+          <ScrapeMatches />
+          <ScrapeRuns />
         </>
       ) : null}
       {step === 'columns' && job ? (

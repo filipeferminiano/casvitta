@@ -8,3 +8,5 @@ packages/api-client/openapi.json
 design/
 docs/mockups/
 packages/config/catalog.json
+# third-party kit (git submodule, CLAUDE.md §8.3)
+tools/google-maps-scraper-kit/

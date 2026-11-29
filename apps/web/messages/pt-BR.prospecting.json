@@ -213,7 +213,42 @@
         "errors": {
           "generic": "Não deu certo. Tente de novo em instantes."
         },
-        "breadcrumbRoot": "Prospecção"
+        "breadcrumbRoot": "Prospecção",
+        "scrapes": {
+          "title": "Varreduras",
+          "description": "Empresas encontradas no Google Maps e trazidas para a base. Cada varredura registra o que leu, o que criou e o que juntou a fichas existentes.",
+          "caption": "Varreduras importadas",
+          "empty": "Nenhuma varredura importada ainda.",
+          "when": "Quando",
+          "source": "Fonte e busca",
+          "read": "Lidas",
+          "created": "Novas",
+          "matched": "Juntadas",
+          "review": "A revisar",
+          "skipped": "Ignoradas",
+          "status": "Situação",
+          "statuses": {
+            "running": "Importando",
+            "ok": "Concluída",
+            "degraded": "Com problema: nada importado",
+            "failed": "Falhou"
+          }
+        },
+        "scrapeMatches": {
+          "title": "{count, plural, one {# empresa para conferir} other {# empresas para conferir}}",
+          "description": "O nome parece o de uma ficha que já existe, mas não temos certeza. Confira e decida: nada é juntado sem uma pessoa.",
+          "readOnly": "Você pode ver, mas só quem revisa enriquecimento decide.",
+          "found": "Encontrada no Google Maps",
+          "candidate": "Ficha parecida na base",
+          "reasons": {
+            "name_neighborhood": "Mesmo nome no mesmo bairro · {share} de semelhança",
+            "phone_shared": "Telefone igual ao de mais de uma ficha"
+          },
+          "same": "É a mesma ficha",
+          "different": "Criar ficha nova",
+          "ignore": "Ignorar",
+          "error": "Não deu para salvar a decisão. Tente de novo."
+        }
       },
       "common": {
         "quadrants": {
